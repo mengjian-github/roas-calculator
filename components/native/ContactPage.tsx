@@ -1,5 +1,6 @@
 import type { PageContent, PageSection } from "../../lib/content";
 import ContentPage from "./ContentPage";
+import { ContentSections } from "./ContentSections";
 import ContactForm from "./ContactForm";
 import type { NativeRouteProps } from "./registry";
 

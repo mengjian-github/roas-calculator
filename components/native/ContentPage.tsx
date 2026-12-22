@@ -23,11 +23,15 @@ export type ContentPageProps = NativeRouteProps & {
   tool?: ReactNode;
   /** The tool's anchor section heading; the composition's first block. */
   toolTitle?: string;
-  /** The page's own closing line and action (the copy's last block). */
-  closing?: { text: string; href: string; label: string };
+  /** The page's own closing line and action (the copy's last block): the
+   *  line alone, or the line with the action it points at. */
+  closing?: string | { text: string; href: string; label: string };
   /** True when the page's sections and FAQ already include every copy
    *  block (a legal page renders its own long read); false adds the FAQ. */
   sectionsOnly?: boolean;
+  /** The page's own blocks (a contact form, its sections) rendered in place
+   *  of the copy's sections and FAQ when it must interleave them. */
+  children?: ReactNode;
 };
 
 export default function ContentPage({
@@ -37,17 +41,20 @@ export default function ContentPage({
   tool,
   toolTitle,
   closing,
+  children,
   sectionsOnly = false,
+  lang,
+  strings: routeStrings,
 }: ContentPageProps) {
   const page: PageContent = content ?? contentFromRoute(route);
-  const strings = uiStringsFor(language);
+  const strings = routeStrings ?? uiStringsFor(language);
   const showFaq = !sectionsOnly && Boolean(page.faq?.length);
   return (
     <>
-      <SiteHeader config={config} currentPath={route?.path} lang={language} strings={strings} />
+      <SiteHeader config={config} currentPath={route?.path} lang={lang ?? language} strings={strings} />
       <main id="main" className="rc-main">
         <Container>
-          <HeroTool title={page.h1} intro={page.heroText} strings={strings}>
+          <HeroTool title={page.h1} intro={page.heroText}>
             {tool ?? null}
           </HeroTool>
         </Container>
@@ -56,20 +63,26 @@ export default function ContentPage({
             {tool ?? null}
           </Section>
         ) : null}
-        <ContentSections sections={page.sections} />
-        {showFaq ? <Faq items={page.faq ?? []} /> : null}
+        {children ?? (
+          <>
+            <ContentSections sections={page.sections} />
+            {showFaq ? <Faq items={page.faq ?? []} /> : null}
+          </>
+        )}
         {closing ? (
           <Section className="rc-section rc-closing" id="closing">
             <div className="rc-closing__box">
-              <p className="rc-closing__text">{closing.text}</p>
-              <Link className="rc-button rc-button--primary" href={closing.href}>
-                {closing.label}
-              </Link>
+              <p className="rc-closing__text">{typeof closing === "string" ? closing : closing.text}</p>
+              {typeof closing === "string" ? null : (
+                <Link className="rc-button rc-button--primary" href={closing.href}>
+                  {closing.label}
+                </Link>
+              )}
             </div>
           </Section>
         ) : null}
       </main>
-      <SiteFooter config={config} lang={language} strings={strings} />
+      <SiteFooter config={config} />
     </>
   );
 }

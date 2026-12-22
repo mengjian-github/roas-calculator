@@ -4,7 +4,6 @@ import { Fragment, type ReactNode } from "react";
 import type { PageSection } from "@/lib/content";
 import { Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
 
 /* Inline markdown the approved copy uses inside body text: [text](/route/),
  * [text](https://…), and bare URLs. Nothing else is interpreted. */
@@ -51,12 +50,12 @@ function cellsOf(row: Row): string[] {
 }
 
 function cellStatus(row: Row): string | undefined {
-  return Array.isArray(row) ? undefined : row.status;
+  return Array.isArray(row) ? undefined : (row as RowObject).status;
 }
 
 function recordKeyOf(row: Row, i: number): string | undefined {
   if (Array.isArray(row)) return undefined;
-  return row.recordKey ?? `row-${i}`;
+  return (row as RowObject).recordKey ?? `row-${i}`;
 }
 
 /**
@@ -69,7 +68,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
   return (
     <>
       {sections.map((s) => (
-        <Section key={s.id} className="rc-section" heading={s.title} id={s.id}>
+        <Section key={s.id} className="rc-section" title={s.title} id={s.id}>
           <div className="rc-prose">
             <p>
               <RichText text={s.body} />
@@ -105,7 +104,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
                 <caption>{s.table.caption}</caption>
                 <thead>
                   <tr>
-                    {s.table.head.map((h) => (
+                    {s.table.columns.map((h) => (
                       <th key={h} scope="col">
                         {h}
                       </th>
@@ -147,7 +146,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
 export function Faq({ items }: { items: { question: string; answer: string }[] }) {
   if (!items?.length) return null;
   return (
-    <Section className="rc-section" heading="Frequently asked questions" id="faq">
+    <Section className="rc-section" title="Frequently asked questions" id="faq">
       <div className="rc-faq">
         {items.map((f) => (
           <details key={f.question} className="rc-faq__item">
@@ -167,7 +166,7 @@ export function Faq({ items }: { items: { question: string; answer: string }[] }
 /** Closing band: one action, the page's own verb, back to its tool. */
 export function ClosingBand({ text, href, label }: { text: string; href: string; label: string }) {
   return (
-    <Section className="rc-section rc-closing" id="closing">
+    <Section className="rc-section rc-closing" id="closing" title="&nbsp;">
       <div className="rc-closing__box">
         <p className="rc-closing__text">{text}</p>
         <Link className="rc-button rc-button--primary" href={href}>
@@ -201,6 +200,8 @@ export function PageShell({
 
 import { SiteFooter as SiteFooterImpl, SiteHeader as SiteHeaderImpl } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+
+type RowObject = { cells: string[]; status?: string; recordKey?: string };
 
 function SiteHeaderBlock({ config, language }: { config: import("@/lib/site-config").SiteConfig; language: string }) {
   return <SiteHeaderImpl config={config} lang={language} strings={uiStringsFor(language)} />;

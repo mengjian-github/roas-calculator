@@ -5,7 +5,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import RoasProfitBench from "@/components/native/RoasProfitBench";
-import { ContentSections, Faq } from "@/components/native/ContentSections";
+import { ClosingBand, ContentSections, Faq } from "@/components/native/ContentSections";
 
 export const metadata = {
   title: "ROAS Calculator — Free Break-Even & Profit Calculator",
@@ -14,15 +14,15 @@ export const metadata = {
 
 const language = "en";
 
-export default function HomePage({ content, config }: NativeRouteProps) {
-  const page: PageContent = content ?? contentFromRoute("/");
+export default function HomePage({ content, config, route }: NativeRouteProps) {
+  const page: PageContent = content ?? contentFromRoute(route);
   const strings = uiStringsFor(language);
   return (
     <>
-      <SiteHeader config={config} lang={language} strings={strings} />
+      <SiteHeader config={config} currentPath={route?.path} />
       <main id="main" className="rc-main">
         <Container>
-          <HeroTool title={page.h1} lede={page.heroText} strings={strings}>
+          <HeroTool title={page.h1} intro={page.heroText}>
             <RoasProfitBench strings={strings} />
           </HeroTool>
         </Container>
@@ -34,7 +34,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           label="Calculate my ROAS"
         />
       </main>
-      <SiteFooter config={config} lang={language} strings={strings} />
+      <SiteFooter config={config} />
     </>
   );
 }

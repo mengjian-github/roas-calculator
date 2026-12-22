@@ -4,6 +4,8 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
+import type { UiStrings } from "../../lib/ui-strings";
+
 import HomePage from "./HomePage";
 import BreakEvenRoasCalculatorPage from "./BreakEvenRoasCalculatorPage";
 import CpaCalculatorPage from "./CpaCalculatorPage";
@@ -25,6 +27,10 @@ export type NativeRouteProps = {
   route: Route;
   content: PageContent;
   config: SiteConfig;
+  /** The page's language code (every native page derives its UI strings from it). */
+  lang: string;
+  /** The page's UI strings for that language. */
+  strings: UiStrings;
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {

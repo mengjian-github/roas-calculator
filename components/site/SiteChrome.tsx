@@ -8,29 +8,38 @@
 // the Pro plan reads "Coming soon" with nothing to buy today (see the
 // pricing page). The header's action slot stays an empty string so the
 // launch never carries a disabled "Sign-in coming soon" button either.
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import type { NavItem, SiteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 
 type SiteChromeProps = {
   config: SiteConfig;
   children?: React.ReactNode;
   /** The route being rendered, so the header can mark the current page. */
   currentPath?: string;
+  /** Accepted and ignored: native pages thread these from the registry. */
+  lang?: string;
+  strings?: unknown;
 };
 
-export function SiteHeader({ config, currentPath }: SiteChromeProps) {
+export function SiteHeader({ config }: SiteChromeProps) {
   // Free-first: the launch ships with no sign-in and no checkout. The action
   // slot is deliberately empty — a later change turns both on.
   const action: string = "";
+  const currentPath = usePathname();
   return (
     <header className="ss-header">
       <div className="ss-shell ss-header-row">
-        <Link href="/" className="ss-wordmark" aria-label={`${config.name} — home`}>
-          {config.name}
+        <Link href="/" className="ss-wordmark" aria-label={`${config.brandName} — home`}>
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" className="brand-logo" />
+          ) : null}
+          <span>{config.brandName}</span>
         </Link>
         <nav className="ss-nav" aria-label="Primary">
-          {config.nav.map((item) => (
+          {config.nav.map((item: { label: string; href: string }) => (
             <Link
               key={item.href}
               href={item.href}
@@ -46,34 +55,33 @@ export function SiteHeader({ config, currentPath }: SiteChromeProps) {
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
+export function SiteFooter({ config }: SiteChromeProps) {
   const year = new Date().getFullYear();
-  const links = config.nav.map((item) => ({
-    label: item.label,
-    href: item.href,
-  }));
   return (
     <footer className="ss-footer">
       <div className="ss-shell ss-footer-row">
         <div>
-          <p className="ss-footer-title">{config.name}</p>
-          <p className="ss-footer-note">{config.tagline}</p>
+          <p className="ss-footer-title">{config.brandName}</p>
+          <p className="ss-footer-note">{config.description}</p>
         </div>
-        <nav aria-label="Footer">
-          <ul className="ss-footer-nav">
-            {links.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {(config.footerGroups ?? []).map((group) => (
+          <nav key={group.title || group.links[0]?.href || "footer"} aria-label={group.title || "Footer"} className="ss-footer-group">
+            {group.title ? <p className="ss-footer-group-title">{group.title}</p> : null}
+            <ul className="ss-footer-nav">
+              {group.links.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
       <div className="ss-shell ss-footer-legal">
-        <p>© {year} {config.name}</p>
+        <p>© {year} {config.brandName}</p>
       </div>
     </footer>
   );
 }
 
-export type { NavItem };
+

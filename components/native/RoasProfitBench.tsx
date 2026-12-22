@@ -246,7 +246,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
           aria-disabled={ready ? undefined : "true"}
           onClick={run}
         >
-          {bench ? "Calculate again" : ready ? "Calculate" : `Enter ${LABELS[err.field] ?? "your numbers"}`}
+          {bench ? "Calculate again" : ready ? "Calculate" : `Enter ${err?.field ? LABELS[err.field] ?? "your numbers" : "your numbers"}`}
         </button>
         {!bench && (
           <button type="button" className="bench__secondary" data-tool-sample onClick={loadSample}>
