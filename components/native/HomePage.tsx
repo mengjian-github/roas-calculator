@@ -1,4 +1,3 @@
-import "server-only";
 import { Container, HeroTool, Section } from "@/components/Layout";
 import { contentFromRoute, type PageContent } from "@/lib/content";
 import type { NativeRouteProps } from "@/components/native/registry";

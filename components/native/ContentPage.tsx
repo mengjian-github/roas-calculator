@@ -5,7 +5,6 @@
 // renderer alone. The composition for a route lives in
 // lib/site-config.json routeCompositions; this component follows it
 // (sections in array order, no invented blocks).
-import "server-only";
 import Link from "next/link";
 import type { ReactNode } from "react";
 

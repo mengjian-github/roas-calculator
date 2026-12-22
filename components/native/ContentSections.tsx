@@ -1,4 +1,3 @@
-import "server-only";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import type { PageSection } from "@/lib/content";
