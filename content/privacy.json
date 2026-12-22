@@ -70,6 +70,21 @@
       }
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the number of rows in a CSV and whether it parsed), never the file, its contents or its name.",
+      "items": [
+        {
+          "title": "Nothing to upload",
+          "body": "The calculator reads your figures in the browser. No calculation input, CSV or result is sent to our servers."
+        },
+        {
+          "title": "What a job records",
+          "body": "If you export a scenario, we store only a record that an export happened — the row count and the format — to keep the free limits honest."
+        }
+      ]
+    },
+    {
       "id": "cookies",
       "title": "Cookies",
       "body": "Roas Calculator uses cookies only to sign you in and to remember your plan. It carries no advertising or tracking cookies, and your calculations never touch them. We describe each cookie type in the [cookie policy](/cookies/).",

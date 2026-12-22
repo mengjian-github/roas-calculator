@@ -4,6 +4,11 @@ compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+[[d1_databases]]
+binding = "DB"
+database_name = "roas-calculator-net"
+database_id = "00000000-0000-0000-0000-000000000000"
+
 [assets]
 directory = "dist"
 binding = "ASSETS"
@@ -21,6 +26,13 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-c30a80e9-25e-roas-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
+
+
+[[d1_databases]]
+binding = "DB"
+database_name = "roas-calculator-net"
+database_id = "00000000-0000-0000-0000-000000000000"
 
 [env.preview]
 name = "roas-calculator-net-preview"
@@ -41,6 +53,13 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-c30a80e9-25e-roas-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
+
+
+[[d1_databases]]
+binding = "DB"
+database_name = "roas-calculator-net"
+database_id = "00000000-0000-0000-0000-000000000000"
 
 [env.production]
 name = "roas-calculator-net"
@@ -61,3 +80,4 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-c30a80e9-25e-roas-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
