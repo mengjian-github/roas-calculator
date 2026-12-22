@@ -1,0 +1,57 @@
+{
+  "title": "Cookie Policy — Roas Calculator",
+  "description": "Roas Calculator uses only the cookies needed to sign you in and remember your plan. No advertising or tracking cookies are set.",
+  "h1": "Cookie Policy",
+  "heroText": "Roas Calculator sets two kinds of cookie, both tied to your account. There are no advertising or tracking cookies, and the numbers you calculate never leave your browser.",
+  "ctas": [
+    {
+      "label": "Open the ROAS calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "Cookies are small files a site keeps in your browser. Ours exist only to keep you signed in and to remember your plan, and they are removed when you sign out or clear your browser data.",
+      "items": [
+        {
+          "title": "Sign-in cookie",
+          "body": "Keeps you signed in between visits so you do not have to enter your password each time you return."
+        },
+        {
+          "title": "Plan cookie",
+          "body": "Remembers which plan you are on, so the site shows the right limits and the right buttons without asking again."
+        },
+        {
+          "title": "Analytics",
+          "body": "None is set. We do not measure your visit, follow you to other sites, or sell what a cookie shows."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If these cookies ever change, this page changes first and says what was added and why, before any new cookie is set. Write through the [contact page](/contact/) if you want to know what a cookie currently does."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://roas-calculator.net/cookies/",
+    "url": "https://roas-calculator.net/cookies/",
+    "headline": "Cookie Policy — Roas Calculator",
+    "description": "Roas Calculator uses only the cookies needed to sign you in and remember your plan. No advertising or tracking cookies are set.",
+    "dateModified": "2026-12-22",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://roas-calculator.net/",
+      "name": "Roas Calculator",
+      "url": "https://roas-calculator.net/"
+    },
+    "isPartOf": {
+      "@id": "https://roas-calculator.net/"
+    }
+  }
+}
