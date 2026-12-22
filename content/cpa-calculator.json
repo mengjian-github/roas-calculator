@@ -1,0 +1,204 @@
+{
+  "title": "CPA Calculator — Max CPA & Cost per Order for Ads",
+  "description": "Free CPA calculator for ad spend and orders: find your actual cost per order, the max CPA you can afford, and the target CPA that keeps each order profitable.",
+  "h1": "CPA Calculator — Max CPA & Cost per Order for Ads",
+  "heroText": "CPA is what one order costs you in ad spend: divide the money spent on ads by the orders those ads brought in. This free calculator runs in your browser with no sign-up, and shows three numbers side by side — your actual cost per order, the maximum CPA that still leaves a profit, and the CPA to aim for at the target ROAS you set.",
+  "ctas": [
+    {
+      "label": "Calculate my CPA",
+      "href": "/cpa-calculator/",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/cpa-calculator/",
+      "primary": false
+    },
+    {
+      "label": "Compare it with break-even ROAS",
+      "href": "/break-even-roas-calculator/",
+      "primary": false
+    },
+    {
+      "label": "Back to the ROAS calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "Enter your ad spend, the orders it brought, and what is left on each order before advertising. The result panel gives your cost per order, your break-even CPA and your target CPA at once, alongside ROAS, revenue and profit. The calculations stay in your browser, so nothing about your numbers leaves the device.",
+      "items": [
+        {
+          "title": "Actual cost per order",
+          "body": "Ad spend divided by the orders the ads produced, the figure your ad account reports as CPA."
+        },
+        {
+          "title": "Maximum CPA",
+          "body": "Contribution before advertising per order — the most an order can cost you and still make money."
+        },
+        {
+          "title": "Target CPA",
+          "body": "The cost per order your plan allows if you set a ROAS target for the campaign."
+        },
+        {
+          "title": "ROAS alongside",
+          "body": "Return on ad spend and profit from the same inputs, so the ad view and the profit view agree."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "The formulas",
+      "body": "Every number here is one division. The [official Google Ads guide](https://support.google.com/css-center/answer/13278730?hl=en) defines CPA as total cost divided by the actions received, and [its average CPA page](https://support.google.com/google-ads/answer/6396841?hl=en-ME) divides the total cost of conversions by the total number of conversions — the same arithmetic as cost per order. Ad spend here means the total paid for ads over the period you enter.",
+      "steps": [
+        {
+          "title": "Actual cost per order",
+          "body": "Ad spend ÷ orders = the cost of one order in ad money. $240 of spend across 60 orders gives $4 per order."
+        },
+        {
+          "title": "Maximum CPA",
+          "body": "Contribution before advertising ÷ orders. Revenue minus goods, delivery, discounts, payment fees and refunds gives what one order contributes; dividing by orders sets the ceiling an order can cost and still break even."
+        },
+        {
+          "title": "Target CPA",
+          "body": "Contribution before advertising divided by the target return on ad spend. Set a target of 3x and each order may spend up to a third of its revenue on ads."
+        },
+        {
+          "title": "What is not counted twice",
+          "body": "Advertising is subtracted once. The maximum CPA is derived from contribution before advertising, so the ad cost is not also taken out of the per-order costs that build it."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Worked example",
+      "body": "One campaign: $2,400 of ad spend brought 50 orders at $50 each. Goods cost $15, delivery $5, and payment and flat fees $2 per order, with discounts already netted and no refunds. Run these inputs and the CPA calculator answers everything at once.",
+      "table": {
+        "caption": "Cost per order on a $2,400 campaign",
+        "columns": [
+          "Line",
+          "Calculation",
+          "Result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Ad spend ÷ orders",
+              "$2,400 ÷ 50 orders",
+              "$48.00 cost per order"
+            ],
+            "recordKey": "cpa-actual-50-orders"
+          },
+          {
+            "cells": [
+              "Contribution before advertising",
+              "$50 − $15 − $5 − $2 fees",
+              "$28.00 per order"
+            ],
+            "recordKey": "cpa-contribution-28"
+          },
+          {
+            "cells": [
+              "Maximum CPA",
+              "$28.00 ÷ 1 order",
+              "$28.00 break-even CPA"
+            ],
+            "recordKey": "cpa-max-28"
+          },
+          {
+            "cells": [
+              "Return on ad spend",
+              "$2,500 revenue ÷ $2,400 spend",
+              "1.04x ROAS"
+            ],
+            "recordKey": "cpa-roas-1-04"
+          },
+          {
+            "cells": [
+              "Target CPA at 3x",
+              "$28.00 ÷ 3",
+              "$9.33 cost per order"
+            ],
+            "recordKey": "cpa-target-9-33"
+          },
+          {
+            "cells": [
+              "Profit at 3x target",
+              "$50 − $22 − $9.33",
+              "$11.33 per order"
+            ],
+            "recordKey": "cpa-profit-11-33"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "errors",
+      "title": "When the numbers refuse",
+      "body": "Zero ad spend leaves cost per order undefined, because nothing was spent to divide. Non-positive contribution means the order costs more than it earns before advertising, so there is no viable break-even CPA. Negative inputs, rates outside 0–100% and missing required values are rejected, and rounding happens only for display — every step is computed at full precision."
+    },
+    {
+      "id": "related",
+      "title": "Next steps",
+      "body": "A cost per order answers one campaign; these pages answer the questions it raises.",
+      "items": [
+        {
+          "title": "Break-even ROAS",
+          "body": "The same contribution seen as a multiple: the minimum return your ads must beat to make money."
+        },
+        {
+          "title": "Profit margin",
+          "body": "Net margin per order after goods, delivery, fees and refunds."
+        },
+        {
+          "title": "Markup and selling price",
+          "body": "From cost to a price that hits the margin you want."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a good CPA for an ecommerce store?",
+      "answer": "There is no universal good CPA. The right number is the one your own margins allow: compare your cost per order with the maximum CPA this page calculates, and set the target you can afford at the return on ad spend you expect."
+    },
+    {
+      "question": "How is CPA different from CAC?",
+      "answer": "CPA is the cost of one action or order from a campaign or channel. CAC adds up marketing spend over a period and divides it by new customers, so it answers a longer question than a single campaign does."
+    },
+    {
+      "question": "What if ad spend brought zero orders?",
+      "answer": "Cost per order is undefined when no orders came back — there is nothing to divide by. The campaign spent money without producing the action, so check the targeting, offer and landing page before spending more."
+    },
+    {
+      "question": "Can I use this CPA calculator with ROAS together?",
+      "answer": "Yes. Both read from the same inputs: this page divides spend by orders, while the [break-even ROAS calculator](/break-even-roas-calculator/) divides attributed revenue by spend. Enter the numbers once and the two views agree."
+    },
+    {
+      "question": "Does the calculator charge costs twice?",
+      "answer": "No. Advertising is subtracted once. The maximum CPA comes from contribution before advertising, so ad cost is not also deducted from the per-order costs that build that contribution."
+    },
+    {
+      "question": "Are my numbers sent anywhere?",
+      "answer": "No. The calculations run in your browser and no account is needed for the core tools. You can save a scenario locally and download it as a CSV file from this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CPA Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "url": "https://roas-calculator.net/cpa-calculator/",
+    "description": "Free CPA calculator: cost per order, maximum CPA and target CPA from ad spend, orders and per-order costs.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

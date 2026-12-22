@@ -1,0 +1,16 @@
+{
+  "name": "Roas Calculator",
+  "short_name": "Roas Calculator",
+  "description": "Free browser-based ROAS calculator for ecommerce sellers: full cost stack, break-even ROAS, max CPA, profit per order and target ROAS, with charts and CSV export.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e1b3f",
+  "theme_color": "#0e1b3f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
