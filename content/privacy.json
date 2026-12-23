@@ -1,0 +1,137 @@
+{
+  "title": "Privacy Policy — Roas Calculator",
+  "description": "What Roas Calculator stores: your calculations stay in your browser. We keep payment records for billing and messages you send us through the contact form.",
+  "h1": "Privacy Policy",
+  "heroText": "Your numbers stay in your browser. This page states exactly what Roas Calculator stores and why, and how to reach us about it through the contact form.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "The calculator itself keeps your revenue, spend, cost and fee figures on your own device. Nothing you enter into a calculation is sent to us.",
+      "items": [
+        {
+          "title": "On this site",
+          "body": "Your calculations, saved scenarios and downloaded files stay in your browser and are cleared when you clear your browser data."
+        },
+        {
+          "title": "Messages you send",
+          "body": "If you write through the contact form, we keep that message and the details you include in it, so we can answer and act on your request."
+        },
+        {
+          "title": "Billing records",
+          "body": "If you buy a plan, our payment provider keeps the payment record. We see your email address and the plan you bought — never your card number."
+        }
+      ],
+      "table": {
+        "caption": "What is stored and for how long",
+        "columns": [
+          "Data",
+          "Where it lives",
+          "Why we keep it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Calculator inputs and results",
+              "Your browser only",
+              "Never leaves your device"
+            ]
+          },
+          {
+            "cells": [
+              "Saved scenarios and downloads",
+              "Your browser only",
+              "For your own comparison across sessions"
+            ]
+          },
+          {
+            "cells": [
+              "Contact messages",
+              "Our support system",
+              "To answer your request"
+            ]
+          },
+          {
+            "cells": [
+              "Billing records",
+              "Our payment provider, Stripe",
+              "To prove purchases and handle refunds"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the number of rows in a CSV and whether it parsed), never the file, its contents or its name.",
+      "items": [
+        {
+          "title": "Nothing to upload",
+          "body": "The calculator reads your figures in the browser. No calculation input, CSV or result is sent to our servers."
+        },
+        {
+          "title": "What a job records",
+          "body": "If you export a scenario, we store only a record that an export happened — the row count and the format — to keep the free limits honest."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Roas Calculator uses cookies only to sign you in and to remember your plan. It carries no advertising or tracking cookies, and your calculations never touch them. We describe each cookie type in the [cookie policy](/cookies/).",
+      "items": [
+        {
+          "title": "Sign-in and plan memory",
+          "body": "These keep you signed in and remember which plan you are on, so the site knows what to show you. They exist only while your account does."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "Under the GDPR you can ask for a copy of the data we hold, correct it, delete it, or object to how we use it. We answer those requests through the contact form and act on them before other messages in the queue.",
+      "items": [
+        {
+          "title": "Access, correction and deletion",
+          "body": "Ask for a copy, a fix or a removal of what we hold about you, and we confirm when the action is done."
+        },
+        {
+          "title": "Withdrawal and complaints",
+          "body": "Withdraw consent at any time, and complain to your local data protection authority if our answer does not satisfy you."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "body": "Write through the [contact page](/contact/) and include the email address your account uses. We reply to privacy requests first, and we do not sell your data to anyone."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://roas-calculator.net/privacy/",
+    "url": "https://roas-calculator.net/privacy/",
+    "headline": "Privacy Policy — Roas Calculator",
+    "description": "What Roas Calculator stores: your calculations stay in your browser. We keep payment records for billing and messages you send us through the contact form.",
+    "dateModified": "2026-12-22",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://roas-calculator.net/",
+      "name": "Roas Calculator",
+      "url": "https://roas-calculator.net/"
+    },
+    "isPartOf": {
+      "@id": "https://roas-calculator.net/"
+    }
+  }
+}
