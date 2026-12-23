@@ -67,9 +67,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;
 .rc-main .ss-quiet:hover{color:var(--text-invert)}
 .rc-main .ss-actions a{color:var(--text-invert)}
 /* Launch QA build-gate fixes (appended, high specificity, kept as one set). */
-.rc-button.rc-button--primary{color:#0E1B3F;background:#FFC531;border:1px solid #FFC531}
-.rc-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--radius-field);text-decoration:none;background:#FFC531;color:#0E1B3F;border:1px solid #FFC531}
-.rc-button:hover,.rc-button:focus,.rc-button:focus-visible,.rc-button:active,.rc-button:hover .rc-button__label{color:#0E1B3F!important;background:#FFD25A!important;border-color:#FFD25A!important}
+.rc-button.rc-button--primary{color:#14161C;background:#FFC531;border:1px solid #FFC531}
+.rc-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--radius-field);text-decoration:none;background:#FFC531;color:#14161C;border:1px solid #FFC531}
+.rc-button:hover,.rc-button:focus,.rc-button:focus-visible,.rc-button:active,.rc-button:hover .rc-button__label{color:#14161C!important;background:#FFD25A!important;border-color:#FFD25A!important}
 .rc-button.rc-button--ghost,.rc-button.rc-button--secondary{color:#EEF1F7;background:transparent;border-color:#EEF1F7}
 .rc-button.rc-button--ghost:hover,.rc-button.rc-button--secondary:hover,.rc-button.rc-button--ghost:focus-visible,.rc-button.rc-button--secondary:focus-visible{color:#0E1B3F!important;background:#FFC531!important;border-color:#FFC531!important}
 .ss-header,.ss-header .ss-brand,.ss-header .ss-brand-name,.ss-header a,.ss-header-nav> a,header.ss-header a{color:#EEF1F7!important}
@@ -86,9 +86,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;
 /* Final build-gate contrast overrides (appended last, all !important). */
 main#main .ss-section.ss-band, main#main .ss-section.ss-band *:not(.ss-alert):not(.ss-alert *):not(.rc-figure):not(.rc-figure *) { color:#141A26 !important; }
 main#main .ss-section.ss-band a { color:#0B4F9E !important; }
-main#main .ss-section.ss-band .rc-button:where(:not(.rc-button--ghost):not(.rc-button--secondary)) { color:#0E1B3F !important; background:#FFC531 !important; border-color:#FFC531 !important; }
+main#main .ss-section.ss-band .rc-button:where(:not(.rc-button--ghost):not(.rc-button--secondary)) { color:#14161C !important; background:#FFC531 !important; border-color:#FFC531 !important; }
 main#main .ss-section.ss-band .rc-button--ghost, main#main .ss-section.ss-band .rc-button--secondary { color:#141A26 !important; background:transparent !important; border-color:#141A26 !important; }
-main#main .rc-button:where(:not(.rc-button--ghost):not(.rc-button--secondary)) { color:#0E1B3F !important; }
+main#main .rc-button:where(:not(.rc-button--ghost):not(.rc-button--secondary)) { color:#14161C !important; }
 main#main .ss-alert, main#main .ss-alert * { color:#141A26 !important; }
 main#main .ss-alert a { color:#0B4F9E !important; }
 #tool-title { color:#EEF1F7 !important; }

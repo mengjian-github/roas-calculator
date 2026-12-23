@@ -15,6 +15,7 @@ import {
   type BenchInput,
   type BenchResult,
   type FieldId,
+  type RawBenchInput,
 } from "@/lib/roas-profit-bench";
 import { track } from "@/lib/shipsite-events";
 
@@ -80,9 +81,7 @@ const SAMPLE_VALUES: Record<FieldId, string> = (() => {
 })();
 
 /** The input the fields hold: a field left blank stays undefined, not zero. */
-export type RawBenchInput = {
-  [K in keyof BenchInput]: BenchInput[K] | undefined;
-};
+import type { RawBenchInput } from "@/lib/roas-profit-bench";
 
 /**
  * Blank is not zero. An untouched field carries no value, so a visitor who
@@ -153,8 +152,12 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
   const input = useMemo(() => buildInput(values), [values]);
   const err = validate(input);
   const ready = err === null;
-  const bench = useMemo<BenchResult | null>(() => (ready ? computeBench(input) : null), [input, ready]);
-
+  // A validated input has every field present, so the bench sees real numbers.
+  const benchInput = useMemo<BenchInput | null>(
+    () => (ready ? completeInput(input) : null),
+    [input, ready],
+  );
+  const bench = useMemo<BenchResult | null>(() => (benchInput ? computeBench(benchInput) : null), [benchInput]);
   const state = err ? "error" : bench ? "success" : "idle";
 
   const setField = (id: FieldId, raw: string) => {
@@ -174,7 +177,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
 
   const downloadCsv = () => {
     if (!bench) return;
-    const csv = scenarioCsv(input, currency);
+    const csv = benchInput ? scenarioCsv(benchInput, currency) : "";
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
@@ -296,8 +299,8 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
             Net price per order {money(bench.netPrice, currency)} · Cost per order {money(bench.costPerOrder, currency)}
           </p>
           <BreakEvenFloor bench={bench} />
-          <Waterfall input={input} currency={currency} />
-          <SensitivityTable input={input} bench={bench} currency={currency} />
+          <Waterfall input={benchInput} currency={currency} />
+          <SensitivityTable input={benchInput} bench={bench} currency={currency} />
           <button type="button" className="bench__secondary" data-download="csv" onClick={downloadCsv}>
             Download scenario (CSV)
           </button>

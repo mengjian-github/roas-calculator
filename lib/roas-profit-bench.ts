@@ -5,6 +5,15 @@
  * scenario CSV export. Pure, synchronous, exact cents; nothing leaves the page.
  */
 
+/**
+ * A field the visitor left blank carries no value at all (undefined), so a
+ * negative number typed into one field is still read and reported as negative
+ * even when other fields are empty (negative-cost-guard).
+ */
+export type RawBenchInput = {
+  [K in keyof BenchInput]: BenchInput[K] | undefined;
+};
+
 export type BenchInput = {
   adSpend: number; // $ attributed spend for the period
   revenue: number; // $ attributed revenue for the period
@@ -18,6 +27,11 @@ export type BenchInput = {
   refundRate: number; // % of orders refunded (0-99)
   targetRoas: number; // target ROAS the profit-per-order is priced at
 };
+
+/** A blank field reads as its zero: the guard sees the value actually typed. */
+export function completeInput(input: RawBenchInput): BenchInput {
+  return { ...DEFAULT_INPUT, ...input } as BenchInput;
+}
 
 export const DEFAULT_INPUT: BenchInput = {
   adSpend: 0,
@@ -127,7 +141,7 @@ const COST_FIELDS: FieldId[] = [
  * Every guard the acceptance samples press, in the order they read:
  * negative costs, ad spend at zero on a campaign run, refund rate at 100%.
  */
-export function validate(input: BenchInput): ValidationError | null {
+export function validate(input: RawBenchInput): ValidationError | null {
   // Guards run in the order the acceptance samples read them: a negative cost
   // anywhere in the stack, then the money fields at zero, then refund rate at
   // 100%, then the per-order inputs (a negative value before an empty one).
