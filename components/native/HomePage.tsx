@@ -21,10 +21,37 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       <SiteHeader config={config} currentPath={route?.path} />
       <main id="main" className="rc-main">
         <Container>
-          <HeroTool title={page.h1} intro={page.heroText}>
+          <HeroTool title={page.h1} intro={page.heroText} id="tool">
             <RoasProfitBench strings={strings} />
           </HeroTool>
         </Container>
+        <div className="ss-full">
+          <div className="ss-container">
+            <figure className="rc-figure">
+              <figcaption className="rc-figure__cap">
+                What the calculator works out from your ad numbers
+              </figcaption>
+              <div className="rc-figure__flow">
+                <div className="rc-figure__col">
+                  <span className="rc-figure__label">You enter</span>
+                  <span className="rc-figure__chip">Ad spend</span>
+                  <span className="rc-figure__chip">Attributed revenue</span>
+                  <span className="rc-figure__chip">Costs per order</span>
+                </div>
+                <span className="rc-figure__arrow" aria-hidden="true">
+                  →
+                </span>
+                <div className="rc-figure__col">
+                  <span className="rc-figure__label">It returns</span>
+                  <span className="rc-figure__chip">ROAS</span>
+                  <span className="rc-figure__chip">Break-even ROAS</span>
+                  <span className="rc-figure__chip">Max CPA</span>
+                  <span className="rc-figure__chip">Profit per order</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
         <ContentSections sections={page.sections} />
         <Faq items={page.faq ?? []} />
         <ClosingBand

@@ -19,7 +19,7 @@
     {
       "id": "formula",
       "title": "Formula",
-      "body": "Break-even ROAS = price per order ÷ contribution per order, where contribution per order = price − goods − delivery − discount − (payment % × price) − flat fee − (refund rate × price). A negative contribution means no viable break-even exists. The general break-even arithmetic is set out in [SBA's break-even guidance](https://www.sba.gov/es/node/56191), and a refunded order's share of the price comes from [GOV.UK's guidance on returned goods](https://www.gov.uk/hmrc-internal-manuals/vat-supply-and-consideration/vatsc10130)."
+      "body": "Break-even ROAS = price per order ÷ contribution per order, where contribution per order = price − goods − delivery − discount − (payment % × price) − flat fee − (refund rate × price). A negative contribution means no viable break-even exists. The general break-even arithmetic is set out in [SBA's break-even guidance](https://www.sba.gov/es/node/56191), and a refunded order's share of the price comes from [GOV.UK's guidance on returned goods](https://www.gov.uk/hmrc-internal-manuals/vat-supply-and-consideration/vatsc10130). The ratio itself is defined in [Shopify's ROAS definition](https://www.shopify.com/blog/roas-benchmarks-by-industry)."
     },
     {
       "id": "example",

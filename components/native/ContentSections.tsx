@@ -122,7 +122,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
                                 <RichText text={c} />
                               </th>
                             ) : (
-                              <td key={j}>
+                              <td key={j} data-label={s.table.columns[j]}>
                                 <RichText text={c} />
                               </td>
                             )

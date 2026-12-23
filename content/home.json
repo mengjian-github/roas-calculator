@@ -61,7 +61,16 @@
     {
       "id": "the-formula",
       "title": "The formula",
-      "body": "Break-even ROAS is the price per order divided by the contribution per order, where contribution is the price less goods, delivery, discount, the payment percentage of the price, the flat fee and the refund share of the price. A worked example with these inputs runs in the browser: see [Break-even ROAS calculator](/break-even-roas-calculator/)."
+      "body": "Break-even ROAS is the price per order divided by the contribution per order, where contribution is the price less goods, delivery, discount, the payment percentage of the price, the flat fee and the refund share of the price. A worked example with these inputs runs in the browser: see [Break-even ROAS calculator](/break-even-roas-calculator/).",
+      "table": {
+        "caption": "Worked example: one $50 order with $15 goods, $5 delivery, $2 fees and no refunds",
+        "columns": ["Step", "Math", "Result"],
+        "rows": [
+          { "cells": ["Contribution per order", "$50 − $15 − $5 − $2", "$28.00"] },
+          { "cells": ["Break-even ROAS", "$50 ÷ $28", "1.79"] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     },
     {
       "id": "what-its-not",
