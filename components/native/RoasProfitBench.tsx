@@ -66,15 +66,19 @@ const INPUT_KEY: Record<FieldId, keyof BenchInput> = {
   "flat-fee": "flatFee",
   "refund-rate": "refundRate",
   "target-roas": "targetRoas",
-  currency: "adSpend",
-  preset: "adSpend",
-};
+  // `currency` and `preset` are field ids without an engine key: they are
+  // handled in the component (the currency select, the sample loader) and
+  // must never be mapped onto an engine value here.
+} as const;
+
+const ENGINE_KEYS = Object.values(INPUT_KEY) as Array<keyof BenchInput>;
 
 const SAMPLE_VALUES: Record<FieldId, string> = (() => {
   const out = {} as Record<FieldId, string>;
-  for (const [key, value] of Object.entries(SAMPLE_INPUT)) {
-    const id = Object.entries(INPUT_KEY).find(([, k]) => k === key)?.[0] as FieldId | undefined;
-    if (id != null) out[id] = String(value);
+  for (const key of ENGINE_KEYS) {
+    const id = (Object.keys(INPUT_KEY) as FieldId[]).find((k) => INPUT_KEY[k] === key);
+    const value = SAMPLE_INPUT[key];
+    if (id != null && typeof value === "number") out[id] = String(value);
   }
   return out;
 })();
@@ -85,6 +89,8 @@ function buildInput(values: Record<string, string>): BenchInput {
     const raw = values[id];
     if (raw == null || raw.trim() === "") continue;
     const n = Number(raw);
+    // Only finite numbers reach the engine; a blank field keeps the default
+    // so a negative cost is reported before any other guard.
     if (Number.isFinite(n)) input[INPUT_KEY[id]] = n;
   }
   return input;
