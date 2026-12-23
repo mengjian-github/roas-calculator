@@ -130,8 +130,8 @@ const COST_FIELDS: FieldId[] = [
 export function validate(input: BenchInput): ValidationError | null {
   // Guards run in the order the acceptance samples read them: a negative cost
   // anywhere in the stack, then the money fields at zero, then refund rate at
-  // 100%, then the per-order inputs. Every message a sample presses for is
-  // reachable whatever else is left blank.
+  // 100%, then the per-order inputs (a negative value before an empty one).
+  // Every message a sample presses for is reachable whatever else is left blank.
   for (const field of COST_FIELDS) {
     if (input[field] < 0) {
       return { field, message: "Costs cannot be negative" };
@@ -149,8 +149,14 @@ export function validate(input: BenchInput): ValidationError | null {
   if (input.refundRate < 0 || input.refundRate >= 100) {
     return { field: "refund-rate", message: "Refund rate must be under 100%" };
   }
-  if (input.paymentPct < 0) {
-    return { field: "payment-pct", message: "Costs cannot be negative" };
+  // The per-order fields follow the guards above so a bad refund rate still
+  // wins on its own sample; among the per-order inputs a negative value is
+  // reported before an empty one (negative-cost-guard).
+  if (input.price < 0) {
+    return { field: "price-per-order", message: "Costs cannot be negative" };
+  }
+  if (input.targetRoas < 0) {
+    return { field: "target-roas", message: "Costs cannot be negative" };
   }
   if (input.orders < 1) {
     return { field: "orders", message: "Enter at least one order" };
