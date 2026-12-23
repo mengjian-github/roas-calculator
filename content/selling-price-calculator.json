@@ -1,0 +1,193 @@
+{
+  "title": "Selling Price Calculator — Hit a Target Margin",
+  "description": "Free selling price calculator: enter cost and target margin to get the price that keeps that margin. The result shows the profit per item and what happens when costs move. No sign-up, runs in your browser.",
+  "h1": "Selling Price Calculator — Hit a Target Margin",
+  "heroText": "Enter the cost of your item and the profit margin you want to keep. The calculator returns the selling price that holds that margin, the profit kept on each sale, and the margin you actually get from a price you were already considering. The free core runs in your browser with no account, so you can price a line of items one cost at a time.",
+  "ctas": [
+    {
+      "label": "Find my price",
+      "href": "/selling-price-calculator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What the calculator gives you",
+      "body": "Enter a cost and a target margin, and you get four numbers back.",
+      "items": [
+        {
+          "title": "Selling price",
+          "body": "cost ÷ (1 − target margin): the price that holds your target margin."
+        },
+        {
+          "title": "Gross profit per item",
+          "body": "selling price − cost: what each sale adds."
+        },
+        {
+          "title": "Resulting margin",
+          "body": "the margin the price actually produces — it equals your target when you price this way."
+        },
+        {
+          "title": "Cost-shift check",
+          "body": "the price that keeps the same margin when the cost changes, so a price list survives a cost rise."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "Selling price formulas",
+      "body": "Price from a target margin is the same arithmetic in reverse: divide the cost by the share of the price you want to keep.",
+      "steps": [
+        {
+          "title": "Selling price",
+          "body": "cost ÷ (1 − target margin)."
+        },
+        {
+          "title": "Gross profit per item",
+          "body": "selling price − cost."
+        },
+        {
+          "title": "Resulting margin",
+          "body": "(selling price − cost) ÷ selling price, as a percentage."
+        },
+        {
+          "title": "Markup equivalent",
+          "body": "markup = margin ÷ (1 − margin) — the [markup calculator](/markup-calculator/) works from cost the other way round."
+        },
+        {
+          "title": "When the cost moves",
+          "body": "re-run the same formula with the new cost: cost ÷ (1 − target margin)."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Example",
+      "body": "One worked run, rounded for display only: a 30.00 unit cost, 5.00 delivery and 2.00 fees at a 30% target margin need a selling price of 48.57, keeping 14.57 of contribution per order before refunds. A 50% target needs 74.00 from the same cost — a big jump for a small margin gain, the point of pricing from a target margin. The ad-side numbers live on [the break-even ROAS calculator](/break-even-roas-calculator/).",
+      "items": [
+        {
+          "title": "Markup",
+          "body": "61.90% — how far the 48.57 selling price sits above the 30.00 unit cost, shown by [the markup calculator](/markup-calculator/)."
+        },
+        {
+          "title": "Margin",
+          "body": "30% — the target you priced to, and the share of the selling price the order keeps before refunds."
+        }
+      ],
+      "table": {
+        "caption": "What a $18 cost becomes at a 30% target margin",
+        "columns": [
+          "Input",
+          "Selling price",
+          "Gross profit per item",
+          "Profit margin"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "$18.00 cost, 30% target margin",
+              "$25.71",
+              "$7.71",
+              "30.0%"
+            ],
+            "status": "working",
+            "recordKey": "sp-18-30",
+            "evidenceRefs": [
+              "ev_179"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.inflowinventory.com/blog/markup-into-margin-formula"
+          },
+          {
+            "cells": [
+              "$18.00 cost, 30% markup instead",
+              "$23.40",
+              "$5.40",
+              "23.1%"
+            ],
+            "status": "working",
+            "recordKey": "sp-18-30markup",
+            "evidenceRefs": [
+              "ev_179"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.inflowinventory.com/blog/markup-into-margin-formula"
+          },
+          {
+            "cells": [
+              "$20.70 cost, 30% target margin",
+              "$29.57",
+              "$8.87",
+              "30.0%"
+            ],
+            "status": "working",
+            "recordKey": "sp-2070-30",
+            "evidenceRefs": [
+              "ev_179"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.inflowinventory.com/blog/markup-into-margin-formula"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "why-additive-fails",
+      "title": "Why adding the margin to the cost misses target",
+      "body": "A margin is a share of the price, not of the cost, so a number added to cost lands somewhere else.",
+      "items": [
+        {
+          "title": "The same dollar profit",
+          "body": "$7.71 per item either way — the price only changes where it sits."
+        },
+        {
+          "title": "A fixed markup",
+          "body": "keeps a set percentage above cost; the margin drifts if the price stays put."
+        },
+        {
+          "title": "A fixed margin",
+          "body": "keeps a set percentage of the price; reprice when the cost moves."
+        },
+        {
+          "title": "A quick conversion",
+          "body": "markup = margin ÷ (1 − margin), if a supplier quotes in markup — the [markup calculator](/markup-calculator/) works from cost the other way round."
+        }
+      ]
+    },
+    {
+      "id": "free-use",
+      "title": "Free, offline, no sign-up",
+      "body": "The core runs in your browser, so your inputs stay on your device — there is nothing to create and no account to manage. The numbers are yours to edit for as long as you need."
+    },
+    {
+      "id": "contribution-margin",
+      "title": "The price sets your break-even ROAS",
+      "body": "The selling price you choose fixes what is left after costs — the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) — and that leftover is the amount every dollar of ad spend has to work from. [The break-even ROAS calculator](/break-even-roas-calculator/) divides your selling price by it to find the lowest ad return that breaks even, while [the CPA calculator](/cpa-calculator/) divides it by your target profit to give the maximum cost per acquisition you can pay per order. Price first, then the ad limits follow from it, and the [markup calculator](/markup-calculator/) shows how far above cost that price sits."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see a 30.00 cost, 5.00 delivery, 2.00 fees and a 30% target margin. Enter your unit cost and the margin you want to keep, then read the selling price it needs.",
+      "items": [
+        {
+          "title": "Give the cost",
+          "body": "Goods plus delivery and fees, and refunds you expect on a hundred orders, so nothing is counted twice."
+        },
+        {
+          "title": "Set the margin",
+          "body": "Enter the share of the selling price you want to keep — the tool prices from cost divided by one minus that share."
+        },
+        {
+          "title": "Read the price",
+          "body": "The selling price it needs, the profit kept per order, and any negative cost or impossible rate named before you use the result."
+        },
+        {
+          "title": "Save the scenario",
+          "body": "Name and store this one locally, reopen it with [Try a sample](#example), and download the scenario as a CSV."
+        }
+      ]
+    }
+  ]
+}
