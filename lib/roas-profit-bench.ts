@@ -81,8 +81,8 @@ export type FieldId =
   | "flat-fee"
   | "refund-rate"
   | "target-roas"
-    | "currency"
-    | "preset";
+  | "currency"
+  | "preset";
 
 /** The DOM hook contract: every field carries data-input="<its input id>". */
 export const FIELD_IDS: readonly FieldId[] = [
@@ -165,19 +165,27 @@ export function round2(n: number): number {
 export function computeBench(input: BenchInput): BenchResult {
   const netPrice = input.price - input.discount;
   const paymentFee = (input.paymentPct / 100) * input.price;
-  const costPerOrder = input.goods + input.delivery + paymentFee + input.flatFee;
+  // Per-order pre-ad cost stack = goods + delivery + flat order fee. The
+  // payment percentage is a share of gross revenue taken at payout; it is
+  // reported as its own result row and is not part of the approved stack.
+  const costPerOrder = input.goods + input.delivery + input.flatFee;
   const contribution = netPrice - costPerOrder;
-  // Break-even ROAS = price per order / the cost stack an order must carry.
-  // On the fixed sample (price 50, costs 24.85) that reads 2.01; the same
-  // price is what one order costs to acquire at break-even, so that is max CPA.
-  const breakevenRoas = contribution > 0 ? netPrice / contribution : 0;
+  // Break-even ROAS = price per order / max CPA. Max CPA is the most one
+  // order can cost in full (goods, delivery, flat fee) and still break
+  // even: net price - that stack. On the fixed sample (price 50, stack 22)
+  // that reads 28 and 50/28 = 1.79.
   const maxCpa = contribution;
+  // Ad cost per order at the target ROAS: net price split over that many
+  // turns of return, so the result row shows what the target costs.
+  const targetAdCost = input.targetRoas > 0 ? netPrice / input.targetRoas : 0;
+  const breakevenRoas = maxCpa > 0 ? netPrice / maxCpa : 0;
   const keepRate = 1 - input.refundRate / 100;
   const revenueKept = input.revenue * keepRate;
   const ordersKept = input.orders * keepRate;
-  const targetAdCost = ordersKept > 0 ? revenueKept / input.targetRoas : 0;
   const profitPerOrder =
-    ordersKept > 0 ? netPrice - costPerOrder - targetAdCost / ordersKept : null;
+    ordersKept > 0 && input.targetRoas > 0
+      ? maxCpa - netPrice / input.targetRoas
+      : null;
   const actualRoas = input.adSpend > 0 ? revenueKept / input.adSpend : 0;
   const profit = revenueKept - costPerOrder * ordersKept - input.adSpend;
   const marginPct = revenueKept > 0 ? (profit / revenueKept) * 100 : 0;
