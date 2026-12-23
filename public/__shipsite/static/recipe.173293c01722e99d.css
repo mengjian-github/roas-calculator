@@ -48,6 +48,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;
 @media (prefers-reduced-motion:reduce){.ss-motion{transition:none}}
 .rc-main,.rc-section,.rc-faq,.rc-closing{color:var(--text-invert)}
 .rc-main h1,.rc-main h2,.rc-main h3,.rc-section h2,.rc-faq h2,.rc-figure h2{color:var(--text-invert)}
+.rc-main,.rc-section,.rc-faq,.rc-closing{max-inline-size:760px}
+.rc-prose{margin-block:0}
+.rc-steps li,.rc-list li{margin-block:.5em}
 .rc-prose,.rc-list,.rc-steps,.rc-prose p,.rc-list li,.rc-steps li,.rc-list strong,.rc-list span,.rc-steps strong,.rc-steps span{color:var(--text-invert)}
 .rc-prose a,.rc-list a,.rc-steps a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .rc-section .ss-field-label,.rc-section .ss-field-value,.rc-section .ss-legend,.rc-section .ss-card dt,.rc-section .ss-alert,.rc-figure__cap,.rc-figure__label,.rc-table caption,.rc-table thead th,.rc-table td::before{color:var(--text-invert-quiet)}

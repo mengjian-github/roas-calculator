@@ -29,7 +29,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           <div className="ss-container">
             <figure className="rc-figure">
               <figcaption className="rc-figure__cap">
-                What the calculator works out from your ad numbers
+                <span>What the calculator works out from your ad numbers</span>
               </figcaption>
               <div className="rc-figure__flow">
                 <div className="rc-figure__col">
