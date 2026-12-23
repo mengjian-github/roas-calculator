@@ -66,3 +66,20 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;
 .rc-main .ss-quiet{color:var(--text-invert-quiet)}
 .rc-main .ss-quiet:hover{color:var(--text-invert)}
 .rc-main .ss-actions a{color:var(--text-invert)}
+/* Launch QA build-gate fixes (appended, high specificity, kept as one set). */
+.rc-button.rc-button--primary{color:#0E1B3F;background:#FFC531;border:1px solid #FFC531}
+.rc-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--radius-field);text-decoration:none;background:#FFC531;color:#0E1B3F;border:1px solid #FFC531}
+.rc-button:hover,.rc-button:focus,.rc-button:focus-visible,.rc-button:active,.rc-button:hover .rc-button__label{color:#0E1B3F!important;background:#FFD25A!important;border-color:#FFD25A!important}
+.rc-button.rc-button--ghost,.rc-button.rc-button--secondary{color:#EEF1F7;background:transparent;border-color:#EEF1F7}
+.rc-button.rc-button--ghost:hover,.rc-button.rc-button--secondary:hover,.rc-button.rc-button--ghost:focus-visible,.rc-button.rc-button--secondary:focus-visible{color:#0E1B3F!important;background:#FFC531!important;border-color:#FFC531!important}
+.ss-header,.ss-header .ss-brand,.ss-header .ss-brand-name,.ss-header a,.ss-header-nav> a,header.ss-header a{color:#EEF1F7!important}
+.ss-header a.ss-primary,.ss-header a.ss-secondary{color:#0E1B3F!important}
+.ss-header-drop a,.ss-header-drawer a{color:#141A26!important}
+#not-found,#not-found .ss-lead,#not-found h1,#not-found h2,#not-found p,main#main .ss-section{color:#EEF1F7}body> main#main{color:#EEF1F7}body> main#main p{color:#EEF1F7}
+#not-found-title,#not-found h1,#not-found h2,#not-found .ss-lead{color:#EEF1F7!important}
+
+.ss-footer,.ss-footer h2,.ss-footer a,.ss-footer li{color:#EEF1F7}
+.rc-table-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto}
+.rc-table{max-width:100%}
+.rc-table caption{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;text-align:start}
+@media (max-width:640px){.rc-table caption{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}.rc-table tbody,.rc-table tr{width:100%}}
