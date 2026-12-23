@@ -98,12 +98,16 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
             </ol>
           ) : null}
           {s.table ? (
+            (() => {
+              const table = s.table;
+              if (!table) return null;
+              return (
             <div className="ss-scroll rc-table-wrap">
               <table className="rc-table">
-                <caption>{s.table.caption}</caption>
+                <caption>{table.caption}</caption>
                 <thead>
                   <tr>
-                    {s.table.columns.map((h) => (
+                    {table.columns.map((h) => (
                       <th key={h} scope="col">
                         {h}
                       </th>
@@ -111,7 +115,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {s.table.rows.map((row, i) => {
+                  {table.rows.map((row, i) => {
                     const cells = cellsOf(row);
                     return (
                       <Fragment key={recordKeyOf(row, i)}>
@@ -122,7 +126,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
                                 <RichText text={c} />
                               </th>
                             ) : (
-                              <td key={j} data-label={s.table.columns[j]}>
+                              <td key={j} data-label={table.columns[j]}>
                                 <RichText text={c} />
                               </td>
                             )
@@ -134,6 +138,8 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
                 </tbody>
               </table>
             </div>
+              );
+            })()
           ) : null}
         </Section>
       ))}
