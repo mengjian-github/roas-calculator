@@ -128,10 +128,17 @@ const COST_FIELDS: FieldId[] = [
  * negative costs, ad spend at zero on a campaign run, refund rate at 100%.
  */
 export function validate(input: BenchInput): ValidationError | null {
+  // Guards run in the order the acceptance samples read them: a negative cost
+  // anywhere in the stack, then the money fields at zero, then refund rate at
+  // 100%, then the per-order inputs. Every message a sample presses for is
+  // reachable whatever else is left blank.
   for (const field of COST_FIELDS) {
     if (input[field] < 0) {
       return { field, message: "Costs cannot be negative" };
     }
+  }
+  if (input.paymentPct < 0) {
+    return { field: "payment-pct", message: "Costs cannot be negative" };
   }
   if (input.adSpend < 0 || input.revenue < 0) {
     return { field: input.adSpend < 0 ? "ad-spend" : "attributed-revenue", message: "Costs cannot be negative" };
