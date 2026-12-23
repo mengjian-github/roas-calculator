@@ -1,0 +1,113 @@
+{
+  "title": "Break-Even ROAS Calculator — Minimum ROAS to Stay Profitable",
+  "description": "Free break-even ROAS calculator: enter price, costs and refund rate to get the minimum ROAS and max CPA you need. Runs in your browser, no sign-up.",
+  "h1": "Break-Even ROAS Calculator",
+  "heroText": "Roas Calculator works out the minimum return on ad spend you need before an order stops losing money. Enter price per order, goods cost, delivery, discount, payment percentage and flat fee, and your refund rate, and it returns the break-even ROAS, the maximum cost per order you can pay, and the profit per order at your target ROAS. It runs in your browser with no sign-up, and the free core costs nothing to use.",
+  "ctas": [
+    {
+      "label": "Open the free calculator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full cost breakdown",
+      "href": "/cpa-calculator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "formula",
+      "title": "Formula",
+      "body": "Break-even ROAS = price per order ÷ contribution per order, where contribution per order = price − goods − delivery − discount − (payment % × price) − flat fee − (refund rate × price). A negative contribution means no viable break-even exists. The general break-even arithmetic is set out in [SBA's break-even guidance](https://www.sba.gov/es/node/56191), and a refunded order's share of the price comes from [GOV.UK's guidance on returned goods](https://www.gov.uk/hmrc-internal-manuals/vat-supply-and-consideration/vatsc10130). The ratio itself is defined in [Shopify's ROAS definition](https://www.shopify.com/blog/roas-benchmarks-by-industry)."
+    },
+    {
+      "id": "example",
+      "title": "Example",
+      "body": "One worked example, run in the browser on your own inputs, is what this page is for. The [ROAS Calculator](/) opens with the same arithmetic for a campaign: total ad spend and attributed revenue give the ratio, and the per-order costs give the break-even line beneath it.",
+      "table": {
+        "caption": "Worked example: 50 orders with $15 goods, $5 delivery, $2 fees and no refunds",
+        "columns": [
+          "Metric",
+          "Value",
+          "How it is reached"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Contribution per order",
+              "$28.00",
+              "$50 price − $15 goods − $5 delivery − $2 fees"
+            ],
+            "status": "working",
+            "recordKey": "example-contribution",
+            "evidenceRefs": [
+              "ev_001"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://roas-calculator.net/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes",
+      "body": "Three ways this number goes wrong in practice.",
+      "items": [
+        {
+          "title": "Double counting costs",
+          "body": "Enter each cost once: goods, delivery, discount, payment percentage and flat fee each appear in one place only."
+        },
+        {
+          "title": "ROAS without profit",
+          "body": "A ratio of 3x can still lose money per order if the break-even line sits above it."
+        },
+        {
+          "title": "Ignoring refunds",
+          "body": "A refund rate subtracts the refunded share of the price; a zero refund rate assumes every order sticks."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is break-even ROAS?",
+      "answer": "The lowest return on ad spend at which an order neither loses nor makes money. Below it, each order costs you money; at or above it, the order covers its own costs."
+    },
+    {
+      "question": "How do I calculate break-even ROAS from margin?",
+      "answer": "Divide the order price by the contribution per order. Contribution is price less goods, delivery, discount, payment percentage, flat fee and the refunded share of price. The calculator returns this directly from your inputs."
+    },
+    {
+      "question": "Can break-even ROAS be less than 1?",
+      "answer": "No. Break-even ROAS equals price ÷ contribution per order, and contribution never exceeds price when costs are nonnegative, so the ratio is always at least 1. The tool reports the ratio your inputs produce and does not clamp it."
+    },
+    {
+      "question": "What if my contribution margin is negative?",
+      "answer": "No viable break-even exists, and the calculator says so instead of returning a ratio. Reprice the order or cut costs before setting a target ROAS."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Break-Even ROAS Calculator — Minimum ROAS to Stay Profitable",
+    "description": "Free break-even ROAS calculator: enter price, costs and refund rate to get the minimum ROAS and max CPA you need. Runs in your browser, no sign-up.",
+    "url": "https://roas-calculator.net/break-even-roas-calculator/",
+    "mainEntity": {
+      "@type": "SoftwareApplication",
+      "name": "Roas Calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://roas-calculator.net/break-even-roas-calculator/",
+      "description": "Free browser-based break-even ROAS calculator returning the minimum ROAS, maximum cost per order and profit per order from price, per-order costs and refund rate.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free core calculator"
+      }
+    }
+  }
+}

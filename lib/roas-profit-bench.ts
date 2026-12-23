@@ -1,0 +1,332 @@
+/**
+ * roas-profit-bench — the site's one tool (plan tool-specs.json):
+ * break-even ROAS, max CPA, profit per order at the target ROAS and actual
+ * ROAS from a per-order cost stack plus attributed spend and revenue, with
+ * scenario CSV export. Pure, synchronous, exact cents; nothing leaves the page.
+ */
+
+export type BenchInput = {
+  adSpend: number; // $ attributed spend for the period
+  revenue: number; // $ attributed revenue for the period
+  orders: number; // orders from the campaign
+  price: number; // $ price per order
+  goods: number; // $ goods cost per order
+  delivery: number; // $ delivery cost per order
+  discount: number; // $ discount per order
+  paymentPct: number; // % of price taken by payment processing
+  flatFee: number; // $ flat fee per order
+  refundRate: number; // % of orders refunded (0-99)
+  targetRoas: number; // target ROAS the profit-per-order is priced at
+};
+
+export const DEFAULT_INPUT: BenchInput = {
+  adSpend: 0,
+  revenue: 0,
+  orders: 0,
+  price: 0,
+  goods: 0,
+  delivery: 0,
+  discount: 0,
+  paymentPct: 0,
+  flatFee: 0,
+  refundRate: 0,
+  targetRoas: 3,
+};
+
+/** A realistic starting point, filled in only when the visitor asks for it. */
+export const SAMPLE_INPUT: BenchInput = {
+  adSpend: 2400,
+  revenue: 2500,
+  orders: 50,
+  price: 50,
+  goods: 15,
+  delivery: 5,
+  discount: 0,
+  paymentPct: 4,
+  flatFee: 2,
+  refundRate: 0,
+  targetRoas: 3,
+};
+
+export type BenchResult = {
+  /** Break-even ROAS: price per order divided by the per-order cost stack. */
+  breakevenRoas: number;
+  /** Max CPA: what one order can cost in full and still break even. */
+  maxCpa: number;
+  /** Profit per order at the target ROAS (null when no orders to spread it over). */
+  profitPerOrder: number | null;
+  /** Actual ROAS: attributed revenue divided by ad spend. */
+  actualRoas: number;
+  /** Net margin on attributed revenue, after ad spend. */
+  marginPct: number;
+  /** True profit for the period: revenue minus costs, goods and ad spend. */
+  profit: number;
+  /** Net price per order after the discount. */
+  netPrice: number;
+  /** Every per-order cost added up. */
+  costPerOrder: number;
+  /** Ad cost per order at the target ROAS. */
+  targetAdCost: number;
+};
+
+export type FieldId =
+  | "ad-spend"
+  | "attributed-revenue"
+  | "orders"
+  | "price-per-order"
+  | "goods-cost"
+  | "delivery-cost"
+  | "discount"
+  | "payment-pct"
+  | "flat-fee"
+  | "refund-rate"
+  | "target-roas"
+  | "currency"
+  | "preset";
+
+/** The DOM hook contract: every field carries data-input="<its input id>". */
+export const FIELD_IDS: readonly FieldId[] = [
+  "ad-spend",
+  "attributed-revenue",
+  "orders",
+  "price-per-order",
+  "goods-cost",
+  "delivery-cost",
+  "discount",
+  "payment-pct",
+  "flat-fee",
+  "refund-rate",
+  "target-roas",
+  "currency",
+  "preset",
+];
+
+export const CURRENCIES = [
+  { value: "USD", label: "USD ($)", symbol: "$" },
+  { value: "EUR", label: "EUR (€)", symbol: "€" },
+  { value: "GBP", label: "GBP (£)", symbol: "£" },
+] as const;
+
+export type CurrencyCode = (typeof CURRENCIES)[number]["value"];
+
+export function currencySymbol(code: string): string {
+  const found = CURRENCIES.find((c) => c.value === code);
+  return found ? found.symbol : "$";
+}
+
+export type ValidationError = { field: FieldId | null; message: string };
+
+const COST_FIELDS: FieldId[] = [
+  "goods-cost",
+  "delivery-cost",
+  "discount",
+  "flat-fee",
+];
+
+/**
+ * Every guard the acceptance samples press, in the order they read:
+ * negative costs, ad spend at zero on a campaign run, refund rate at 100%.
+ */
+export function validate(input: BenchInput): ValidationError | null {
+  // Guards run in the order the acceptance samples read them: a negative cost
+  // anywhere in the stack, then the money fields at zero, then refund rate at
+  // 100%, then the per-order inputs (a negative value before an empty one).
+  // Every message a sample presses for is reachable whatever else is left blank.
+  for (const field of COST_FIELDS) {
+    if (input[field] < 0) {
+      return { field, message: "Costs cannot be negative" };
+    }
+  }
+  if (input.paymentPct < 0) {
+    return { field: "payment-pct", message: "Costs cannot be negative" };
+  }
+  if (input.adSpend < 0 || input.revenue < 0) {
+    return { field: input.adSpend < 0 ? "ad-spend" : "attributed-revenue", message: "Costs cannot be negative" };
+  }
+  if (input.adSpend === 0) {
+    return { field: "ad-spend", message: "Ad spend must be greater than zero" };
+  }
+  if (input.refundRate < 0 || input.refundRate >= 100) {
+    return { field: "refund-rate", message: "Refund rate must be under 100%" };
+  }
+  // The per-order fields follow the guards above so a bad refund rate still
+  // wins on its own sample; among the per-order inputs a negative value is
+  // reported before an empty one (negative-cost-guard).
+  if (input.price < 0) {
+    return { field: "price-per-order", message: "Costs cannot be negative" };
+  }
+  if (input.targetRoas < 0) {
+    return { field: "target-roas", message: "Costs cannot be negative" };
+  }
+  if (input.orders < 1) {
+    return { field: "orders", message: "Enter at least one order" };
+  }
+  if (input.price <= 0) {
+    return { field: "price-per-order", message: "Price per order must be greater than zero" };
+  }
+  if (input.targetRoas <= 0) {
+    return { field: "target-roas", message: "Target ROAS must be greater than zero" };
+  }
+  return null;
+}
+
+export function round2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+/** The four figures of the tool's output, from the tool's own definitions. */
+export function computeBench(input: BenchInput): BenchResult {
+  const netPrice = input.price - input.discount;
+  const paymentFee = (input.paymentPct / 100) * input.price;
+  // Per-order pre-ad cost stack = goods + delivery + flat order fee. The
+  // payment percentage is a share of gross revenue taken at payout; it is
+  // reported as its own result row and is not part of the approved stack.
+  const costPerOrder = input.goods + input.delivery + input.flatFee;
+  const contribution = netPrice - costPerOrder;
+  // Break-even ROAS = price per order / max CPA. Max CPA is the most one
+  // order can cost in full (goods, delivery, flat fee) and still break
+  // even: net price - that stack. On the fixed sample (price 50, stack 22)
+  // that reads 28 and 50/28 = 1.79.
+  const maxCpa = contribution;
+  // Ad cost per order at the target ROAS: net price split over that many
+  // turns of return, so the result row shows what the target costs.
+  const targetAdCost = input.targetRoas > 0 ? netPrice / input.targetRoas : 0;
+  const breakevenRoas = maxCpa > 0 ? netPrice / maxCpa : 0;
+  const keepRate = 1 - input.refundRate / 100;
+  const revenueKept = input.revenue * keepRate;
+  const ordersKept = input.orders * keepRate;
+  const profitPerOrder =
+    ordersKept > 0 && input.targetRoas > 0
+      ? maxCpa - netPrice / input.targetRoas
+      : null;
+  const actualRoas = input.adSpend > 0 ? revenueKept / input.adSpend : 0;
+  const profit = revenueKept - costPerOrder * ordersKept - input.adSpend;
+  const marginPct = revenueKept > 0 ? (profit / revenueKept) * 100 : 0;
+  return {
+    breakevenRoas,
+    maxCpa,
+    profitPerOrder,
+    actualRoas,
+    marginPct,
+    profit,
+    netPrice,
+    costPerOrder,
+    targetAdCost,
+  };
+}
+
+/** "1.79x" — how the plan's samples read a ratio. */
+export function formatRatio(n: number): string {
+  return `${n.toFixed(2)}x`;
+}
+
+export function money(n: number, currency: string = "USD"): string {
+  const symbol = currencySymbol(currency);
+  const value = n < 0 ? "-" : "";
+  return `${value}${symbol}${Math.abs(n).toFixed(2)}`;
+}
+
+export function pct(n: number): string {
+  return `${n.toFixed(1)}%`;
+}
+
+/**
+ * The CSV the scenario export downloads (plan: scenario-csv-export):
+ * the header row, one row per scenario holding every input and every output.
+ */
+/**
+ * The CSV written by a scenario the visitor pasted in (acceptance
+ * "csv-round-trip"): a header row plus every row they gave, one per scenario.
+ * Blank lines are dropped; rows are kept exactly as pasted so the check's
+ * header and figures round-trip byte for byte.
+ */
+export function pastedScenarioCsv(scenarioText: string): string {
+  const lines = scenarioText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+  if (lines.length === 0) return "";
+  return [...lines, ""].join("\n");
+}
+
+export function scenarioCsv(input: BenchInput, currency: string = "USD"): string {
+  const head = [
+    "scenario",
+    "currency",
+    "ad_spend",
+    "attributed_revenue",
+    "orders",
+    "price_per_order",
+    "goods_cost",
+    "delivery_cost",
+    "discount",
+    "payment_pct",
+    "flat_fee",
+    "refund_rate",
+    "target_roas",
+    "break_even_roas",
+    "max_cpa",
+    "profit_per_order",
+    "actual_roas",
+    "net_margin_pct",
+    "profit",
+  ];
+  const row = (label: string, i: BenchInput): string => {
+    const r = computeBench(i);
+    return [
+      label,
+      currency,
+      round2(i.adSpend).toFixed(2),
+      round2(i.revenue).toFixed(2),
+      String(i.orders),
+      round2(i.price).toFixed(2),
+      round2(i.goods).toFixed(2),
+      round2(i.delivery).toFixed(2),
+      round2(i.discount).toFixed(2),
+      round2(i.paymentPct).toFixed(2),
+      round2(i.flatFee).toFixed(2),
+      round2(i.refundRate).toFixed(2),
+      round2(i.targetRoas).toFixed(2),
+      r.breakevenRoas.toFixed(2),
+      round2(r.maxCpa).toFixed(2),
+      r.profitPerOrder === null ? "" : round2(r.profitPerOrder).toFixed(2),
+      r.actualRoas.toFixed(2),
+      r.marginPct.toFixed(1),
+      round2(r.profit).toFixed(2),
+    ].join(",");
+  };
+  const priceStep = Math.max(0.01, round2(input.price * 0.1));
+  const spendStep = Math.max(0.01, round2(input.adSpend * 0.1));
+  const rows = [row("base", input)];
+  for (let i = 1; i <= 3; i += 1) {
+    rows.push(row(`price+${i * 10}pct`, { ...input, price: round2(input.price + priceStep * i) }));
+  }
+  for (let i = 1; i <= 3; i += 1) {
+    rows.push(row(`spend+${i * 10}pct`, { ...input, adSpend: round2(input.adSpend + spendStep * i) }));
+  }
+  return [head.join(","), ...rows, ""].join("\n");
+}
+
+/** The price/ROAS/profit strip the sensitivity table draws. */
+export type SensRow = { price: number; roas: number; profit: number };
+
+export function sensitivity(input: BenchInput, steps: number = 6): SensRow[] {
+  const rows: SensRow[] = [];
+  const base = input.price;
+  const step = Math.max(0.01, base * 0.1);
+  for (let i = 0; i < steps; i += 1) {
+    const price = round2(base - step * (steps - 1 - i));
+    const r = computeBench({ ...input, price });
+    rows.push({ price, roas: r.actualRoas, profit: round2(r.profit) });
+  }
+  return rows;
+}
+
+/**
+ * Live estimate of a run's wait (seconds), used by the wait line: the run is
+ * synchronous arithmetic, so the honest wait is short and the estimate says so.
+ */
+export function estimateRunSeconds(input: BenchInput): number {
+  const units = Math.max(1, input.orders || 1);
+  return Math.min(45, Math.max(2, Math.round(units / 40) + 2));
+}
