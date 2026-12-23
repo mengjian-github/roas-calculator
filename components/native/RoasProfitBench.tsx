@@ -12,6 +12,7 @@ import {
   sensitivity,
   money,
   formatRatio,
+  completeInput,
   type BenchInput,
   type BenchResult,
   type FieldId,
@@ -80,16 +81,25 @@ const SAMPLE_VALUES: Record<FieldId, string> = (() => {
   return out;
 })();
 
-/** The input the fields hold: a field left blank stays undefined, not zero. */
-import type { RawBenchInput } from "@/lib/roas-profit-bench";
-
 /**
  * Blank is not zero. An untouched field carries no value, so a visitor who
  * leaves Orders empty is asked for orders rather than told their empty cost
  * fields are invalid; a field they type into is read exactly as typed.
  */
 function buildInput(values: Record<string, string>): RawBenchInput {
-  const input: Partial<BenchInput> = {};
+  const input: RawBenchInput = {
+    adSpend: undefined,
+    revenue: undefined,
+    orders: undefined,
+    price: undefined,
+    goods: undefined,
+    delivery: undefined,
+    discount: undefined,
+    paymentPct: undefined,
+    flatFee: undefined,
+    refundRate: undefined,
+    targetRoas: undefined,
+  };
   for (const id of Object.keys(INPUT_KEY) as FieldId[]) {
     const raw = values[id];
     if (raw == null || raw.trim() === "") continue;
@@ -275,7 +285,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
         )}
       </div>
 
-      {bench && (
+      {bench && benchInput && (
         <div className="bench__result" data-tool-output data-tool-result aria-live="polite">
           <div className="bench__readout">
             {([

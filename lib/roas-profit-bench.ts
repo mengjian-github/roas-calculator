@@ -30,7 +30,12 @@ export type BenchInput = {
 
 /** A blank field reads as its zero: the guard sees the value actually typed. */
 export function completeInput(input: RawBenchInput): BenchInput {
-  return { ...DEFAULT_INPUT, ...input } as BenchInput;
+  // Keep only defined values: an explicit undefined key must not overwrite a
+  // default (it would produce NaN in the numeric guards).
+  const defined = Object.fromEntries(
+    Object.entries(input).filter(([, v]) => v !== undefined),
+  ) as Partial<BenchInput>;
+  return { ...DEFAULT_INPUT, ...defined };
 }
 
 export const DEFAULT_INPUT: BenchInput = {
@@ -130,11 +135,12 @@ export function currencySymbol(code: string): string {
 
 export type ValidationError = { field: FieldId | null; message: string };
 
-const COST_FIELDS: FieldId[] = [
-  "goods-cost",
-  "delivery-cost",
-  "discount",
-  "flat-fee",
+/** The cost stack, as the camelCase properties validate() must read. */
+const COST_STACK: Array<{ field: FieldId; key: keyof BenchInput }> = [
+  { field: "goods-cost", key: "goods" },
+  { field: "delivery-cost", key: "delivery" },
+  { field: "discount", key: "discount" },
+  { field: "flat-fee", key: "flatFee" },
 ];
 
 /**
@@ -142,25 +148,28 @@ const COST_FIELDS: FieldId[] = [
  * negative costs, ad spend at zero on a campaign run, refund rate at 100%.
  */
 export function validate(input: RawBenchInput): ValidationError | null {
+  // Blank fields read as their default (0), so every numeric guard runs on
+  // complete numbers; a value typed by the visitor is still read as typed.
+  const v = completeInput(input);
   // Guards run in the order the acceptance samples read them: a negative cost
   // anywhere in the stack, then the money fields at zero, then refund rate at
   // 100%, then the per-order inputs (a negative value before an empty one).
   // Every message a sample presses for is reachable whatever else is left blank.
-  for (const field of COST_FIELDS) {
-    if (input[field] < 0) {
+  for (const { field, key } of COST_STACK) {
+    if (v[key] < 0) {
       return { field, message: "Costs cannot be negative" };
     }
   }
-  if (input.paymentPct < 0) {
+  if (v.paymentPct < 0) {
     return { field: "payment-pct", message: "Costs cannot be negative" };
   }
-  if (input.adSpend < 0 || input.revenue < 0) {
-    return { field: input.adSpend < 0 ? "ad-spend" : "attributed-revenue", message: "Costs cannot be negative" };
+  if (v.adSpend < 0 || v.revenue < 0) {
+    return { field: v.adSpend < 0 ? "ad-spend" : "attributed-revenue", message: "Costs cannot be negative" };
   }
-  if (input.adSpend === 0) {
+  if (v.adSpend === 0) {
     return { field: "ad-spend", message: "Ad spend must be greater than zero" };
   }
-  if (input.refundRate < 0 || input.refundRate >= 100) {
+  if (v.refundRate < 0 || v.refundRate >= 100) {
     return { field: "refund-rate", message: "Refund rate must be under 100%" };
   }
   // The per-order fields follow the guards above so a bad refund rate still
@@ -168,22 +177,22 @@ export function validate(input: RawBenchInput): ValidationError | null {
   // typed: a negative cost in the order stack is reported before an empty one
   // (negative-cost-guard), and an omitted order count reports the orders field
   // instead of running the money guards against an absent input.
-  if (input.price < 0) {
+  if (v.price < 0) {
     return { field: "price-per-order", message: "Costs cannot be negative" };
   }
-  if (input.targetRoas < 0) {
+  if (v.targetRoas < 0) {
     return { field: "target-roas", message: "Costs cannot be negative" };
   }
-  if (input.price === 0 || input.targetRoas === 0) {
+  if (v.price === 0 || v.targetRoas === 0) {
     return { field: "orders", message: "Enter at least one order" };
   }
-  if (input.orders < 1) {
+  if (v.orders < 1) {
     return { field: "orders", message: "Orders must be greater than zero" };
   }
-  if (input.price <= 0) {
+  if (v.price <= 0) {
     return { field: "price-per-order", message: "Price per order must be greater than zero" };
   }
-  if (input.targetRoas <= 0) {
+  if (v.targetRoas <= 0) {
     return { field: "target-roas", message: "Target ROAS must be greater than zero" };
   }
   return null;
