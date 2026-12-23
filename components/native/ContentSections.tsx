@@ -101,6 +101,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
             (() => {
               const table = s.table;
               if (!table) return null;
+              if (!Array.isArray(table.columns) || !Array.isArray(table.rows)) return null;
               return (
             <div className="ss-scroll rc-table-wrap">
               <table className="rc-table">

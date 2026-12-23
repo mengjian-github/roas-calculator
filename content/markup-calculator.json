@@ -1,6 +1,6 @@
 {
   "title": "Markup Calculator — Markup %, Selling Price & Margin",
-  "description": "Free markup calculator: add a markup to your cost to get the selling price, the profit kept per item and the margin. See why a 100% markup is only a 50% margin. No sign-up, runs in your browser.",
+  "description": "Markup calculator: markup %, selling price from cost, gross profit per item, and target margin — free, in your browser.",
   "h1": "Markup Calculator — Markup %, Selling Price & Margin",
   "heroText": "Enter what the item costs you and the markup you want to add. The tool returns the selling price, the profit kept on each item, and the profit margin you get — which is lower than your markup, because a margin counts profit against the selling price. The free core runs in your browser with no account, so you can price a shelf of items straight away.",
   "ctas": [
@@ -12,9 +12,22 @@
   ],
   "sections": [
     {
+      "id": "markup-vs-margin",
+      "title": "Markup and margin, side by side",
+      "kind": "table",
+      "table": {
+        "columns": ["", "Markup", "Margin"],
+        "rows": [
+          ["Measured from", "Cost", "Selling price"],
+          ["On a 30.00 cost priced at 48.00", "60% — you add 60% on top of cost", "37.5% — the price keeps 37.5%"],
+          ["When the price is set", "Markup % of cost", "Margin % of price"]
+        ]
+      }
+    },
+    {
       "id": "what-you-get",
       "title": "What the calculator gives you",
-      "body": "Enter the cost and a markup percentage, and you get four numbers back.",
+      "body": "Enter the cost and a markup percentage, and the calculator returns the selling price and the gross profit per item. Add shipping to the cost and choose how exact to be: the result rounds to the nearest 0.01, and the currency symbol follows your entry. A discount is applied after the markup, so the final price is not simply cost times a markup factor. Use the target margin field when you know the percentage you want to hold instead of the markup you want to add. Nothing is uploaded: the arithmetic runs in your browser.",
       "items": [
         {
           "title": "Selling price",
@@ -61,7 +74,7 @@
         },
         {
           "title": "Target margin price",
-          "body": "cost ÷ (1 − target margin) — the [selling price calculator](/selling-price-calculator/) does it in one step."
+          "body": "cost ÷ (1 − target margin) — the [selling price calculator](/selling-price-calculator/) solves it in one step."
         }
       ]
     },
@@ -72,7 +85,7 @@
       "items": [
         {
           "title": "Markup",
-          "body": "60% — you keep 60% on top of cost, and the selling price is 1.60× cost."
+          "body": "You keep 60% on top of cost, and the selling price is 1.60× cost."
         },
         {
           "title": "Margin",
@@ -187,12 +200,34 @@
     {
       "id": "contribution-margin",
       "title": "Where markup meets break-even ROAS",
-      "body": "### The question a markup calculator answers\nA [markup calculator](https://www.lightspeedhq.com/blog/markup-vs-margin) answers how much you add on top of cost.\n\n### What you keep per order\nWhat you actually keep per order — the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) — is what ad tools spend from. It is your selling price minus goods, delivery, fees and refunds.\n\n- Selling price minus costs: the money one order contributes.\n- Ad tools spend from that amount, not from your markup.\n- It is what the break-even ROAS calculator and the CPA calculator work with.\n\n### What the ROAS calculators do with it\nThe [break-even ROAS calculator](/break-even-roas-calculator/) divides your selling price by it to find the lowest ad return that loses nothing. [The CPA calculator](/cpa-calculator/) subtracts your target profit per order from the same contribution margin to give the maximum cost per acquisition you can afford, so a healthy markup never hides an ad cost that eats it."
+      "body": "### The question a markup calculator answers\nA [markup calculator](https://www.lightspeedhq.com/blog/markup-vs-margin) answers how much you add on top of cost.\n\n### What you keep per order\nWhat you actually keep per order — the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) — is what ad tools spend from. It is your selling price minus goods, delivery, fees and refunds.\n\n- Selling price minus costs: the money one order contributes.\n- Ad tools spend from that amount, not from your markup.\n- It is what the break-even ROAS calculator and the CPA calculator work with.",
+      "table": {
+        "caption": "What each calculator does with one order's contribution",
+        "columns": [
+          "Calculator",
+          "What it does with the contribution"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Break-even ROAS calculator",
+              "Divides your selling price by the contribution to find the lowest ad return that loses nothing."
+            ]
+          },
+          {
+            "cells": [
+              "CPA calculator",
+              "Subtracts your target profit per order from the same contribution to give the maximum cost per acquisition you can afford, so a healthy markup never hides an ad cost that eats it."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see a worked cost of 30.00 with a 60% markup. Enter your unit cost and either the markup percentage you want to add or the selling price you already charge, then read what sits beside it.",
+      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see a worked cost of 30.00. Enter your unit cost and either the markup percentage you want to add or the selling price you already charge, then read what sits beside it.",
       "items": [
         {
           "title": "Add the cost",

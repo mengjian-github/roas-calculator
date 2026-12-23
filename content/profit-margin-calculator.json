@@ -29,7 +29,7 @@
     {
       "id": "what-you-get",
       "title": "What you get",
-      "body": "The result panel gives the two numbers a seller checks first: profit per order in your currency, and net margin as a percentage of revenue. Each cost line is listed with its amount, so you can see which one moves the margin. Nothing is uploaded — the figures stay in your browser.",
+      "body": "The result panel gives the two numbers a seller checks first: profit per order in your currency, and net margin as a percentage of revenue. Nothing is uploaded — the figures stay in your browser.",
       "items": [
         {
           "title": "Profit per order",
@@ -139,7 +139,18 @@
     {
       "id": "errors",
       "title": "When the numbers refuse",
-      "body": "Revenue must be above zero — a zero or negative sale has no margin to compute. Payment and flat fee rates outside 0–100% are rejected, negative costs are rejected, and a required value that is missing stops the calculation instead of being read as zero. Rounding happens only for display, so the percentage you see is the full-precision result written out."
+      "body": "The calculator names the problem instead of guessing:",
+      "table": {
+        "caption": "What the calculator refuses, and why",
+        "columns": ["The refusal", "What it means"],
+        "rows": [
+          { "cells": ["Revenue at or below zero", "A zero or negative sale has no margin to compute."], "recordKey": "margin-revenue-refuse" },
+          { "cells": ["Rates outside 0–100%", "Payment and flat fee rates outside the range are rejected."], "recordKey": "margin-rates" },
+          { "cells": ["Negative or missing costs", "Negative costs are rejected, and a missing required value stops the calculation rather than being read as zero."], "recordKey": "margin-costs-refuse" },
+          { "cells": ["Rounding", "Display only — the percentage you see is the full-precision result written out."], "recordKey": "margin-rounding" }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     },
     {
       "id": "related",

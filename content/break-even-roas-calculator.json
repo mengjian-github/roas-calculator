@@ -55,20 +55,16 @@
       "id": "common-mistakes",
       "title": "Common mistakes",
       "body": "Three ways this number goes wrong in practice.",
-      "items": [
-        {
-          "title": "Double counting costs",
-          "body": "Enter each cost once: goods, delivery, discount, payment percentage and flat fee each appear in one place only."
-        },
-        {
-          "title": "ROAS without profit",
-          "body": "A ratio of 3x can still lose money per order if the break-even line sits above it."
-        },
-        {
-          "title": "Ignoring refunds",
-          "body": "A refund rate subtracts the refunded share of the price; a zero refund rate assumes every order sticks."
-        }
-      ]
+      "table": {
+        "caption": "Three common mistakes and what to do instead",
+        "columns": ["Mistake", "What happens", "Instead"],
+        "rows": [
+          { "cells": ["Double counting costs", "Goods, delivery, discount, payment percentage and flat fee get entered twice.", "Enter each cost once: each one appears in a single field only."] },
+          { "cells": ["ROAS without profit", "A ratio of 3x still loses money per order if the break-even line sits above it.", "Compare the ratio with your break-even ROAS before bidding."] },
+          { "cells": ["Ignoring refunds", "A zero refund rate assumes every order sticks.", "Enter your refund rate; it subtracts the refunded share of the price."] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     }
   ],
   "faq": [
