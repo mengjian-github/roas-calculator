@@ -94,6 +94,7 @@
       "table": {
         "caption": "Free, Pro and Pro Max side by side",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Pro Max"
@@ -101,21 +102,24 @@
         "rows": [
           {
             "cells": [
-              "Price",
-              "—",
-              "$5 first month, then $12/mo"
-            ]
+      "Price",
+      "Free",
+      "$5 first month, then $12/mo",
+      "$12 first month, then $29/mo"
+    ]
           },
           {
             "cells": [
-              "Annual view",
-              "—",
-              "$10/mo, billed $120 yearly"
-            ]
+      "Annual view",
+      "Free",
+      "$10/mo, billed $120 yearly",
+      "$24.17/mo, billed $290 yearly"
+    ]
           },
           {
             "cells": [
               "Works without an account",
+              "Yes",
               "Yes",
               "Yes"
             ]
@@ -124,7 +128,8 @@
             "cells": [
               "Useful when",
               "One set of numbers at a time",
-              "Numbers arrive as spreadsheets"
+              "Numbers arrive as spreadsheets",
+              "Several products run at once"
             ]
           }
         ],

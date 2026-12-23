@@ -113,7 +113,6 @@ function NumberField({ id, value, currency, error, hint, onChange }: FieldProps)
           type="number"
           inputMode="decimal"
           step="any"
-          min="0"
           className="bench__input"
           data-tool-input={id}
           value={value}
@@ -136,7 +135,7 @@ function blankValues(): Record<FieldId, string> {
 export default function RoasProfitBench({ strings }: { strings?: Record<string, string> }) {
   void strings;
   const [values, setValues] = useState<Record<FieldId, string>>(blankValues);
-  const [showMore, setShowMore] = useState(false);
+  const [showMore, setShowMore] = useState(true);
   const [currency, setCurrency] = useState("USD");
 
   const symbol = useMemo(() => CURRENCIES.find((c) => c.value === currency)?.symbol ?? "$", [currency]);
@@ -146,7 +145,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
   const ready = err === null;
   const bench = useMemo<BenchResult | null>(() => (ready ? computeBench(input) : null), [input, ready]);
 
-  const state = err ? "validation_error" : bench ? "success" : "idle";
+  const state = err ? "error" : bench ? "success" : "idle";
 
   const setField = (id: FieldId, raw: string) => {
     setValues((prev) => ({ ...prev, [id]: raw }));
@@ -243,10 +242,9 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
           className="bench__primary primary"
           data-primary-action
           data-jtbd-action="calculate"
-          aria-disabled={ready ? undefined : "true"}
           onClick={run}
         >
-          {bench ? "Calculate again" : ready ? "Calculate" : `Enter ${err?.field ? LABELS[err.field] ?? "your numbers" : "your numbers"}`}
+          {bench ? "Calculate again" : "Calculate"}
         </button>
         {!bench && (
           <button type="button" className="bench__secondary" data-tool-sample onClick={loadSample}>
