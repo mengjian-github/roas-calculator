@@ -29,11 +29,11 @@
     {
       "id": "what-you-get",
       "title": "What you get",
-      "body": "Enter your ad spend, the orders it brought, and what is left on each order before advertising. The result panel gives your cost per order, your break-even CPA and your target CPA at once, alongside ROAS, revenue and profit. The calculations stay in your browser, so nothing about your numbers leaves the device.",
+      "body": "The bench returns cost per order and break-even CPA from your inputs, in your browser.",
       "items": [
         {
           "title": "Actual cost per order",
-          "body": "Ad spend divided by the orders the ads produced, the figure your ad account reports as CPA."
+          "body": "What one order cost in ad money, as your ad account reports it."
         },
         {
           "title": "Maximum CPA",
@@ -56,11 +56,11 @@
       "steps": [
         {
           "title": "Actual cost per order",
-          "body": "Ad spend ÷ orders = the cost of one order in ad money. $240 of spend across 60 orders gives $4 per order."
+          "body": "40 of spend across 60 orders gives $4 per order."
         },
         {
           "title": "Maximum CPA",
-          "body": "Contribution before advertising ÷ orders. Revenue minus goods, delivery, discounts, payment fees and refunds gives what one order contributes; dividing by orders sets the ceiling an order can cost and still break even."
+          "body": "Contribution before advertising ÷ orders sets the ceiling an order can cost and still break even."
         },
         {
           "title": "Target CPA",
@@ -68,7 +68,7 @@
         },
         {
           "title": "What is not counted twice",
-          "body": "Advertising is subtracted once. The maximum CPA is derived from contribution before advertising, so the ad cost is not also taken out of the per-order costs that build it."
+          "body": "The maximum CPA is derived from contribution before advertising — advertising is subtracted once."
         }
       ]
     },
@@ -139,7 +139,25 @@
     {
       "id": "errors",
       "title": "When the numbers refuse",
-      "body": "Zero ad spend leaves cost per order undefined, because nothing was spent to divide. Non-positive contribution means the order costs more than it earns before advertising, so there is no viable break-even CPA. Negative inputs, rates outside 0–100% and missing required values are rejected, and rounding happens only for display — every step is computed at full precision."
+      "body": "The calculator names the problem instead of guessing:",
+      "items": [
+        {
+          "title": "Zero ad spend",
+          "body": "Cost per order is undefined — there was nothing spent to divide."
+        },
+        {
+          "title": "Non-positive contribution",
+          "body": "The order costs more than it earns before advertising, so no break-even CPA exists."
+        },
+        {
+          "title": "Bad inputs",
+          "body": "Negative values, rates outside 0–100% and missing required fields are rejected."
+        },
+        {
+          "title": "Rounding",
+          "body": "Display only — every step is computed at full precision."
+        }
+      ]
     },
     {
       "id": "related",

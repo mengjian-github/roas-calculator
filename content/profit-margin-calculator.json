@@ -139,7 +139,13 @@
     {
       "id": "errors",
       "title": "When the numbers refuse",
-      "body": "Revenue must be above zero — a zero or negative sale has no margin to compute. Payment and flat fee rates outside 0–100% are rejected, negative costs are rejected, and a required value that is missing stops the calculation instead of being read as zero. Rounding happens only for display, so the percentage you see is the full-precision result written out."
+      "body": "The calculator names the problem instead of guessing:",
+      "items": [
+        { "title": "Revenue at or below zero", "body": "A zero or negative sale has no margin to compute." },
+        { "title": "Rates outside 0–100%", "body": "Payment and flat fee rates outside the range are rejected." },
+        { "title": "Negative or missing costs", "body": "Negative costs are rejected, and a missing required value stops the calculation rather than being read as zero." },
+        { "title": "Rounding", "body": "Display only — the percentage you see is the full-precision result written out." }
+      ]
     },
     {
       "id": "related",

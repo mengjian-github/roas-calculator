@@ -20,24 +20,17 @@
       "id": "what-you-get",
       "title": "What you get",
       "body": "One set of inputs gives four numbers you decide a bid with.",
-      "items": [
-        {
-          "title": "ROAS",
-          "body": "Attributed revenue divided by ad spend, the ratio itself, shown to two decimals."
-        },
-        {
-          "title": "Break-even ROAS",
-          "body": "The lowest return on ad spend that leaves nothing lost on the order."
-        },
-        {
-          "title": "Max CPA",
-          "body": "The most you can pay per order after goods, delivery, fees and refunds."
-        },
-        {
-          "title": "Profit per order",
-          "body": "What stays in your pocket at the ROAS you are aiming for."
-        }
-      ]
+      "table": {
+        "caption": "The four numbers the calculator returns",
+        "columns": ["Number", "What it is"],
+        "rows": [
+          { "cells": ["ROAS", "Attributed revenue divided by ad spend, shown to two decimals."] },
+          { "cells": ["Break-even ROAS", "The lowest return on ad spend that leaves nothing lost on the order."] },
+          { "cells": ["Max CPA", "The most you can pay per order after goods, delivery, fees and refunds."] },
+          { "cells": ["Profit per order", "What stays in your pocket at the ROAS you are aiming for."] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     },
     {
       "id": "how-it-works",
@@ -46,15 +39,15 @@
       "steps": [
         {
           "title": "Enter the money",
-          "body": "Ad spend, attributed revenue, price per order, goods cost, delivery, discount, the payment percentage and flat fee, and your refund rate."
+          "body": "Ad spend, attributed revenue and the orders they produced."
         },
         {
           "title": "Enter your target",
-          "body": "The ROAS you are aiming for, so profit per order is reported against a number you chose rather than a surprise."
+          "body": "The ROAS you aim for, so profit is reported against a number you chose."
         },
         {
           "title": "Read the result",
-          "body": "ROAS, break-even ROAS, max CPA and profit per order update as you type. A negative contribution means no viable break-even exists, and the tool says so instead of returning a number."
+          "body": "ROAS, break-even ROAS, max CPA and profit per order update as you type. A negative contribution means no viable break-even exists, and the tool says so."
         }
       ]
     },
