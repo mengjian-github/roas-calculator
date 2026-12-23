@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-22 · Maker chose build: The whole tree compiles: `tsc --noEmit` and `next build` pass with ZERO TypeScript errors, and every page under components/native/ renders against the shared co — why: The layer is the build, not the plan or the design: these are pure frontend type-contract errors inside components/native/*.tsx — pages and shared components (NativeRouteProps, SiteChrome, HeroTool, SectionProps, PageTable) drifted apart, p [seen 2×] (from run_e9401919-a1b)
 
 ## Open issues
-- 2026-12-23 · QA keeps finding: build-gate:/:text-invisible:desktop-1440 .ss-wordmark > span 1.03:1<1.5:1 (ink #141a26 on #0e1b3f) "Roas Calculator" — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_6ea35d37-c19-infra-qa)
+- 2026-12-23 · QA keeps finding: build-gate:/:text-invisible:desktop-1440 .ss-wordmark > span 1.03:1<1.5:1 (ink #141a26 on #0e1b3f) "Roas Calculator" — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_eb9431b5-6ac-infra-qa)
 
 ## Lessons
 _(none yet)_

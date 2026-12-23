@@ -1214,3 +1214,8 @@ a { color: inherit; }
   .rr-stat--lead .rr-stat__value { font-size: 2.2rem; }
   .rr-plan__price { font-size: 2.2rem; }
 }
+
+/* Light ink on the indigo ground the recipe sections keep (frame.css sets --text). */
+.ss-section {
+  color: #f5f7fc;
+}

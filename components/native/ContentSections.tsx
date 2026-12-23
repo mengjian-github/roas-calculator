@@ -67,7 +67,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
   return (
     <>
       {sections.map((s) => (
-        <Section key={s.id} className="rc-section" title={s.title} id={s.id}>
+        <Section key={s.id} className="rc-section ss-band" title={s.title} id={s.id}>
           <div className="rc-prose">
             <p>
               <RichText text={s.body} />
