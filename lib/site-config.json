@@ -13,7 +13,7 @@
       "description": "Free ROAS calculator: enter ad spend and attributed revenue to get break-even ROAS, max CPA and profit per order. Runs in your browser, no sign-up.",
       "index": true,
       "canonical": "/",
-      "navLabel": "ROAS Calculator",
+      "navLabel": "Break-even ROAS",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -353,10 +353,6 @@
     }
   ],
   "nav": [
-    {
-      "label": "ROAS Calculator",
-      "href": "/"
-    },
     {
       "label": "Pricing",
       "href": "/pricing/"
