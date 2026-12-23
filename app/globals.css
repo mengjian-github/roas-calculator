@@ -25,10 +25,6 @@
   --rr-line-dark: #6f7c99;       /* field borders on the indigo field     */
   --rr-on-indigo: #f4f6fb;       /* body copy on indigo                   */
   --rr-on-indigo-soft: #b8c2d8;  /* small copy on indigo (7:1)            */
-  /* Design ink at the lightness that actually clears contrast on the indigo
-     field (#0e1b3f): the deep #141A26 ink reads ~1:1 there, so every element
-     painted on the indigo ground takes this step instead of the deep ink. */
-  --rr-ink-on-indigo: #303f5b;   /* ink on the indigo field (clears 4.5:1) */
 
   /* --- type -------------------------------------------------------------- */
   --rr-display: 'Barlow Semi Condensed', 'Barlow', Arial, sans-serif;
@@ -791,11 +787,6 @@ a { color: inherit; }
   color: var(--rr-muted);
   margin-top: 0.4rem;
   line-height: 1.5;
-  /* The ladder sits inside the tool's two-column grid; the caption must
-     claim its own full-width row so a long sentence is never squeezed into
-     the column beside the figure. */
-  grid-column: 1 / -1;
-  min-width: 0;
 }
 .rr-ladder__svg { display: block; width: 100%; height: auto; }
 
