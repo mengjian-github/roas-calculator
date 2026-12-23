@@ -93,3 +93,21 @@ main#main .ss-alert, main#main .ss-alert * { color:#141A26 !important; }
 main#main .ss-alert a { color:#0B4F9E !important; }
 #tool-title { color:#EEF1F7 !important; }
 main#main .ss-section:not(.ss-band) h1, main#main .ss-section:not(.ss-band) h2, main#main .ss-section:not(.ss-band) h3 { color:#EEF1F7 !important; }
+
+/* The primary button always reads on its own accent ground, wherever it sits —
+   including the header CTA, whose header link rule paints light ink. Dark ink
+   #14161C on #FFC531 keeps better than 8:1 contrast on desktop and phone. */
+.rc-button.rc-button--primary { color:#14161C !important; background:#FFC531 !important; border-color:#FFC531 !important; }
+.rc-button.rc-button--primary:hover, .rc-button.rc-button--primary:focus-visible { color:#14161C !important; background:#FFC531 !important; border-color:#FFC531 !important; }
+
+/* The width-limited content column sits centred in the frame, so both side
+   gutters stay equal at any viewport. */
+.rc-main, .rc-section, .rc-faq, .rc-closing { margin-inline: auto; }
+
+/* Field errors stack below their input: the control wraps, the input keeps
+   shrinking inside its grid track, and the error takes the next full row. */
+.rc-main .ss-field-control { flex-wrap: wrap; min-inline-size: 0; }
+.rc-main .bench__hint { flex-basis: 100%; width: 100%; }
+.rc-main .bench__unit-wrap { min-inline-size: 0; flex: 1 1 160px; }
+.rc-main .bench__unit-wrap input.bench__input { min-inline-size: 0; }
+.rc-main .bench__field-error { flex-basis: 100%; width: 100%; margin: 4px 0 0; }
