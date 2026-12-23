@@ -79,8 +79,18 @@ const SAMPLE_VALUES: Record<FieldId, string> = (() => {
   return out;
 })();
 
-function buildInput(values: Record<string, string>): BenchInput {
-  const input: BenchInput = { ...DEFAULT_INPUT };
+/** The input the fields hold: a field left blank stays undefined, not zero. */
+export type RawBenchInput = {
+  [K in keyof BenchInput]: BenchInput[K] | undefined;
+};
+
+/**
+ * Blank is not zero. An untouched field carries no value, so a visitor who
+ * leaves Orders empty is asked for orders rather than told their empty cost
+ * fields are invalid; a field they type into is read exactly as typed.
+ */
+function buildInput(values: Record<string, string>): RawBenchInput {
+  const input: Partial<BenchInput> = {};
   for (const id of Object.keys(INPUT_KEY) as FieldId[]) {
     const raw = values[id];
     if (raw == null || raw.trim() === "") continue;

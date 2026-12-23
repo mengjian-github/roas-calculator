@@ -150,16 +150,21 @@ export function validate(input: BenchInput): ValidationError | null {
     return { field: "refund-rate", message: "Refund rate must be under 100%" };
   }
   // The per-order fields follow the guards above so a bad refund rate still
-  // wins on its own sample; among the per-order inputs a negative value is
-  // reported before an empty one (negative-cost-guard).
+  // wins on its own sample. Every value the fields can hold is read as it was
+  // typed: a negative cost in the order stack is reported before an empty one
+  // (negative-cost-guard), and an omitted order count reports the orders field
+  // instead of running the money guards against an absent input.
   if (input.price < 0) {
     return { field: "price-per-order", message: "Costs cannot be negative" };
   }
   if (input.targetRoas < 0) {
     return { field: "target-roas", message: "Costs cannot be negative" };
   }
-  if (input.orders < 1) {
+  if (input.price === 0 || input.targetRoas === 0) {
     return { field: "orders", message: "Enter at least one order" };
+  }
+  if (input.orders < 1) {
+    return { field: "orders", message: "Orders must be greater than zero" };
   }
   if (input.price <= 0) {
     return { field: "price-per-order", message: "Price per order must be greater than zero" };
