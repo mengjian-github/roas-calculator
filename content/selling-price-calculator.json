@@ -72,7 +72,7 @@
         },
         {
           "title": "Margin",
-          "body": "30% — the target you priced to, and the share of the selling price the order keeps before refunds."
+          "body": "The share of the selling price the order keeps before refunds."
         }
       ],
       "table": {
@@ -169,7 +169,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see the worked run above. Enter your unit cost and the margin you want to keep, then read the selling price it needs.",
+      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields. Enter your unit cost and the margin you want to keep, then read the selling price it needs.",
       "items": [
         {
           "title": "Give the cost",

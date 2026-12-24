@@ -19,17 +19,17 @@
     {
       "id": "what-you-get",
       "title": "What you get",
-      "body": "One set of inputs gives four numbers you decide a bid with. [ROAS](#how-it-works) is attributed revenue divided by ad spend, break-even ROAS is the lowest return that loses nothing on the order, max CPA is the most you can pay per order after goods, delivery, fees and refunds, and profit per order is what stays in your pocket at the ROAS you are aiming for."
+      "body": "One set of inputs gives four numbers you decide a bid with: break-even ROAS, max CPA, profit per order and the ROAS you are aiming for."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Enter the money, enter your target, read the result: ad spend, attributed revenue and the orders they produced, then the ROAS you aim for, so profit is reported against a number you chose. ROAS, break-even ROAS, max CPA and profit per order update as you type. A negative contribution means no viable break-even exists, and the tool says so."
+      "body": "Enter the money, enter your target, read the result: ad spend, attributed revenue and the orders they produced, then the ROAS you aim for, so profit is reported against a number you chose. The four numbers update as you type, and a negative contribution means no viable break-even exists — the tool says so."
     },
     {
       "id": "the-formula",
       "title": "The formula",
-      "body": "Break-even ROAS is the price per order divided by the contribution per order, where contribution is the price less goods, delivery, discount, the payment percentage of the price, the flat fee and the refund share of the price. A worked example with these inputs runs in the browser: see [Break-even ROAS calculator](/break-even-roas-calculator/)."
+      "body": "Break-even ROAS is the price per order divided by the contribution left on that order after your costs. The full formula, its edge cases and a worked example are on the [Break-even ROAS calculator](/break-even-roas-calculator/)."
     }
   ],
   "faq": [
