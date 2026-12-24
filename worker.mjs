@@ -7,6 +7,10 @@
 // Static pages are served from the built dist/ by the ASSETS binding; this
 // script only takes over /api/* (and adds no headers of its own for pages).
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
+
 const API_PREFIX = "/api";
 
 // --- Post-decision relay --------------------------------------------------
@@ -152,6 +156,179 @@ async function checkRateLimit(db, key, windowSeconds, max) {
   return true;
 }
 
+// --- Session routes (shipsite_sessions, written by lib/shipsite-auth.mjs) --
+// GET /api/auth/me: the signed-in user and plan from an unexpired session
+// row (token_hash = SHA-256 hex of the shipsite_session cookie token).
+// POST /api/auth/logout: revokes that row and clears both session cookies.
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function readCookie(request, name) {
+  const header = request.headers.get("cookie");
+  if (!header) return "";
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx < 0) continue;
+    if (part.slice(0, idx).trim() === name) return part.slice(idx + 1).trim();
+  }
+  return "";
+}
+
+function sessionCookie(name, value, maxAgeSeconds) {
+  const attrs = [
+    `${name}=${value}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${maxAgeSeconds}`,
+  ];
+  if (maxAgeSeconds > 0) attrs.push("Secure");
+  return attrs.join("; ");
+}
+
+async function findSession(db, token) {
+  if (!db || !token) return null;
+  const hash = await sha256Hex(token);
+  const row = await db
+    .prepare(
+      `SELECT id, token_hash, user_sub, user_email, name, picture, expires_at
+       FROM shipsite_sessions WHERE token_hash = ?`
+    )
+    .bind(hash)
+    .first();
+  if (!row) return null;
+  if (!row.expires_at || Number.isNaN(Date.parse(row.expires_at))) return null;
+  if (Date.parse(row.expires_at) <= Date.now()) return null;
+  return row;
+}
+
+async function handleAuthMe(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  const row = await findSession(env.DB, token);
+  if (!row) {
+    // Unexpired session required; no session (or expired) answers 401 with
+    // signedIn:false. D1 unavailable behaves like no session, never like
+    // signed in.
+    return json({ signedIn: false }, 401);
+  }
+  const planRow = env.DB
+    ? await env.DB
+        .prepare(
+          `SELECT tier FROM shipsite_entitlements
+           WHERE project_id = ? AND (user_sub = ? OR user_email = ?)
+           ORDER BY updated_at DESC LIMIT 1`
+        )
+        .bind(env.SHIPSITE_PROJECT_ID || "", row.user_sub || "", row.user_email || "")
+        .first()
+    : null;
+  const plan =
+    planRow && typeof planRow.tier === "string" && planRow.tier ? planRow.tier : "free";
+  const subscription = plan !== "free" && planRow != null;
+  return json({
+    signedIn: true,
+    user: {
+      email: row.user_email || "",
+      name: row.name || "",
+      picture: row.picture || "",
+    },
+    plan,
+    subscription,
+  });
+}
+
+async function handleAuthLogout(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  const row = token ? await findSession(env.DB, token) : null;
+  if (env.DB && row) {
+    try {
+      await env.DB
+        .prepare("DELETE FROM shipsite_sessions WHERE id = ?")
+        .bind(row.id)
+        .run();
+    } catch (err) {
+      console.error("logout revoke failed", err);
+    }
+  }
+  const wantsHtml =
+    (request.headers.get("accept") || "").includes("text/html") ||
+    request.headers.get("sec-fetch-dest") === "document";
+  const cookieHeader = [
+    sessionCookie("shipsite_session", "", 0),
+    sessionCookie("shipsite_session_hint", "", 0),
+  ].join(", ");
+  if (wantsHtml) {
+    // Browser navigation: 303 back to /, cookies cleared.
+    return new Response(null, {
+      status: 303,
+      headers: { location: "/", "set-cookie": cookieHeader },
+    });
+  }
+  // fetch(): JSON, cookies cleared.
+  return json({ signedIn: false }, 200, { "set-cookie": cookieHeader });
+}
+
+async function handlePayWebhook(request, env) {
+  // The platform relay module (mounted above) verifies STRIPE_WEBHOOK_SECRET
+  // and OWNER_RELAY_SECRET; this site's own route verifies the Stripe
+  // signature itself and then calls the same shared fulfillment.
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  if (typeof secret !== "string" || secret.length === 0) {
+    return json({ error: "webhook_unavailable" }, 503);
+  }
+  const signature = request.headers.get("stripe-signature");
+  if (!signature) return json({ error: "missing_signature" }, 400);
+  const rawBody = await request.text();
+  const parts = String(signature).split(",").map((s) => s.trim());
+  const timestamp = parts.find((s) => s.startsWith("t="))?.slice(2);
+  const v1 = parts.filter((s) => s.startsWith("v1=")).map((s) => s.slice(3));
+  const t = Number(timestamp);
+  if (!timestamp || v1.length === 0 || !Number.isInteger(t)) {
+    return json({ error: "malformed_signature" }, 400);
+  }
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  if (Math.abs(nowSeconds - t) > 300) return json({ error: "stale_timestamp" }, 400);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${timestamp}.${rawBody}`));
+  const expected = Array.from(new Uint8Array(mac))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  let valid = false;
+  for (const candidate of v1) {
+    if (candidate.length !== expected.length) continue;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i += 1) {
+      diff |= expected.charCodeAt(i) ^ candidate.charCodeAt(i);
+    }
+    if (diff === 0) valid = true;
+  }
+  if (!valid) return json({ error: "bad_signature" }, 401);
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    if (result && result.received) return json({ received: true });
+    return json({ error: "fulfill_failed" }, 500);
+  } catch (err) {
+    console.error("webhook fulfill failed", err);
+    return json({ error: "fulfill_failed" }, 500);
+  }
+}
+
 async function handleContact(request, env) {
   const origin = request.headers.get("origin");
   const host = request.headers.get("host") ?? "";
@@ -200,7 +377,26 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Plain HTTP answers 301 to https (transport rule; never for localhost
+    // or an IP, never a loop).
+    const scheme = url.protocol;
+    if (
+      scheme === "http:" &&
+      url.hostname !== "localhost" &&
+      !url.hostname.startsWith("127.") &&
+      !url.hostname.startsWith("[")
+    ) {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), request.method === "GET" || request.method === "HEAD" ? 301 : 308);
+    }
+
     if (!url.pathname.startsWith(API_PREFIX)) {
+      // A page without its trailing slash answers 308 to the slash form
+      // (transport rule; same origin and query).
+      if (!url.pathname.endsWith("/") && !url.pathname.includes(".")) {
+        url.pathname = url.pathname + "/";
+        return Response.redirect(url.toString(), 308);
+      }
       // Let the ASSETS binding serve the built static site.
       return env.ASSETS.fetch(request);
     }
@@ -218,23 +414,45 @@ export default {
       });
     }
 
+    // Platform mounts, BEFORE static fallback, the 404 catch-all and this
+    // site's own handlers (owner-accounts, "Webhook and relay"): the auth
+    // module owns /api/auth/* (except me/logout, answered below), the relay
+    // module owns /api/pay/webhook and /api/pay/relay. Both fail closed
+    // without their secrets; neither is skipped.
+    const authResponse = await handleShipsiteAuth(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+    });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     try {
       if (url.pathname === "/api/_site/contact" && request.method === "POST") {
         return await handleContact(request, env);
       }
 
-      // Signed post-decision relay receiver, routed before the 404
-      // fallback. POST only; anything else falls through to the honest 404.
-      if (url.pathname === "/api/pay/relay" && request.method === "POST") {
-        return await handlePayRelay(request, env);
-      }
+      // /api/pay/relay is owned by the platform relay mount above
+      // (handleShipsiteRelay), which verifies OWNER_RELAY_SECRET itself and
+      // calls the same fulfillStripeEvent. The legacy own handler is gone;
+      // anything else falls through to the honest 404.
 
-      if (url.pathname === "/api/auth/config" && request.method === "GET") {
-        return json({ sign_in_ready: false, provider: "google" });
-      }
-
+      // Session routes: read shipsite_sessions written by the auth module.
       if (url.pathname === "/api/auth/me" && request.method === "GET") {
-        return json({ user: null });
+        return await handleAuthMe(request, env);
+      }
+
+      if (url.pathname === "/api/auth/logout" && request.method === "POST") {
+        return await handleAuthLogout(request, env);
+      }
+
+      // This site's own Stripe webhook: verifies STRIPE_WEBHOOK_SECRET, then
+      // the same shared fulfillStripeEvent the relay mount calls.
+      if (url.pathname === "/api/pay/webhook" && request.method === "POST") {
+        return await handlePayWebhook(request, env);
       }
 
       if (url.pathname === "/api/pay/status" && request.method === "GET") {
