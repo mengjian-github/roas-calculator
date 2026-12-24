@@ -1,0 +1,101 @@
+{
+  "title": "Contact & Support — Roas Calculator",
+  "description": "Send Roas Calculator a message: a result that looks wrong, a missing feature, a billing question or a privacy request. Include the inputs you used.",
+  "h1": "Contact & Support",
+  "heroText": "Every message goes through the form on this page. The site runs in your browser, so nothing you calculate is sent to us — tell us what you entered and what you expected, and we can act on it.",
+  "ctas": [
+    {
+      "label": "Open the ROAS calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-send",
+      "title": "What to write",
+      "body": "Put the kind of message in the first line, then the details below. Messages that include the inputs are the ones we can act on first.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Write the exact inputs you entered — the revenue, ad spend, cost, fee and refund figures — and the result the calculator showed. The numbers are what let us reproduce it."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish and the numbers you wanted out at the end. One worked example beats a list of wishes."
+        },
+        {
+          "title": "A billing question",
+          "body": "Send the plan name and the payment reference from your receipt, plus what you expected the charge or the limit to be. Never send a full card number."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Tell us which email address the account uses and what should be removed. We handle these before anything else in the queue."
+        }
+      ],
+      "table": {
+        "caption": "Where each message goes",
+        "columns": [
+          "Message",
+          "What to include",
+          "What happens next"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Calculator result looks wrong",
+              "Inputs used and the result shown",
+              "We reproduce it and reply with the outcome"
+            ]
+          },
+          {
+            "cells": [
+              "Feature request",
+              "The job you were doing and the numbers you needed",
+              "We reply with whether it is planned"
+            ]
+          },
+          {
+            "cells": [
+              "Billing or plan change",
+              "Plan name and payment reference",
+              "We check the account and reply"
+            ]
+          },
+          {
+            "cells": [
+              "Privacy or deletion",
+              "Account email address and what to delete",
+              "We confirm once the action is done"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "form",
+      "title": "Send your message",
+      "body": "Fill in the form beside this text, add your account email address if you have one, and press Send message. Every message is stored for the site owner and read before the next reply goes out — nothing you enter here reaches anyone else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://roas-calculator.net/contact/",
+    "url": "https://roas-calculator.net/contact/",
+    "name": "Contact & Support — Roas Calculator",
+    "isPartOf": {
+      "@id": "https://roas-calculator.net/"
+    },
+    "publisher": {
+      "@id": "https://roas-calculator.net/"
+    },
+    "about": {
+      "@type": "Organization",
+      "@id": "https://roas-calculator.net/",
+      "name": "Roas Calculator",
+      "url": "https://roas-calculator.net/"
+    }
+  }
+}

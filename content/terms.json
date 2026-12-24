@@ -1,0 +1,58 @@
+{
+  "title": "Terms of Service — Roas Calculator",
+  "description": "The terms for using Roas Calculator: results are estimates, plans renew automatically until cancelled, and this is an independent site not affiliated with any platform it names.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover using Roas Calculator and buying a plan. The short version: the numbers you get are estimates you should check against your own accounts, and paid plans renew until you cancel them.",
+  "ctas": [
+    {
+      "label": "Read the pricing page",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans-and-billing",
+      "title": "Plans and billing",
+      "body": "Paid plans are subscriptions. They renew automatically at the regular price until you cancel, and cancelling stops the next charge while keeping the plan active to the end of the period you paid for. See the [pricing page](/pricing/) for what each plan includes.",
+      "items": [
+        {
+          "title": "Renewal and cancellation",
+          "body": "Cancel from your account page at any time; the plan runs to the end of the paid period and does not renew after that."
+        },
+        {
+          "title": "Refunds",
+          "body": "We do not refund part of a period already used. Write through the [contact page](/contact/) with your payment reference and the reason — we review each request on its own."
+        }
+      ]
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Roas Calculator is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by Google, Meta, Shopify, Stripe or any other platform it names. Those names identify the platforms whose numbers you might bring into a calculation, nothing more."
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "body": "Questions about these terms go through the [contact page](/contact/), and we answer before the next release of any change to them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://roas-calculator.net/terms/",
+    "url": "https://roas-calculator.net/terms/",
+    "headline": "Terms of Service — Roas Calculator",
+    "description": "The terms for using Roas Calculator: results are estimates, plans renew automatically until cancelled, and this is an independent site not affiliated with any platform it names.",
+    "dateModified": "2026-12-22",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://roas-calculator.net/",
+      "name": "Roas Calculator",
+      "url": "https://roas-calculator.net/"
+    },
+    "isPartOf": {
+      "@id": "https://roas-calculator.net/"
+    }
+  }
+}

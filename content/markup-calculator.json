@@ -1,0 +1,251 @@
+{
+  "title": "Markup Calculator — Markup %, Selling Price & Margin",
+  "description": "Markup calculator: markup %, selling price from cost, gross profit per item, and target margin — free, in your browser.",
+  "h1": "Markup Calculator — Markup %, Selling Price & Margin",
+  "heroText": "Enter what the item costs you and the markup you want to add. The tool returns the selling price, the profit kept on each item, and the profit margin you get — which is lower than your markup, because a margin counts profit against the selling price. The free core runs in your browser with no account, so you can price a shelf of items straight away.",
+  "ctas": [
+    {
+      "label": "Calculate my markup",
+      "href": "/markup-calculator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "markup-vs-margin",
+      "title": "Markup and margin, side by side",
+      "kind": "table",
+      "table": {
+        "columns": ["", "Markup", "Margin"],
+        "rows": [
+          ["Measured from", "Cost", "Selling price"],
+          ["On a 30.00 cost priced at 48.00", "60% — you add 60% on top of cost", "37.5% — the price keeps 37.5%"],
+          ["When the price is set", "Markup % of cost", "Margin % of price"]
+        ]
+      }
+    },
+    {
+      "id": "what-you-get",
+      "title": "What the calculator gives you",
+      "body": "Enter the cost and a markup percentage, and the calculator returns the selling price and the gross profit per item. Add shipping to the cost and choose how exact to be: the result rounds to the nearest 0.01, and the currency symbol follows your entry. A discount is applied after the markup, so the final price is not simply cost times a markup factor. Use the target margin field when you know the percentage you want to hold instead of the markup you want to add. Nothing is uploaded: the arithmetic runs in your browser.",
+      "items": [
+        {
+          "title": "Selling price",
+          "body": "Cost × (1 + markup), the price a shopper pays."
+        },
+        {
+          "title": "Gross profit per item",
+          "body": "Selling price − cost: what you keep from each sale."
+        },
+        {
+          "title": "Profit margin",
+          "body": "Gross profit ÷ selling price, the share of the sale price you keep."
+        },
+        {
+          "title": "Break-even check",
+          "body": "Your true unit cost — goods, delivery and payment fees — so the price still covers what an order really costs."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "Markup and margin formulas",
+      "body": "Markup divides profit by cost; margin divides the same profit by the selling price. The dollar profit is identical either way — only the percentage differs.",
+      "steps": [
+        {
+          "title": "Markup %",
+          "body": "(Selling price − cost) ÷ cost, as a percentage."
+        },
+        {
+          "title": "Selling price",
+          "body": "cost × (1 + markup)."
+        },
+        {
+          "title": "Gross profit per item",
+          "body": "selling price − cost."
+        },
+        {
+          "title": "Profit margin %",
+          "body": "(selling price − cost) ÷ selling price, as a percentage."
+        },
+        {
+          "title": "Conversions",
+          "body": "margin = markup ÷ (1 + markup); markup = margin ÷ (1 − margin)."
+        },
+        {
+          "title": "Target margin price",
+          "body": "cost ÷ (1 − target margin) — the [selling price calculator](/selling-price-calculator/) solves it in one step."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Example",
+      "body": "One worked run, rounded for display only: a unit cost of 30.00 at a 60% markup sells at 48.00. Goods at 15.00, delivery at 5.00 and fees of 2.00 leave 26.00 of contribution before refunds, a 54.17% margin, and a break-even ROAS of 1.85×. At 3× the same order returns 3.67 per order — the ad figures on [the break-even ROAS calculator](/break-even-roas-calculator/).",
+      "items": [
+        {
+          "title": "Markup",
+          "body": "You keep 60% on top of cost, and the selling price is 1.60× cost."
+        },
+        {
+          "title": "Margin",
+          "body": "54.17% — you keep that share of the selling price, and margin is always the smaller number."
+        }
+      ],
+      "table": {
+        "caption": "Markup applied to an $18 cost",
+        "columns": [
+          "Markup",
+          "Selling price",
+          "Gross profit per item",
+          "Profit margin"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "50%",
+              "$27.00",
+              "$9.00",
+              "33.3%"
+            ],
+            "status": "working",
+            "recordKey": "mk-18-50",
+            "evidenceRefs": [
+              "ev_178"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.lightspeedhq.com/blog/markup-vs-margin"
+          },
+          {
+            "cells": [
+              "100%",
+              "$36.00",
+              "$18.00",
+              "50.0%"
+            ],
+            "status": "working",
+            "recordKey": "mk-18-100",
+            "evidenceRefs": [
+              "ev_178"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.lightspeedhq.com/blog/markup-vs-margin"
+          },
+          {
+            "cells": [
+              "200%",
+              "$54.00",
+              "$36.00",
+              "66.7%"
+            ],
+            "status": "working",
+            "recordKey": "mk-18-200",
+            "evidenceRefs": [
+              "ev_179"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.inflowinventory.com/blog/markup-into-margin-formula"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "when-each-measure",
+      "title": "When to use markup, and when to use margin",
+      "body": "Both are useful; they answer different questions.",
+      "items": [
+        {
+          "title": "Setting prices",
+          "body": "Markup tells you what to add to a known cost, which is why buyers price new stock with it — a standard markup can be applied across hundreds of items at once."
+        },
+        {
+          "title": "Reading results",
+          "body": "Margin tells you what you kept out of the sale, and is the figure lenders and accountants look at."
+        },
+        {
+          "title": "Comparing with benchmarks",
+          "body": "Margin is lower than markup on every profitable item, so a markup figure is never a margin."
+        },
+        {
+          "title": "When costs move",
+          "body": "A fixed percentage markup keeps your margin steady as costs change; a fixed dollar amount lets the margin drift."
+        }
+      ]
+    },
+    {
+      "id": "what-you-enter",
+      "title": "What to enter, and how exact to be",
+      "body": "The cost you give is the cost of goods sold — the price you pay for the item. Fees and delivery are handled separately, so nothing is charged twice.",
+      "items": [
+        {
+          "title": "Cost of goods sold",
+          "body": "What you paid for the item itself."
+        },
+        {
+          "title": "Delivery and fees",
+          "body": "Only if they count as part of the cost of each unit, not as overhead you charge elsewhere."
+        },
+        {
+          "title": "Target margin",
+          "body": "Optional: the margin you want to keep — the [selling price calculator](/selling-price-calculator/) solves it from your cost."
+        }
+      ]
+    },
+    {
+      "id": "free-use",
+      "title": "Free, offline, no sign-up",
+      "body": "The core runs in your browser, so your inputs stay on your device — there is nothing to create and no account to manage. The numbers are yours to edit for as long as you need."
+    },
+    {
+      "id": "contribution-margin",
+      "title": "Where markup meets break-even ROAS",
+      "body": "### The question a markup calculator answers\nA [markup calculator](https://www.lightspeedhq.com/blog/markup-vs-margin) answers how much you add on top of cost.\n\n### What you keep per order\nWhat you actually keep per order — the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) — is what ad tools spend from. It is your selling price minus goods, delivery, fees and refunds.\n\n- Selling price minus costs: the money one order contributes.\n- Ad tools spend from that amount, not from your markup.\n- It is what the break-even ROAS calculator and the CPA calculator work with.",
+      "table": {
+        "caption": "What each calculator does with one order's contribution",
+        "columns": [
+          "Calculator",
+          "What it does with the contribution"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Break-even ROAS calculator",
+              "Divides your selling price by the contribution to find the lowest ad return that loses nothing."
+            ]
+          },
+          {
+            "cells": [
+              "CPA calculator",
+              "Subtracts your target profit per order from the same contribution to give the maximum cost per acquisition you can afford, so a healthy markup never hides an ad cost that eats it."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see a worked cost of 30.00. Enter your unit cost and either the markup percentage you want to add or the selling price you already charge, then read what sits beside it.",
+      "items": [
+        {
+          "title": "Add the cost",
+          "body": "Product cost plus delivery and fees, counted once so nothing is charged twice."
+        },
+        {
+          "title": "Choose markup or price",
+          "body": "Enter a markup percentage to find the selling price, or enter a selling price to find the markup it already carries."
+        },
+        {
+          "title": "Read the check",
+          "body": "The tool shows the profit kept per order and the margin, and names any negative cost or impossible rate before you use the result."
+        },
+        {
+          "title": "Save the scenario",
+          "body": "Name and store this one locally, reopen it with [Try a sample](#example), and download the scenario as a CSV."
+        }
+      ]
+    }
+  ]
+}

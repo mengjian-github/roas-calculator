@@ -1,0 +1,100 @@
+{
+  "title": "Refund Policy — Roas Calculator",
+  "description": "How refunds work at Roas Calculator: we review each request case by case, and cancelling a plan stops the next charge while keeping the plan active to the end of the paid period.",
+  "h1": "Refund Policy",
+  "heroText": "Refunds are decided case by case at Roas Calculator. Write through the contact form with your payment reference and the reason, and we review every request on its own.",
+  "ctas": [
+    {
+      "label": "Open the ROAS calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How refunds work",
+      "body": "We review each refund request individually and reply with the outcome. Include your payment reference, the plan you bought and what went wrong, so we can find the charge quickly.",
+      "items": [
+        {
+          "title": "Subscriptions",
+          "body": "A subscription renews until you cancel. Cancelling stops the next charge and keeps your plan active to the end of the period you paid for, which is the standard way a subscription ends."
+        },
+        {
+          "title": "Introductory periods",
+          "body": "A plan bought on an intro price is charged at its regular rate from the second period on, unless you cancel before that date."
+        },
+        {
+          "title": "One-off purchases",
+          "body": "Write within 14 days of the charge with the payment reference and the reason — we decide these case by case and reply either way."
+        }
+      ],
+      "table": {
+        "caption": "What happens when you ask",
+        "columns": [
+          "Request",
+          "Outcome",
+          "When"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cancel a plan",
+              "Next charge stopped; plan active to period end",
+              "Immediately on request"
+            ]
+          },
+          {
+            "cells": [
+              "Refund request",
+              "Reviewed individually; we reply with the outcome",
+              "Usually within a few business days"
+            ]
+          },
+          {
+            "cells": [
+              "First-period charge",
+              "Reviewed on its own terms",
+              "Reply within a few business days"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "before-you-buy",
+      "title": "Before you buy",
+      "body": "The [pricing page](/pricing/) shows what each plan charges today and what it renews at, so the charge you start with is the charge you can check against your receipt.",
+      "items": [
+        {
+          "title": "Questions first",
+          "body": "Not sure a plan fits? Send a message through the [contact page](/contact/) before buying — an answer costs less than a dispute."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "Disputes",
+      "body": "If a charge looks wrong, write through the [contact page](/contact/) with the payment reference first. We prefer to fix a billing mistake directly, and most are settled in one reply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://roas-calculator.net/refund/",
+    "url": "https://roas-calculator.net/refund/",
+    "headline": "Refund Policy — Roas Calculator",
+    "description": "How refunds work at Roas Calculator: we review each request case by case, and cancelling a plan stops the next charge while keeping the plan active to the end of the paid period.",
+    "dateModified": "2026-12-22",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://roas-calculator.net/",
+      "name": "Roas Calculator",
+      "url": "https://roas-calculator.net/"
+    },
+    "isPartOf": {
+      "@id": "https://roas-calculator.net/"
+    }
+  }
+}

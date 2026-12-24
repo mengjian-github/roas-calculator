@@ -1,0 +1,113 @@
+{
+  "title": "ROAS Calculator — Free Break-Even & Profit Calculator",
+  "description": "Free ROAS calculator: enter ad spend and attributed revenue to get break-even ROAS, max CPA and profit per order. Runs in your browser, no sign-up.",
+  "h1": "ROAS Calculator — Free Break-Even & Profit Calculator",
+  "heroText": "Roas Calculator works out return on ad spend and whether the number you are looking at is actually profitable. Enter ad spend, attributed revenue and your per-order costs, and it returns the break-even ROAS, the most you can pay per order, and the profit left per order at your target ROAS. It runs in your browser with no sign-up, and the free core never costs anything to use.",
+  "ctas": [
+    {
+      "label": "Open the free calculator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Find your break-even ROAS",
+      "href": "/break-even-roas-calculator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "One set of inputs gives four numbers you decide a bid with.",
+      "table": {
+        "caption": "The four numbers the calculator returns",
+        "columns": ["Number", "What it is"],
+        "rows": [
+          { "cells": ["ROAS", "Attributed revenue divided by ad spend, shown to two decimals."] },
+          { "cells": ["Break-even ROAS", "The lowest return on ad spend that leaves nothing lost on the order."] },
+          { "cells": ["Max CPA", "The most you can pay per order after goods, delivery, fees and refunds."] },
+          { "cells": ["Profit per order", "What stays in your pocket at the ROAS you are aiming for."] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three moves, and the fourth number falls out of them.",
+      "table": {
+        "caption": "Three moves from inputs to result",
+        "columns": ["Move", "What you do"],
+        "rows": [
+          { "cells": ["1. Enter the money", "Ad spend, attributed revenue and the orders they produced."] },
+          { "cells": ["2. Enter your target", "The ROAS you aim for, so profit is reported against a number you chose."] },
+          { "cells": ["3. Read the result", "ROAS, break-even ROAS, max CPA and profit per order update as you type. A negative contribution means no viable break-even exists, and the tool says so."] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "the-formula",
+      "title": "The formula",
+      "body": "Break-even ROAS is the price per order divided by the contribution per order, where contribution is the price less goods, delivery, discount, the payment percentage of the price, the flat fee and the refund share of the price. A worked example with these inputs runs in the browser: see [Break-even ROAS calculator](/break-even-roas-calculator/).",
+      "table": {
+        "caption": "Worked example: one $50 order with $15 goods, $5 delivery, $2 fees and no refunds",
+        "columns": ["Step", "Math", "Result"],
+        "rows": [
+          { "cells": ["Contribution per order", "$50 − $15 − $5 − $2", "$28.00"] },
+          { "cells": ["Break-even ROAS", "$50 ÷ $28", "1.79"] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "what-its-not",
+      "title": "What it is not",
+      "body": "ROAS and ROI answer different questions: the ratio of return on ad spend to ad spend, and profit against everything you invested. This site reports the ratio, not the ROI, and it reports the numbers behind the ratio so a profitable-looking ratio can still be a losing order. The definition and the arithmetic behind these figures come from [Shopify's ROAS definition](https://www.shopify.com/blog/roas-benchmarks-by-industry), [SBA's break-even guidance](https://www.sba.gov/es/node/56191) and [GOV.UK's guidance on returned goods](https://www.gov.uk/hmrc-internal-manuals/vat-supply-and-consideration/vatsc10130)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a ROAS calculator?",
+      "answer": "It divides attributed revenue by ad spend to give return on ad spend. Roas Calculator also works out the break-even ratio, the most you can pay per order and the profit left per order, so a ratio on its own never decides your bid."
+    },
+    {
+      "question": "How do I work out break-even ROAS?",
+      "answer": "Divide the order price by the contribution left on one order after goods, delivery, fees, discounts and refunds. The [break-even ROAS calculator](/break-even-roas-calculator/) does it on your own numbers and returns the minimum ROAS you need to stay profitable."
+    },
+    {
+      "question": "What is the difference between ROAS and ROI?",
+      "answer": "ROAS compares attributed revenue to ad spend alone. ROI compares profit to everything invested in the campaign. A campaign can show strong return on ad spend and still lose money once product and fulfilment costs are counted."
+    },
+    {
+      "question": "Is this calculator free?",
+      "answer": "Yes. The core calculator runs in your browser with no sign-up and no per-use cost. Paid plans exist for bulk imports, sensitivity reports and multi-product reporting; the details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can the calculator use a refund rate?",
+      "answer": "Yes. Set a refund rate as a percentage of price, and the order economics subtract the refunded share of the price before profit per order is reported, so a refund assumption is not double counted."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "ROAS Calculator — Free Break-Even & Profit Calculator",
+    "description": "Free ROAS calculator: enter ad spend and attributed revenue to get break-even ROAS, max CPA and profit per order. Runs in your browser, no sign-up.",
+    "url": "https://roas-calculator.net/",
+    "mainEntity": {
+      "@type": "SoftwareApplication",
+      "name": "Roas Calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://roas-calculator.net/",
+      "description": "Free browser-based ROAS calculator returning break-even ROAS, max CPA and profit per order from ad spend, attributed revenue and per-order costs.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free core calculator"
+      }
+    }
+  }
+}

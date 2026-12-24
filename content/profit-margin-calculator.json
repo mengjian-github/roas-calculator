@@ -1,0 +1,215 @@
+{
+  "title": "Profit Margin Calculator — Net Margin per Order",
+  "description": "Free profit margin calculator for ecommerce: net margin and profit per order after goods, delivery, discounts, payment fees and refunds, with a worked example.",
+  "h1": "Profit Margin Calculator — Net Margin per Order",
+  "heroText": "Profit margin is the share of each sale you keep: profit divided by revenue, as a percentage. This free calculator runs in your browser with no sign-up. Enter the order price and every cost that comes out of it — goods, delivery, discounts, payment fees and refunds — and it returns the profit per order and the net margin, with the full arithmetic shown underneath.",
+  "ctas": [
+    {
+      "label": "Calculate my margin",
+      "href": "/profit-margin-calculator/",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/profit-margin-calculator/",
+      "primary": false
+    },
+    {
+      "label": "From cost to a selling price",
+      "href": "/selling-price-calculator/",
+      "primary": false
+    },
+    {
+      "label": "Back to the ROAS calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "The result panel gives the two numbers a seller checks first: profit per order in your currency, and net margin as a percentage of revenue. Nothing is uploaded — the figures stay in your browser.",
+      "items": [
+        {
+          "title": "Profit per order",
+          "body": "Revenue minus goods, delivery, discounts, payment fees and refunds, in the currency you enter."
+        },
+        {
+          "title": "Net margin",
+          "body": "That profit as a share of revenue, the number you compare across products and periods."
+        },
+        {
+          "title": "Every cost line",
+          "body": "Each deduction listed with its amount, so a margin that surprises you has a visible cause."
+        },
+        {
+          "title": "ROAS from the same costs",
+          "body": "The per-order costs here also feed the [CPA calculator](/cpa-calculator/) and the [break-even ROAS view](/break-even-roas-calculator/)."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "The formulas",
+      "body": "Two divisions carry the whole calculation. Shopify's [net profit margin guide](https://www.shopify.com/blog/net-profit-margin) states it plainly: net profit margin divides net profit by net sales, then multiplies by 100. Its [profit margin overview](https://www.shopify.com/blog/profit-margin) adds what net margin deducts — cost of goods sold, operating expenses, interest and taxes — from total revenue.",
+      "steps": [
+        {
+          "title": "Profit per order",
+          "body": "Revenue − goods − delivery − discounts − payment fees − refunds. Payment fees are a percentage of revenue plus a flat charge per order, applied once."
+        },
+        {
+          "title": "Net margin",
+          "body": "Profit per order ÷ revenue × 100. A $15 profit on a $50 order is a 30% net margin."
+        },
+        {
+          "title": "Markup is a different ratio",
+          "body": "Markup divides profit by cost, not by revenue. The [markup calculator](/markup-calculator/) works that direction; this page measures what you keep of the sale."
+        },
+        {
+          "title": "Advertising comes after",
+          "body": "Contribution here is before advertising. The [CPA calculator](/cpa-calculator/) subtracts ad spend next, so the two pages never count the same cost twice."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Worked example",
+      "body": "The same order the rest of this site uses: $50 of revenue, $15 goods, $5 delivery, $2 in payment and flat fees, with discounts already netted and no refunds. These inputs give the profit per order and the net margin the CPA calculator's target case rests on.",
+      "table": {
+        "caption": "Net margin on one $50 order",
+        "columns": [
+          "Line",
+          "Calculation",
+          "Result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Revenue",
+              "Order price",
+              "$50.00"
+            ],
+            "recordKey": "margin-revenue-50"
+          },
+          {
+            "cells": [
+              "Less goods, delivery and fees",
+              "$15 + $5 + $2",
+              "−$22.00"
+            ],
+            "recordKey": "margin-costs-22"
+          },
+          {
+            "cells": [
+              "Profit per order",
+              "$50.00 − $22.00",
+              "$28.00"
+            ],
+            "recordKey": "margin-profit-28"
+          },
+          {
+            "cells": [
+              "Net margin before ads",
+              "$28.00 ÷ $50.00 × 100",
+              "56.00%"
+            ],
+            "recordKey": "margin-before-ads-56"
+          },
+          {
+            "cells": [
+              "Profit at a 3x ad target",
+              "$28.00 − $9.33 ad cost",
+              "$11.33"
+            ],
+            "recordKey": "margin-profit-11-33"
+          },
+          {
+            "cells": [
+              "Net margin at 3x",
+              "$11.33 ÷ $50.00 × 100",
+              "22.66%"
+            ],
+            "recordKey": "margin-at-3x-2266"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "errors",
+      "title": "When the numbers refuse",
+      "body": "The calculator names the problem instead of guessing:",
+      "table": {
+        "caption": "What the calculator refuses, and why",
+        "columns": ["The refusal", "What it means"],
+        "rows": [
+          { "cells": ["Revenue at or below zero", "A zero or negative sale has no margin to compute."], "recordKey": "margin-revenue-refuse" },
+          { "cells": ["Rates outside 0–100%", "Payment and flat fee rates outside the range are rejected."], "recordKey": "margin-rates" },
+          { "cells": ["Negative or missing costs", "Negative costs are rejected, and a missing required value stops the calculation rather than being read as zero."], "recordKey": "margin-costs-refuse" },
+          { "cells": ["Rounding", "Display only — the percentage you see is the full-precision result written out."], "recordKey": "margin-rounding" }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "related",
+      "title": "Next steps",
+      "body": "Margin tells you what an order keeps; these pages tell you what to charge for it.",
+      "items": [
+        {
+          "title": "Selling price",
+          "body": "Start from a target margin and work back to the price that reaches it."
+        },
+        {
+          "title": "Markup",
+          "body": "The same gap measured against cost instead of revenue."
+        },
+        {
+          "title": "Break-even ROAS",
+          "body": "How far ad spend can push the margin before the order stops paying."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a good profit margin for an ecommerce store?",
+      "answer": "It depends on the category and how much of the order's costs you carry. A 2% net margin means $2 of net income for every $100 of revenue, as Shopify's guide puts it; high volume can still produce a large total profit at a thin margin."
+    },
+    {
+      "question": "How is profit margin different from markup?",
+      "answer": "Margin divides profit by the selling price; markup divides it by the cost. A $30 profit on a $50 price is a 60% margin and a 150% markup on a $20 cost — two ratios, one gap."
+    },
+    {
+      "question": "Does this margin include advertising?",
+      "answer": "The default result is contribution before advertising, so you can compare orders without a campaign attached. Add your ad spend afterwards — the [CPA calculator](/cpa-calculator/) does that subtraction exactly once."
+    },
+    {
+      "question": "What counts as a cost on this calculator?",
+      "answer": "Goods, delivery, discounts, payment fees as a percentage plus a flat charge per order, and refund assumptions. Each is a line in the result, so you can remove any you do not pay."
+    },
+    {
+      "question": "Why is my margin lower than the price minus cost I expected?",
+      "answer": "Usually a fee or a refund is missing from the mental arithmetic. Flat charges, a payment percentage and an expected refund rate each take a bite; list them all and the result matches the shop's books."
+    },
+    {
+      "question": "Is the calculator free?",
+      "answer": "Yes. The core calculation runs in your browser with no account, and you can save a scenario locally and download it as a CSV."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Profit Margin Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "url": "https://roas-calculator.net/profit-margin-calculator/",
+    "description": "Free profit margin calculator: profit per order and net margin after goods, delivery, discounts, payment fees and refunds.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}
