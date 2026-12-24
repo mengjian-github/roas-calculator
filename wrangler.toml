@@ -4,10 +4,15 @@ compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# The site's own D1 (owner-accounts, "Events" and "Contact messages").
+# database_id stays the all-zero placeholder until the deploy resolves it to
+# this name's real database in the owner's account (finding it, else creating
+# it); the migrations under db/migrations are additive — table and indexes.
 [[d1_databases]]
 binding = "DB"
 database_name = "roas-calculator-net"
 database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "db/migrations"
 
 [assets]
 directory = "dist"
@@ -29,14 +34,18 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
 
 
-[[d1_databases]]
-binding = "DB"
-database_name = "roas-calculator-net"
-database_id = "00000000-0000-0000-0000-000000000000"
-
 [env.preview]
 name = "roas-calculator-net-preview"
 workers_dev = true
+
+# Preview's own D1 binding, declared explicitly under [env.preview] so the
+# deploy never drops it (same database name as production: one site, one
+# database; migrations are applied to each environment).
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "roas-calculator-net"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "db/migrations"
 
 [env.preview.assets]
 directory = "dist"
@@ -56,14 +65,16 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
 
 
-[[d1_databases]]
-binding = "DB"
-database_name = "roas-calculator-net"
-database_id = "00000000-0000-0000-0000-000000000000"
-
 [env.production]
 name = "roas-calculator-net"
 workers_dev = true
+
+# Production's own D1 binding, declared explicitly under [env.production].
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "roas-calculator-net"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "db/migrations"
 
 [env.production.assets]
 directory = "dist"

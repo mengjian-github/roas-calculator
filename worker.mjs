@@ -86,6 +86,75 @@ async function handleContact(request, env) {
   return json({ ok: true, id });
 }
 
+// Server-only event names (owner-accounts, "Events"): only the Worker's own
+// checkout and webhook code writes these, with an "evs_" id. A browser POST
+// naming one is refused with a 400 and stores nothing — a payment the page
+// reported is no payment.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+
+// The name shape the plan allows: a lowercase letter, then lowercase letters,
+// digits and underscores, 2–40 characters (owner-accounts, "Events").
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+
+// One insert helper for every event the site records (owner-accounts,
+// "Events"): browser events arrive through POST /api/_site/events with an
+// "evt_" id, and the Worker's own checkout and webhook paths call this same
+// helper with "evs_". One row per event that actually happened; no cleanup
+// runs here — a 90-day cleanup needs the owner's explicit authorization and
+// is never a side effect of an insert.
+async function recordEvent(env, { name, path, props, sid, idPrefix = "evt_" }) {
+  const id = idPrefix + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+  const occurredAt = new Date().toISOString();
+  if (!env.DB) return { id, stored: false };
+  await env.DB
+    .prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    )
+    .bind(id, name, path, props, occurredAt, sid)
+    .run();
+  return { id, stored: true };
+}
+
+async function handleEvents(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+
+  const name = String(body?.name ?? "");
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "bad_name" }, 400);
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "server_only_event" }, 400);
+
+  // Rate-limit per visitor (owner-accounts, "Events"): QA's x-shipsite-qa-visit
+  // header, when present, names its own visitor; everyone else is the IP.
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  const allowed = await checkRateLimit(env.DB, `events:${qaVisit || ip}`, 60, 300);
+  if (!allowed) return json({ error: "rate_limited" }, 429);
+
+  const path = String(body?.path ?? "").slice(0, 300) || "/";
+  const rawProps = body?.props;
+  const props = rawProps && typeof rawProps === "object" && !Array.isArray(rawProps)
+    ? JSON.stringify(rawProps).slice(0, 4000)
+    : null;
+  const sidRaw = String(body?.sid ?? "");
+  const sid = /^[0-9a-f]{16}$/.test(sidRaw) ? sidRaw : null;
+
+  const { id, stored } = await recordEvent(env, { name, path, props, sid });
+  return json({ ok: true, id, stored });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -111,6 +180,15 @@ export default {
     try {
       if (url.pathname === "/api/_site/contact" && request.method === "POST") {
         return await handleContact(request, env);
+      }
+
+      // Measurement events (owner-accounts, "Events"): 2xx for an event the
+      // site's helper reports, 4xx for a body it refuses, never 404.
+      if (url.pathname === "/api/_site/events") {
+        if (request.method !== "POST") {
+          return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
+        }
+        return await handleEvents(request, env);
       }
 
       if (url.pathname === "/api/auth/config" && request.method === "GET") {
