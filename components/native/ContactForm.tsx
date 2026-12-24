@@ -43,7 +43,7 @@ export default function ContactForm({ title, body }: { title?: string; body?: st
   }
 
   return (
-    <section className="rc-section rc-contact" id="send-message">
+    <section className="rc-section rc-contact" id="form">
       <div className="rc-container">
         <div className="rc-card rc-card--panel">
           {title ? <h2 className="rc-section__title">{title}</h2> : null}

@@ -16,11 +16,27 @@
       "title": "Markup and margin, side by side",
       "kind": "table",
       "table": {
-        "columns": ["", "Markup", "Margin"],
+        "columns": [
+          "",
+          "Markup",
+          "Margin"
+        ],
         "rows": [
-          ["Measured from", "Cost", "Selling price"],
-          ["On a 30.00 cost priced at 48.00", "60% — you add 60% on top of cost", "37.5% — the price keeps 37.5%"],
-          ["When the price is set", "Markup % of cost", "Margin % of price"]
+          [
+            "Measured from",
+            "Cost",
+            "Selling price"
+          ],
+          [
+            "On a 30.00 cost priced at 48.00",
+            "60% — you add 60% on top of cost",
+            "37.5% — the price keeps 37.5%"
+          ],
+          [
+            "When the price is set",
+            "Markup % of cost",
+            "Margin % of price"
+          ]
         ]
       }
     },
@@ -59,10 +75,6 @@
         {
           "title": "Selling price",
           "body": "cost × (1 + markup)."
-        },
-        {
-          "title": "Gross profit per item",
-          "body": "selling price − cost."
         },
         {
           "title": "Profit margin %",

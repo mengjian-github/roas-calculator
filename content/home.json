@@ -43,7 +43,7 @@
     },
     {
       "question": "Is this calculator free?",
-      "answer": "Yes. The core calculator runs in your browser with no sign-up and no per-use cost. Paid plans exist for bulk imports, sensitivity reports and multi-product reporting; the details are on the [pricing page](/pricing/)."
+      "answer": "Yes — your inputs stay on your device and nothing is uploaded to a server. Paid plans exist for bulk imports, sensitivity reports and multi-product reporting; the details are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {

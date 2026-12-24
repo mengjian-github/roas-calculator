@@ -44,10 +44,6 @@
           "body": "cost ÷ (1 − target margin)."
         },
         {
-          "title": "Gross profit per item",
-          "body": "selling price − cost."
-        },
-        {
           "title": "Resulting margin",
           "body": "(selling price − cost) ÷ selling price, as a percentage."
         },

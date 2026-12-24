@@ -54,7 +54,9 @@ export default function ContentPage({
       <main id="main" className="rc-main">
         <Container>
           <HeroTool title={page.h1} intro={page.heroText}>
-            {tool ?? null}
+            {/* The tool renders once: when toolTitle names its own #tool
+                section below, the hero keeps only the title and intro. */}
+            {toolTitle ? null : (tool ?? null)}
           </HeroTool>
         </Container>
         {toolTitle ? (
