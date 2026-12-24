@@ -169,7 +169,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see a 30.00 cost, 5.00 delivery, 2.00 fees and a 30% target margin. Enter your unit cost and the margin you want to keep, then read the selling price it needs.",
+      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see the worked run above. Enter your unit cost and the margin you want to keep, then read the selling price it needs.",
       "items": [
         {
           "title": "Give the cost",
