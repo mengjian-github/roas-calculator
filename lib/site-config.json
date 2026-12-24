@@ -1957,6 +1957,7 @@
     }
   ],
   "footerNote": "Roas Calculator is an independent site and is not affiliated with, endorsed by, or sponsored by any advertising platform it names. Results are estimates for planning, not financial advice.",
+  "contactEmail": "hello@roas-calculator.net",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1964,6 +1965,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-W5DX6XLGKD",
     "clarity": "zx22d1r2cv",
