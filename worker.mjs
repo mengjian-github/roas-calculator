@@ -13,115 +13,6 @@ import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
 
 const API_PREFIX = "/api";
 
-// --- Post-decision relay --------------------------------------------------
-// OWNER_RELAY_SECRET is a Worker secret, set separately. It is never read
-// from wrangler.toml vars (no literal, no placeholder). Without the secret
-// the receiver fails closed: every relay POST is refused before the body is
-// parsed, so nothing outside this route can be reached through it.
-
-const RELAY_TOLERANCE_SECONDS = 300;
-// The configured project id for this site (declared in wrangler.toml vars).
-const EXPECTED_PROJECT = "prj_c30a80e9-25e";
-// The configured hostname for this site (NEXT_PUBLIC_SITE_URL's host, no
-// scheme). Compared literally to the probe's `host`; never inferred from a
-// request header or from the probe itself.
-const EXPECTED_HOST = "roas-calculator.net";
-
-async function verifyRelaySignature(secret, signatureHeader, timestamp, rawBody) {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(`${timestamp}.${rawBody}`));
-  const expected = Array.from(new Uint8Array(mac))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-  const provided = String(signatureHeader).trim().toLowerCase();
-  if (expected.length !== provided.length) return false;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i += 1) {
-    diff |= expected.charCodeAt(i) ^ provided.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
-async function handlePayRelay(request, env) {
-  // Fail closed without the secret: refuse before reading the body.
-  const secret = env.OWNER_RELAY_SECRET;
-  if (typeof secret !== "string" || secret.length === 0) {
-    return json({ error: "relay_unavailable" }, 503);
-  }
-
-  const rawBody = await request.text();
-  const signatureHeader = request.headers.get("stripe-signature");
-  if (!signatureHeader) return json({ error: "missing_signature" }, 400);
-
-  const parts = String(signatureHeader).split(",").map((p) => p.trim());
-  const timestamp = parts.find((p) => p.startsWith("t="))?.slice(2);
-  const v1 = parts.filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
-  if (!timestamp || v1.length === 0) return json({ error: "malformed_signature" }, 400);
-  const t = Number(timestamp);
-  if (!Number.isInteger(t)) return json({ error: "malformed_signature" }, 400);
-  // Freshness first: a stale timestamp is refused even when the mac is valid.
-  const nowSeconds = Math.floor(Date.now() / 1000);
-  if (Math.abs(nowSeconds - t) > RELAY_TOLERANCE_SECONDS) {
-    return json({ error: "stale_timestamp" }, 400);
-  }
-
-  // Signature verification (constant-time) before anything in the body is
-  // read or acted on.
-  let valid = false;
-  for (const candidate of v1) {
-    if (await verifyRelaySignature(secret, candidate, timestamp, rawBody)) {
-      valid = true;
-      break;
-    }
-  }
-  if (!valid) return json({ error: "bad_signature" }, 401);
-
-  // Only a fresh, correctly signed probe reaches here. Probes never touch
-  // business data: they read nothing and write nothing.
-  let payload;
-  try {
-    payload = JSON.parse(rawBody);
-  } catch {
-    return json({ error: "bad_json" }, 400);
-  }
-
-  if (payload?.type === "shipsite.relay.probe") {
-    // Compare against the configured project and hostname, never against
-    // values the probe supplies as truth.
-    if (payload.project !== EXPECTED_PROJECT) {
-      return json({ error: "project_mismatch" }, 403);
-    }
-    if (payload.host !== EXPECTED_HOST) {
-      return json({ error: "host_mismatch" }, 403);
-    }
-    // 204: the probe is acknowledged, with the configured hostname echoed.
-    return new Response(null, {
-      status: 204,
-      headers: { "x-shipsite-relay-host": EXPECTED_HOST },
-    });
-  }
-
-  // Signed non-probe events need a real event id; without one nothing can be
-  // fulfilled, acknowledged or stored.
-  if (typeof payload?.id !== "string" || payload.id.length === 0) {
-    return json({ error: "missing_event_id" }, 400);
-  }
-
-  // Signed real events are not part of this launch: the sales gate stays
-  // closed (free-first, publicSalesAllowed=false), so nothing is granted,
-  // stored or changed here. The event id is checked, then acknowledged with
-  // no side effects — never from a redirect, never without a durable order,
-  // purchaser, plan, currency and amount match.
-  return json({ ok: true, id: payload.id, granted: false }, 200);
-}
-
 // Rate limiter keys live in D1 (owner-accounts: "限流，计数存 D1").
 // Fallback: an in-memory map when D1 is unavailable (dev only).
 const rateMemory = new Map();
@@ -193,16 +84,40 @@ function sessionCookie(name, value, maxAgeSeconds) {
 async function findSession(db, token) {
   if (!db || !token) return null;
   const hash = await sha256Hex(token);
-  const row = await db
-    .prepare(
-      `SELECT id, token_hash, user_sub, user_email, name, picture, expires_at
-       FROM shipsite_sessions WHERE token_hash = ?`
-    )
-    .bind(hash)
-    .first();
+  // shipsite_sessions (written by lib/shipsite-auth.mjs) holds id,
+  // token_hash, user_sub, user_email, expires_at — no profile columns.
+  let row;
+  try {
+    row = await db
+      .prepare(
+        `SELECT id, token_hash, user_sub, user_email, expires_at
+         FROM shipsite_sessions WHERE token_hash = ?`
+      )
+      .bind(hash)
+      .first();
+  } catch {
+    // Table not created yet behaves like no session, never like an error.
+    return null;
+  }
   if (!row) return null;
   if (!row.expires_at || Number.isNaN(Date.parse(row.expires_at))) return null;
   if (Date.parse(row.expires_at) <= Date.now()) return null;
+  // Profile fields (name, picture) live in shipsite_auth_identities; join
+  // softly so a missing identities table still answers the session.
+  try {
+    const identity = await db
+      .prepare(
+        `SELECT name, picture FROM shipsite_auth_identities
+         WHERE user_sub = ? ORDER BY updated_at_ms DESC LIMIT 1`
+      )
+      .bind(row.user_sub || "")
+      .first();
+    row.name = identity?.name || "";
+    row.picture = identity?.picture || "";
+  } catch {
+    row.name = "";
+    row.picture = "";
+  }
   return row;
 }
 
@@ -219,7 +134,8 @@ async function handleAuthMe(request, env) {
     ? await env.DB
         .prepare(
           `SELECT tier FROM shipsite_entitlements
-           WHERE project_id = ? AND (user_sub = ? OR user_email = ?)
+           WHERE project_id = ? AND status = 'active'
+           AND (user_sub = ? OR user_email = ?)
            ORDER BY updated_at DESC LIMIT 1`
         )
         .bind(env.SHIPSITE_PROJECT_ID || "", row.user_sub || "", row.user_email || "")
@@ -416,9 +332,10 @@ export default {
 
     // Platform mounts, BEFORE static fallback, the 404 catch-all and this
     // site's own handlers (owner-accounts, "Webhook and relay"): the auth
-    // module owns /api/auth/* (except me/logout, answered below), the relay
-    // module owns /api/pay/webhook and /api/pay/relay. Both fail closed
-    // without their secrets; neither is skipped.
+    // module owns /api/auth/* except me and logout (answered below), the
+    // relay module owns /api/pay/relay. Both fail closed without their
+    // secrets; neither is skipped. /api/pay/webhook stays this site's own
+    // handler below.
     const authResponse = await handleShipsiteAuth(request, env, {
       projectId: env.SHIPSITE_PROJECT_ID,
     });
