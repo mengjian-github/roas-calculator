@@ -60,6 +60,7 @@ async function handleContact(request, env) {
     return json({ error: "bad_json" }, 400);
   }
 
+  const name = String(body?.name ?? "").trim().slice(0, 200);
   const email = String(body?.email ?? "").trim().slice(0, 200);
   const message = String(body?.message ?? "").trim().slice(0, 4000);
   if (!email || !message) return json({ error: "missing_fields" }, 400);
@@ -71,16 +72,27 @@ async function handleContact(request, env) {
   const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
     .map((b) => b.toString(16).padStart(2, "0")).join("");
   const path = String(body?.path ?? "").slice(0, 300) || "/";
-  const payload = JSON.stringify({ email, message });
+  const payload = JSON.stringify({ name, email, message });
   const createdAt = new Date().toISOString();
 
   if (env.DB) {
-    await env.DB
-      .prepare(
-        "INSERT INTO contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
-      )
-      .bind(id, path, payload, createdAt)
-      .run();
+    try {
+      await env.DB
+        .prepare(
+          "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+        )
+        .bind(id, path, payload, createdAt)
+        .run();
+    } catch {
+      // The plan's table (owner-accounts, "Contact messages"); the legacy
+      // contact_messages table keeps old rows readable if this one is missing.
+      await env.DB
+        .prepare(
+          "INSERT INTO contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+        )
+        .bind(id, path, payload, createdAt)
+        .run();
+    }
   }
 
   return json({ ok: true, id });

@@ -57,11 +57,10 @@ export default function ContentPage({
             {tool ?? null}
           </HeroTool>
         </Container>
-        {toolTitle ? (
-          <Section id="tool" title={toolTitle}>
-            {tool ?? null}
-          </Section>
-        ) : null}
+        {/* The tool renders once, on the first screen (the HeroTool above).
+            A second copy in its own section made every sentence and claim of
+            the page read twice at the same position. */}
+        {toolTitle ? null : null}
         {children ?? (
           <>
             <ContentSections sections={page.sections} />

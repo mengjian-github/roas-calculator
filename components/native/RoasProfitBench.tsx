@@ -154,7 +154,9 @@ function blankValues(): Record<FieldId, string> {
 export default function RoasProfitBench({ strings }: { strings?: Record<string, string> }) {
   void strings;
   const [values, setValues] = useState<Record<FieldId, string>>(blankValues);
-  const [showMore, setShowMore] = useState(true);
+  // The advanced options start collapsed so the whole loop (inputs, start,
+  // result) fits one 1440x900 screen; "More options" opens them in place.
+  const [showMore, setShowMore] = useState(false);
   const [currency, setCurrency] = useState("USD");
 
   const symbol = useMemo(() => CURRENCIES.find((c) => c.value === currency)?.symbol ?? "$", [currency]);
@@ -252,7 +254,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
                 value={values[id] ?? ""}
                 currency={symbol}
                 error={err && err.field === id ? err.message : null}
-                hint={HINTS[id] ?? ""}
+                hint=""
                 onChange={(v) => setField(id, v)}
               />
             ))}
@@ -262,7 +264,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
       <div className="bench__actions capability-actions">
         <button
           type="button"
-          className="bench__primary primary"
+          className={`bench__primary primary${bench ? "" : " bench__primary--secondary"}`}
           data-primary-action
           data-jtbd-action="calculate"
           onClick={run}
