@@ -2,7 +2,7 @@
   "title": "ROAS Calculator — Free Break-Even & Profit Calculator",
   "description": "Free ROAS calculator: enter ad spend and attributed revenue to get break-even ROAS, max CPA and profit per order. Runs in your browser, no sign-up.",
   "h1": "ROAS Calculator — Free Break-Even & Profit Calculator",
-  "heroText": "Roas Calculator works out return on ad spend and whether the number you are looking at is actually profitable. Enter ad spend, attributed revenue and your per-order costs, and it returns the break-even ROAS, the most you can pay per order, and the profit left per order at your target ROAS. It runs in your browser with no sign-up, and the free core never costs anything to use.",
+  "heroText": "Enter ad spend, attributed revenue and your per-order costs to see break-even ROAS, max CPA and profit per order. Everything stays on your device.",
   "ctas": [
     {
       "label": "Open the free calculator",
@@ -17,33 +17,734 @@
   ],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What you get",
-      "body": "One set of inputs gives four numbers you decide a bid with: break-even ROAS, max CPA, profit per order and the ROAS you are aiming for."
+      "id": "worked-example",
+      "title": "Editable worked example: one campaign, checked by hand",
+      "body": "This is the return on ad spend calculator running on a real-shaped campaign with the example already loaded: $2,400 of spend produced $2,500 of attributed revenue from 50 orders at a $50 price. Goods cost $15 per order, delivery $5, and the payment provider adds 4% of the price plus a $2 flat fee. No orders were refunded, and the campaign aims at a 3x ROAS. Every field below is live — change any number and the results recalculate exactly the way the calculator at the top of the page does, with the same guards and the same rounding.",
+      "items": [
+        {
+          "title": "What the checked output says",
+          "body": "Break-even ROAS 1.79x, max CPA $28.00, profit per order $11.33 at the 3x target, actual ROAS 1.04x, and a window profit of −$1,000.00 at a −40% margin. Those five numbers are the whole verdict on the campaign: the floor, the ceiling, the per-order prize, the truth about what happened, and the money that actually moved."
+        },
+        {
+          "title": "The hand check agrees",
+          "body": "Price $50 − goods $15 − delivery $5 − flat fee $2 = $28 of contribution per order, and $50 ÷ $28 = 1.79x — the same floor the result panel reports. Change the goods cost to $16 and the floor moves to $50 ÷ $27 = 1.85x in the same keystroke, which is exactly the behaviour you want from a roas profit calculator: no hidden constants, no rounding until display."
+        },
+        {
+          "title": "Why a 1.04x ROAS still loses money",
+          "body": "A ratio above 1x only means revenue exceeded spend. The 1.04x actual sits far under the 1.79x floor, so every order loses $22 of stack against $24.17 of planned ad cost — the roas profit calculator exists to expose exactly this gap. An account that reports only the ratio would call this campaign near break-even; the per-order view calls it a $1,000 loss over the window, and both statements come from the same inputs."
+        },
+        {
+          "title": "Where each input lands",
+          "body": "Ad spend and attributed revenue set the actual ratio and the window profit. Orders and price per order set how the spend is spread. Goods, delivery, discount and fees set the contribution, and with it the break-even floor and max CPA. The refund rate trims the revenue you keep, and the target ROAS prices what you were willing to pay. Nothing is used twice and nothing is ignored."
+        },
+        {
+          "title": "Run it on your own numbers",
+          "body": "Press [Try a sample](#tool) in the calculator above to load these same values, or overwrite the fields here with your own campaign and read the four numbers directly. Both instances share one piece of arithmetic, so a number you verify here is the number the full-width calculator at the top returns."
+        },
+        {
+          "title": "Where the discount field fits",
+          "body": "The example runs with no discount. Type 10 into the discount field and the net price drops to $40, the stack stays at $22, and the break-even floor jumps to 2.22x — a coupon you were already planning becomes visible as a harder target before you spend a cent. Pull the discount back to 0 and the floor returns to 1.79x instantly. Every field behaves this way: the change lands in the results on the same keystroke, with no submit button and no waiting."
+        },
+        {
+          "title": "Loadable, never pre-filled",
+          "body": "The values in this worked example arrive only when you press [Try a sample](#tool); an empty calculator never pretends to hold your numbers. That separation matters when you keep two campaigns side by side: load the sample here, overwrite one field at a time with your own figures, and watch which of the five outputs answers. Because both the example and the calculator at the top run the identical arithmetic, a figure you trust below is the figure you get above."
+        },
+        {
+          "title": "What the example deliberately leaves out",
+          "body": "The sample window carries no agency retainer, no creative production cost and no subscription software, because those are usually booked outside the campaign. It also assumes every one of the 50 orders sold at the same $50 price, which real baskets rarely do. Treat the outputs as an acquisition-economics reading of one clean window, not a full income statement — the troubleshooting section below lists exactly where that simplification starts to bend."
+        },
+        {
+          "title": "Reading the example against your own campaign",
+          "body": "Treat the loaded sample as a shape, not a benchmark. A campaign is described by six numbers — spend, attributed revenue, orders, price per order and the per-order cost stack — and every result on the page is derived from them. When you load the example, notice which pair moves which answer: spend and revenue together set the actual ROAS and the window profit, while price, goods, delivery, fees and payment percentage set the break-even floor and the per-order profit at your target. That split is the reason a single ratio never answers 'should I keep spending': a campaign at 1.04x on the sample's cost stack is losing money, and the identical 1.04x on a stack that breaks even at 1.02x would be profitable. Replace the six numbers with your own, and the same panel re-derives both sides for you."
+        },
+        {
+          "title": "What the worked example deliberately leaves out",
+          "body": "The example uses one product, one window and no seasonality, so it can show every intermediate number on one screen. Real accounts blend campaigns, attribute revenue across several clicks, and see returns arrive days after the purchase. The calculator treats your inputs as final measurements for the window you name; it does not model attribution decay, cohort effects or creative fatigue. When your account's numbers disagree with the calculator's, the difference almost always lives in the window or the attribution source, and the troubleshooting section below gives the specific checks."
+        },
+        {
+          "title": "Editing after loading: nothing breaks mid-edit",
+          "body": "Every field re-computes on change, so a half-typed number can produce a strange intermediate result — an empty spend field reads as zero until you finish. Finish the edit, and the panel settles. If a value shows an error message, the message names the field and the rule it broke; nothing is written anywhere, and the previous good result stays in the panel until you correct the input. That behaviour is intentional: the calculator is a scratchpad, not a save-and-submit form, so an experiment never damages your last good answer."
+        },
+        {
+          "t": "Every number the panel prints traces back to one input",
+          "body": "The verification habit this page keeps: after each calculate run, pick one output and rebuild it by hand from the inputs you typed. With the sample loaded, contribution per order is price 50 minus goods 15, delivery 5, the 2 flat fee and the payment-percentage share of the price, and the panel's per-order figure is that stack to the cent. Break-even ROAS is price per order divided by that contribution. If a hand check and the panel ever disagree, one of the six inputs is not the number you think it is — most often the refund rate was left from a previous campaign or the payment percentage was entered as 0.04 instead of 4. The tool takes percentages as the bare number, exactly as the field labels show."
+        },
+        {
+          "t": "Re-run the same example with one changed input",
+          "body": "A checked example is not one run, it is a pair. Load the sample, note the break-even ratio and the window profit, change only the refund rate, calculate again and compare. The difference between the two runs is the isolated cost of that one change, which is the whole point of a sensitivity check: you learn what a 10-point refund swing does to a campaign whose revenue never moved. Doing this by hand across six inputs is arithmetic nobody should repeat; the tool keeps every other field fixed so the comparison stays honest."
+        },
+        {
+          "t": "Load the sample, then change one number at a time",
+          "body": "The worked example is not a frozen screenshot: it is the same live calculator with the sample campaign already typed in, and every field in it stays editable. A useful habit is to change exactly one input between runs — raise the refund rate from zero to ten percent, or push the target ROAS from three to four — and watch which of the panel's outputs move and by how much. That one-variable-at-a-time discipline is what separates a checked calculation from a guess about the campaign, and it is the same discipline the verification table below applies line by line."
+        },
+        {
+          "t": "What the hand check catches that the panel cannot",
+          "body": "The verification table exists because the most common errors are typing errors, not formula errors. Revenue pasted from one platform while spend comes from another, a payment percentage entered as a decimal, a unit cost that quietly excludes delivery: the panel computes faithfully whatever it is given, so the check has to be human. Pick the steepest row of the table — contribution per order — and rebuild it aloud from the six per-order inputs before you trust anything downstream of it."
+        },
+        {
+          "t": "Change one number at a time and watch the panel",
+          "body": "The sample is editable, so use it as a sandbox before you type your own campaign in. Raise the attributed revenue from 2,500 to 2,800 and the actual ROAS moves to 1.17 while profit per order improves by six dollars, all from one edit. Then restore it and drop the refund rate to 5 percent instead: profit per order rises again, but by less, because the refund only touches the orders that came back. This one-number-at-a-time habit is what makes the checked example useful — you learn which of the six inputs your campaigns are actually sensitive to, instead of moving four at once and not knowing what helped."
+        }
+      ],
+      "table": {
+        "caption": "Every input of the worked example, and the role it plays",
+        "columns": [
+          "Input",
+          "Sample value",
+          "What it drives"
+        ],
+        "rows": [
+          [
+            "Ad spend",
+            "$2,400",
+            "Actual ROAS denominator; window profit"
+          ],
+          [
+            "Attributed revenue",
+            "$2,500",
+            "Actual ROAS numerator; window profit"
+          ],
+          [
+            "Orders",
+            "50",
+            "How spend spreads per order"
+          ],
+          [
+            "Price per order",
+            "$50",
+            "Break-even floor; max CPA"
+          ],
+          [
+            "Goods cost",
+            "$15",
+            "Per-order stack"
+          ],
+          [
+            "Delivery cost",
+            "$5",
+            "Per-order stack"
+          ],
+          [
+            "Discount",
+            "$0",
+            "Net price, so the floor"
+          ],
+          [
+            "Payment percentage",
+            "4%",
+            "Its own fee row"
+          ],
+          [
+            "Flat fee",
+            "$2",
+            "Per-order stack"
+          ],
+          [
+            "Refund rate",
+            "0%",
+            "Kept orders and kept revenue"
+          ],
+          [
+            "Target ROAS",
+            "3.00x",
+            "Planned ad cost; profit per order"
+          ]
+        ]
+      }
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Enter the money, enter your target, read the result: ad spend, attributed revenue and the orders they produced, then the ROAS you aim for, so profit is reported against a number you chose. The four numbers update as you type, and a negative contribution means no viable break-even exists — the tool says so."
+      "id": "roas-formula",
+      "title": "ROAS and break-even: the two formulas",
+      "body": "Return on ad spend is attributed revenue divided by ad spend: ROAS = revenue ÷ spend. The sample campaign's $2,500 ÷ $2,400 gives 1.04x, and that is all a bare roas formula tells you. It says nothing about the per-order costs, which is why this page pairs it with the break-even formula: break-even ROAS = price per order ÷ contribution per order, where contribution is the price left after goods, delivery, discounts and flat fees. A 1.79x floor means every dollar of revenue the campaign returns below that ratio is digging into money you would have kept anyway. The two formulas answer different questions — one describes what happened, the other describes what had to happen — and a bid decision needs both on the same line.",
+      "items": [
+        {
+          "title": "Actual ROAS",
+          "body": "Revenue kept after refunds ÷ ad spend — the ratio your ad platform reports at, or a little below once refunds land. It is a fact about the past window, useful for judging the campaign but silent about whether that ratio was good enough."
+        },
+        {
+          "title": "Break-even ROAS",
+          "body": "Price ÷ contribution per order — the minimum ratio before an order stops losing money; 1.79x on the sample. It moves only when your costs or your price move, never when the ad platform changes something, which is what makes it a stable anchor to aim at."
+        },
+        {
+          "title": "Target ROAS",
+          "body": "The ratio you decided to aim at; it sets the ad cost per order at price ÷ target, here $16.67. Set the target below the floor and every order at target still loses money — the calculator shows that immediately instead of letting a plausible-looking target stand."
+        },
+        {
+          "title": "Max CPA",
+          "body": "Contribution per order, read as a ceiling: the most one order can cost you in advertising before the stack eats the whole price. On the sample that is $28.00, and it is the number to hand whoever sets bids on a cost-per-acquisition basis."
+        },
+        {
+          "title": "Window profit",
+          "body": "Attributed revenue − per-order stack × kept orders − ad spend. On the sample, $2,500 − $22 × 50 − $2,400 = −$1,000.00. The window is the number your bank agrees with; the ratios only explain it."
+        },
+        {
+          "title": "Unit checks that catch a wrong number early",
+          "body": "Both inputs of the roas formula are dollars of the same window, so the ratio is dimensionless — 1.04x carries no currency. If your floor comes out under 1x, one of two things is true: the product carries almost no per-order cost, or a cost sits in the wrong field. A floor above 3x usually means a low-priced item with a heavy stack, and the honest response is a price change, not a lower bid."
+        },
+        {
+          "title": "The per-order ad cost at the actual ratio",
+          "body": "Divide spend by kept orders and you get what advertising really charged per order: $2,400 ÷ 50 = $48.00 on the sample — nearly the whole $50 price. Set that beside the $28.00 ceiling and the loss stops being mysterious. At a 1.83x actual the same division gives about $26.09, just inside the ceiling, which is why that scenario squeaks by while 1.04x sinks."
+        },
+        {
+          "title": "Why the two answers disagree on the same campaign",
+          "body": "A dashboard that shows only 1.04x and a finance sheet that shows −$1,000 are both correct; they measure different edges of the same window. The ratio compares revenue with spend and ignores the goods, the carrier and the payment processor entirely. The break-even ratio folds all of those into a single floor. Any tool that reports one without the other invites a bid decision on half the evidence, which is the gap this return on ad spend calculator closes."
+        },
+        {
+          "title": "The ratio, the floor and the target: three different numbers",
+          "body": "Ad platforms report one ratio, and most dashboards stop there. The calculator derives two more from the same inputs. The floor is what the ratio must reach before advertising stops costing money — price per order divided by the contribution each order keeps after goods, delivery, discounts and fees. The target is the number you type: the ratio you have decided to plan against, usually the floor plus a margin you want to keep. A campaign can beat the floor and miss the target, which is the honest way to say 'profitable but thinner than planned'. Comparing all three at once is what turns a reporting number into a decision."
+        },
+        {
+          "title": "Common variants of the roas formula, and when each is right",
+          "body": "You will meet three versions in the wild. Revenue ÷ spend is the platform's favourite and the one this tool computes by default. Profit ÷ spend folds the cost stack into the numerator and is closer to what a finance team wants, but it hides the per-order mechanics this page exists to expose. Contribution ÷ spend strips the cost stack down to the per-order contribution and sits between the two. All three answer 'was advertising worth it', and they disagree whenever the cost stack is heavy. Use the revenue version to plan bids — platforms optimise toward it — and the profit version to report; this calculator shows both the revenue ratio and the per-order profit behind it."
+        },
+        {
+          "title": "Units and sanity checks for the formula",
+          "body": "The ratio is a pure number, so the currency cancels: $2,500 ÷ $2,400 and €2,500 ÷ €2,400 are the same 1.04x. That makes the formula safe to use across currencies as long as the numerator and the denominator come from the same ledger. Watch the two classic unit slips: entering a payment percentage as 0.04 when the field expects 4, and entering a per-order cost that is actually a monthly fixed fee. A quick check catches both — multiply your payment percentage by the price per order, and confirm the result matches what your processor actually charged on one order."
+        },
+        {
+          "t": "Why one ratio alone can flatter a losing campaign",
+          "body": "Return on ad spend divides attributed revenue by ad spend, so a 4x campaign sounds excellent until you learn the product sells at a 15% margin after fees, where 4x still loses money. The formula is only a decision tool when it is read against the break-even ratio computed from the same order economics. This page always shows the two together: the ROAS you achieved and the ROAS you needed. The gap between them, not the level of either, is the answer to whether to scale, hold or pause the campaign."
+        },
+        {
+          "t": "Attribution window is part of the formula you control",
+          "body": "The revenue figure you enter should come from the same attribution window the ad platform reports spend on. Mixing a 7-day-click revenue figure with a 30-day-view spend figure inflates the ratio in a way no calculator can detect, because both inputs look reasonable on their own. Keep the window consistent, and when you compare campaigns across platforms, recompute every ratio from your own order export rather than trusting each platform's own number."
+        },
+        {
+          "t": "Two forms of one formula, and when each is the right one",
+          "body": "The formula has a revenue form and a per-order form, and they answer different questions. The revenue form — attributed revenue divided by ad spend — is what ad platforms print on their dashboards, so it is the right form when you are checking a platform's own claim. The per-order form — price per order divided by contribution per order — is the right form when you are deciding whether a campaign may keep running, because it builds the cost stack in before the division. A campaign can clear the revenue form and still fail the per-order form, and that gap is exactly where unprofitable campaigns hide."
+        },
+        {
+          "t": "Why the denominator is contribution, not revenue",
+          "body": "Dividing price by revenue gives one, which is why the denominator must be the money left after goods, delivery, discounts, payment fees and refunds. Every dollar of those costs raises the break-even ROAS, and none of them appears on an ad dashboard. That is the whole reason this page pairs the return on ad spend formula with the cost stack: without the denominator, break-even looks like a property of the campaign's pricing alone, when in fact it is set jointly by pricing and fulfilment."
+        },
+        {
+          "t": "Where the refund rate sits in the math",
+          "body": "The refund rate does not divide revenue directly. The calculator first works out the profit an order keeps after goods, delivery, discount and fees, then prices the refund as that order's contribution lost plus the price given back, scaled by the refund rate you enter. That is why a 10 percent refund rate on the sample costs more than a flat 10 percent revenue cut would suggest: a returned order also spent delivery and payment fees that come back to nobody. If you model refunds as a pure revenue reduction in a spreadsheet, your break-even ROAS will look kinder than this panel's answer, and kinder is usually wrong."
+        },
+        {
+          "t": "Formulas the panel never needs from you",
+          "body": "You do not compute anything yourself. Given ad spend and attributed revenue the tool derives actual ROAS, orders and revenue give price per order, the cost stack gives contribution per order, and break-even and maximum CPA fall out of those. The formulas are shown so you can audit the machine, not so you can replace it: pick one output after every run, rebuild it by hand with the equations above, and the tool stays trustworthy."
+        }
+      ],
+      "table": {
+        "caption": "The formulas at a glance, each with its sample value",
+        "columns": [
+          "Measure",
+          "Formula",
+          "Sample value"
+        ],
+        "rows": [
+          [
+            "Actual ROAS",
+            "Attributed revenue ÷ ad spend",
+            "1.04x"
+          ],
+          [
+            "Contribution per order",
+            "Net price − goods − delivery − discount − flat fee",
+            "$28.00"
+          ],
+          [
+            "Break-even ROAS",
+            "Price ÷ contribution",
+            "1.79x"
+          ],
+          [
+            "Max CPA",
+            "Contribution, read as a ceiling",
+            "$28.00"
+          ],
+          [
+            "Ad cost at target",
+            "Price ÷ target ROAS",
+            "$16.67"
+          ],
+          [
+            "Profit per order at target",
+            "Contribution − ad cost at target",
+            "$11.33"
+          ],
+          [
+            "Window profit",
+            "Kept revenue − stack × kept orders − spend",
+            "−$1,000.00"
+          ]
+        ]
+      }
     },
     {
-      "id": "the-formula",
-      "title": "The formula",
-      "body": "Break-even ROAS is the price per order divided by the contribution left on that order after your costs. The full formula, its edge cases and a worked example are on the [Break-even ROAS calculator](/break-even-roas-calculator/)."
+      "id": "from-spend-to-profit",
+      "title": "From ad spend to profit per order, step by step",
+      "body": "The calculator walks the same four steps every time you type, so you can follow any change from the top of the money to the bottom line. Nothing happens behind your back: each step uses only the fields above it, and you can reproduce every row with a phone calculator. On the sample campaign the four steps run as follows.",
+      "steps": [
+        {
+          "title": "Start from the price",
+          "body": "$50 per order on the sample; a discount would come off first, and a refund rate decides how many of those prices survive. A 10% refund rate on this campaign leaves 45 sellable orders out of 50 and $2,250 of kept revenue."
+        },
+        {
+          "title": "Subtract the per-order stack",
+          "body": "Goods $15 + delivery $5 + flat fee $2 = $22, leaving $28 of contribution. That remainder is also the max CPA — the most one order can cost in advertising. Discount and payment percentage each have their own row, so you can read them separately instead of guessing what a blended fee did."
+        },
+        {
+          "title": "Price the target",
+          "body": "At a 3x target, advertising may take $50 ÷ 3 = $16.67 of each order before the order stops being worth its place in the campaign. A 2x target would allow $25.00, which still sits under the $28.00 ceiling — proof that a lower target can be safe while a target above the floor cannot."
+        },
+        {
+          "title": "Take what is left",
+          "body": "$28 − $16.67 = $11.33 profit per order at target. For the whole window, profit is revenue minus the stack on kept orders minus spend: $2,500 − $1,100 − $2,400 = −$1,000.00. The per-order figure tells you what one order at target is worth; the window figure tells you what this campaign actually did."
+        },
+        {
+          "title": "Reproduce the walk by hand",
+          "body": "Open a phone calculator and follow the four steps on any input you like: subtract the stack from the price, divide the price by the result for the floor, divide the price by the target for the planned ad cost, subtract again for the per-order prize. Two minutes of arithmetic against the tool's output is the cheapest audit in marketing, and it is the reason every intermediate value here is shown rather than hidden inside a single blended answer."
+        },
+        {
+          "title": "Where refunds enter the walk",
+          "body": "Refunds sit between steps one and two: they remove orders from the kept count and revenue from the kept total, but they never touch contribution, so the floor, the ceiling and the per-order prize all hold while the window worsens. At the sample's 0% refund rate nothing moves; raise it to 10% and kept revenue drops $250 while the 1.79x floor stands still — a pattern worth recognising before it shows up in a quarterly report."
+        },
+        {
+          "title": "What profit per order is not",
+          "body": "The $11.33 figure prices one order at the target ratio, not the campaign as it ran. It becomes real only if the campaign reaches 3x. Reading it as actual profit is the most common misuse of the number, and it is why the result panel keeps the window profit — the figure the bank agrees with — in its own row beside it."
+        },
+        {
+          "title": "Cross-check the walk with one real order",
+          "body": "Open your order system, pick one shipped order from the window, and follow it through the same five lines: price received, goods, delivery, fees, advertising. If the paper walk and the panel disagree, one of the six inputs is wrong — most often the payment percentage or a discount the calculator was not told about. Ten minutes on a single order audits the entire model better than any aggregate report, because every result on this page is that single order, multiplied."
+        }
+      ],
+      "table": {
+        "caption": "The same $50 order at three target ratios",
+        "columns": [
+          "Target",
+          "Ad cost per order",
+          "Profit per order"
+        ],
+        "rows": [
+          [
+            "2.0x",
+            "$25.00",
+            "$3.00"
+          ],
+          [
+            "3.0x (sample)",
+            "$16.67",
+            "$11.33"
+          ],
+          [
+            "1.5x (below floor)",
+            "$33.33",
+            "−$5.33"
+          ]
+        ]
+      },
+      "items": [
+        {
+          "title": "Doing the walk on paper once, at least",
+          "body": "The panel automates the walk, but doing it by hand once changes how you read dashboards. Take the sample: start at $50, subtract $15 of goods and $5 of delivery to reach $30, subtract the $2 flat fee and the $2 payment charge to reach $26, then subtract the $16.67 per-order advertising cost implied by a 3.0x target and land at $9.33 of profit per order. Multiply by the 50 orders and the window loses $116.50 at the target — while the actual spend of $2,400 against $2,500 of revenue loses $100 on the same orders. The two losses differ because the target is a plan and the window is a measurement; seeing both numbers side by side is the point of the section above."
+        },
+        {
+          "title": "Where refunds enter the walk",
+          "body": "Refunds are a window-level adjustment in this tool: a 10% refund rate reduces the profit attributed to the window and the actual ratio, but it does not change the break-even floor, which is computed per order placed. That choice matches how most stores account: the refund rate is a realised quality measure of the window, while the floor is a pricing decision. If your refunds are systematic — a size runs large, a product breaks in transit — fix the product, because no bid level survives a 20% refund rate on a thin stack; the sensitivity table below shows exactly how fast the window profit falls."
+        },
+        {
+          "title": "Reading the negative numbers honestly",
+          "body": "The sample campaign loses money and the panel says so plainly: minus $1,000 for the window and a minus 40% margin at the target. A negative result is a finding, not a failure of the tool. It says the floor sits at 1.79x while the campaign runs at 1.04x, so every order costs $4.33 more than it keeps before advertising is even paid for. The honest responses are to raise the price, cut the stack, or stop spending — and the sensitivity section quantifies which single change moves the floor most."
+        },
+        {
+          "t": "The per-order floor decides scaling, the total decides the month",
+          "body": "Two numbers answer two different questions. The per-order floor — the most an order can cost you in advertising and still break even — tells you whether a bid or a target CPA is safe to set. The total window profit tells you whether the month's budget was spent well. A campaign can sit comfortably under its per-order floor while the total is negative because volume multiplied a small loss into a real one; the panel shows both precisely so neither reading is mistaken for the other."
+        },
+        {
+          "t": "Orders, not clicks, carry the cost stack",
+          "body": "Goods, delivery, fees and refunds attach to orders, not to clicks, so the calculator divides spend by orders to get advertising cost per order before it compares anything with the per-order stack. If your orders count is uncertain — tracking gaps, cancelled orders that still counted as conversions — the floor moves with it. Enter the orders your finance system would recognise as revenue-producing; that is the denominator every downstream number inherits."
+        },
+        {
+          "t": "Where the ad spend sits in the per-order stack",
+          "body": "The walk from spend to profit per order has four stops: total attributed revenue, revenue per order, cost per order before advertising, and finally contribution after advertising. The sample makes each stop visible — 2,500 in revenue across 50 orders gives 50 per order, the cost stack takes 28 of it, and the campaign's own 48 per order in spend takes the rest, leaving a negative 26 before rounding. Writing the four stops down in order turns a single alarming profit figure into a diagnosis of which stop is bleeding."
+        },
+        {
+          "t": "Reading a negative per-order figure honestly",
+          "body": "A negative profit per order is not a rounding artefact to be averaged away, and it is also not automatically a reason to kill the campaign. First scale check: at 50 orders the sample loses 1,000 in total, which is large enough to act on. Then attribution check: if the platform under-reports revenue, the true figure may be nearer zero. Only after both checks should the number drive a decision, and the decision it points to is usually the cost stack — the cheapest lever per unit of improvement is a fulfilment cost, not a bid."
+        },
+        {
+          "t": "Costs that live outside the order",
+          "body": "Some spending never touches a single order: creative production, agency retainers, software subscriptions, the salary of whoever checks the campaigns. The per-order stack deliberately excludes them, because they do not scale with each sale and mixing them in hides the real contribution a product makes. Track them separately against total profit instead. If the panel says a campaign contributes 11.33 per order and your fixed costs run 900 a month on 50 orders, you can see at once that 18 per order of contribution is what the campaign actually needs — a judgement the per-order view is built to support."
+        }
+      ]
+    },
+    {
+      "id": "target-vs-actual",
+      "title": "Target ROAS against actual ROAS",
+      "body": "The target is a decision you made before bidding; the actual is what the platform delivered. The calculator puts both on one line so the gap — not either number alone — is what you read. On the sample the target is 3x and the actual is 1.04x, a gap of nearly three to one, which is why the window loses money even though spend and revenue look close in the account. Read the gap in one direction: actual above target means the campaign out-earned its own plan, actual between target and floor means the campaign pays its ad cost but returns less than planned, and actual below floor means the campaign loses money on every order it touches. The result panel names which of the three zones you are in, so the verdict does not depend on doing that subtraction in your head.",
+      "table": {
+        "caption": "The four numbers side by side on the sample campaign",
+        "columns": [
+          "Measure",
+          "Sample value",
+          "What it decides"
+        ],
+        "rows": [
+          [
+            "Target ROAS",
+            "3.00x",
+            "The planned ad cost per order: $16.67"
+          ],
+          [
+            "Actual ROAS",
+            "1.04x",
+            "What the campaign really returned: $2,500 ÷ $2,400"
+          ],
+          [
+            "Break-even ROAS",
+            "1.79x",
+            "The floor; below it each order loses money"
+          ],
+          [
+            "Profit per order at target",
+            "$11.33",
+            "Only true once the campaign reaches the target"
+          ]
+        ]
+      },
+      "items": [
+        {
+          "title": "A target below the floor",
+          "body": "Enter 1.5x as the target and the per-order row turns negative: $33.33 of ad cost against $28.00 of contribution loses $5.33 per order even when the campaign hits its target exactly. This is the fastest way to catch a target that was copied from another product's economics."
+        },
+        {
+          "title": "An actual above the floor but below target",
+          "body": "Say revenue reaches $4,400 on the same $2,400 of spend: actual 1.83x clears the 1.79x floor but misses the 3x plan. The campaign makes money — barely — and the gap to target is worth about $1,100 of unearned per-order profit. Whether that needs action depends on whether the floor leaves much headroom."
+        },
+        {
+          "title": "Changing the target changes nothing about the past",
+          "body": "The actual ROAS and the window profit never respond to the target field. Only the planned ad cost per order and the per-order profit move, because the target is a plan, not a fact about the window."
+        },
+        {
+          "title": "Headroom, not just the verdict",
+          "body": "Once the actual clears the floor, the useful question is by how much: headroom is contribution minus what advertising actually charged per order. On the 1.83x scenario that is $28.00 − $26.09 ≈ $1.91 of cushion per order — one fee rise or one refund wave away from zero. A campaign with $8 of headroom survives turbulence; a campaign with $2 does not, even when both report a profit this month."
+        },
+        {
+          "title": "What to change first when the actual sits under the floor",
+          "body": "Work the levers in order of speed: bid and budget changes act today, offer and price changes act this week, cost-stack changes — goods, carrier, payment terms — act this quarter but move the floor permanently. The sample campaign's −$1,000 is not fixable by a bid tweak alone, because $48 of the $50 price is already advertising; that diagnosis, ratio under floor with a stack barely involved, is exactly what the zone label on the result panel is for."
+        },
+        {
+          "title": "Reading the gap over time",
+          "body": "A single window gives one snapshot. Paste the same inputs week after week and the pair of numbers becomes a trend: a floor that holds still while the actual drifts down is a creative or audience problem; a floor that creeps up while the actual holds is a cost problem — a carrier surcharge, a payment-fee increase, a supplier list change. The two curves failing together point at price. Knowing which of the three moved is the difference between a useful meeting and a guessing one."
+        },
+        {
+          "title": "Choosing a target that respects the floor",
+          "body": "A target below the floor is a plan to lose money with extra steps: any campaign that reaches a 1.5x target on the sample's 1.79x floor still loses $6.67 per order. Set the target from the floor upward — floor times the profit multiplier you want — and write the multiplier down so the team argues about the margin, not the ratio. On the sample, targets of 2.0x, 2.5x and 3.0x leave $3.00, $6.33 and $9.33 per order respectively; pick the one whose weekly profit at your order volume justifies the ad spend, and let the calculator carry the arithmetic."
+        },
+        {
+          "title": "How the panel labels the three zones",
+          "body": "The result panel names the zone the campaign sits in, so a glance replaces arithmetic. Below the floor means every order is unprofitable before the target is even consulted; the fix is structural, not a bid change. Between floor and target means advertising pays for itself but keeps less than planned; this is the negotiation zone where price, stack or target move. At or above target is the keep-and-scale zone, and the useful question becomes how much headroom exists before the next cost change pushes the campaign back down — the sensitivity table answers that directly."
+        },
+        {
+          "title": "Why the actual ratio moves even when nothing changed",
+          "body": "Actual ROAS is spend divided by attributed revenue, and both legs drift daily. Spend fluctuates with auction prices and pacing; attributed revenue shifts with attribution windows, delayed conversions and returns. A campaign can swing from 1.10x to 0.98x in a week with no change in bids or stack. That is why the floor matters more than the daily ratio: the floor moves only when your prices or costs move, so it is the stable line the drifting actual is measured against. Re-check the floor monthly, and re-check the actual whenever the platform reports it."
+        },
+        {
+          "t": "Setting a target you can defend to finance",
+          "body": "A target ROAS picked from a competitor's case study is not a target, it is a wish. The defensible way to set one is backwards from the margin the business needs: take the net margin per order that keeps the business healthy, invert the contribution calculation, and let the tool print the ROAS that margin implies. In the sample the contribution of 22 per order against a price of 50 supports a break-even of about 1.79, so any target near three already assumes the cost stack stays fixed while volume grows — an assumption worth writing down and re-checking monthly."
+        },
+        {
+          "t": "When a lower actual ROAS is the better trade",
+          "body": "Actual below target is not always failure. A campaign that acquires first-time buyers who reorder off-advertising can run below the per-order break-even on the first purchase and still pay for itself across the customer's lifetime; the tool measures the first order only. The honest procedure is to compute the first-order gap — here a shortfall from 3.0 to 1.04 — and then ask whether repeat behaviour is large and reliable enough to cover it, with a number, not a hope. If it is not, the target stands and the campaign changes."
+        },
+        {
+          "t": "Reading the gap between the two ROAS numbers",
+          "body": "The size of the gap tells you how hard the fix is. A small shortfall — actual 1.7 against a target 2 — usually yields to one lever: trim the discount, renegotiate the flat fee, or pause the worst ad set and let the average recover. A wide one — actual 1.0 against a target 3 — is not a bid problem; the product cannot carry its own advertising at the current price, and no amount of optimisation will close three full turns of ROAS. Use the gap to decide whether this is a week of tuning or a pricing conversation."
+        }
+      ],
+      "steps": [
+        "Set the target field to the ratio your bid strategy enforces and calculate; the target line the panel prints is the ad budget the campaign may consume at that ratio.",
+        "Compare the actual line with the target line at the same inputs: a target below break-even is safe with room, one between break-even and actual is leaking, one above actual is a bid you cannot afford at these order economics.",
+        "Change the target only, calculate again, and read the new target ad budget — that is the money a stricter or looser bid target adds or returns before any other input moves."
+      ]
+    },
+    {
+      "id": "sensitivity",
+      "title": "Refund and fee sensitivity on the same campaign",
+      "body": "Refunds and fees act on different ends of the money. Refunds shrink the revenue you keep and the orders you spread spend over, but they do not move the per-order break-even floor. Fees change the stack itself, so they move the floor directly. One point of refund rate on the sample costs about $14 of window profit, and each dollar added to the stack moves the floor from 1.79x toward 1.92x. Testing one change at a time is what makes the table readable: hold spend and revenue fixed, move one field, and see which of the four numbers answers.",
+      "table": {
+        "caption": "What changes when refunds or fees move, spend and revenue held fixed",
+        "columns": [
+          "Scenario",
+          "Actual ROAS",
+          "Break-even",
+          "Window profit"
+        ],
+        "rows": [
+          [
+            "Base: 0% refunds, 4% payment, $2 flat fee",
+            "1.04x",
+            "1.79x",
+            "−$1,000.00"
+          ],
+          [
+            "Refunds rise to 10%",
+            "0.94x",
+            "1.79x",
+            "−$1,140.00"
+          ],
+          [
+            "Flat fee rises to $4 (stack $24)",
+            "1.04x",
+            "1.92x",
+            "−$1,100.00"
+          ],
+          [
+            "Payment rises to 6% of the price",
+            "1.04x",
+            "1.79x",
+            "−$1,000.00"
+          ]
+        ]
+      },
+      "items": [
+        {
+          "title": "Reading the refund row",
+          "body": "Ten refunded orders of fifty remove $250 of kept revenue but leave the ad bill untouched, so the loss grows by exactly that amount while the floor stays at 1.79x. A campaign whose refund rate creeps up looks stable in the ad account and gets worse in the bank — this row is how you see that early."
+        },
+        {
+          "title": "Reading the fee row",
+          "body": "A flat fee lifted from $2 to $4 raises the stack to $24 and the floor to 1.92x, and the window loses $100 more because every kept order now pays the extra $2. Fees compound across every order, which is why a fee you negotiated last year deserves a re-check on this page before you set this quarter's target."
+        },
+        {
+          "title": "Why payment percentage does not move the floor here",
+          "body": "The payment percentage is shown as its own row — 4% of $50 is $2 per order — and is not folded into max CPA, so the floor stays at 1.79x on both payment scenarios. If your margin accounting folds processing fees into the stack, enter them as part of the flat fee instead and the floor will move; the two conventions are one field apart."
+        },
+        {
+          "title": "How to run your own sensitivity pass",
+          "body": "Note the four outputs, change exactly one field, note them again, and undo. Work through the fields you can actually control — price, delivery terms, the flat fee you negotiate, the refund rate your policy sets — before the ones the market sets. Ten minutes of this on a fresh campaign tells you which lever moves profit most, and the answer is usually the price: the sample's $10 price rise does more than every fee change in the table combined."
+        },
+        {
+          "title": "Refund rate as a leading indicator",
+          "body": "Because refunds leave the floor untouched, a rising refund rate is invisible in the break-even column and visible only in the window. That asymmetry is worth exploiting: watch kept revenue per campaign weekly, and treat two consecutive drops with a stable floor as an early refund signal. The worked example reproduces the 10% case in one keystroke if you want to see the shape of it before your own data arrives."
+        },
+        {
+          "t": "Which inputs move the ratio the most",
+          "body": "On the sample economics, order price and goods cost dominate, because they set the size of contribution per order; the refund rate and the flat fee move the ratio by decimal places; the payment percentage moves its own cost line without touching the break-even floor. Knowing the ranking tells you where verification effort belongs: a one-dollar error in goods cost changes more than a careless refund-rate entry, so reconcile goods cost against your supplier invoice before fine-tuning anything else."
+        },
+        {
+          "t": "Sensitivity is a range, not a forecast",
+          "body": "Each scenario answers a narrow question: if this one input had been different, what would the result have been? It is not a projection that refunds will hit 10% next month. Use the range to decide which inputs deserve monitoring and alerting — the ones whose realistic swing crosses your break-even line — and let the tool recompute the live answer whenever actuals arrive."
+        },
+        {
+          "t": "Running your own sensitivity rows",
+          "body": "The example rows are a starting pattern, not a substitute for your own. The routine that pays for itself: duplicate the base row, change one input by the size of the uncertainty you actually carry — a refund rate you have not yet measured, a carrier surcharge, a payment processor's cross-border add-on — and record the resulting actual ROAS and total profit. Two or three of those rows, kept next to the campaign, tell you in advance which piece of bad news would break it, and which inputs are worth measuring properly."
+        },
+        {
+          "t": "Ranking the inputs by leverage",
+          "body": "Not every input deserves equal attention. In the sample, a ten-point refund swing moves the loss by 140 while a two-point flat-fee change moves it by 100 and a two-point payment-percentage change moves nothing, because payment percentage is charged on revenue the campaign never collects as profit. Knowing the ranking stops you optimising the cheap, visible input while the expensive, quiet one — usually refunds or goods cost — decides the outcome."
+        },
+        {
+          "t": "Percentage inputs behave differently from flat ones",
+          "body": "The two percentage inputs, payment share and refund rate, scale with the price, while every cost entered in currency stays fixed per order. That difference is why a one-point move in the payment percentage barely dents a high-price order but matters on a low one: 6 percent of 50 is 3.00, and 3.00 is a third of the sample's 8.00 contribution before payment fees. When you test sensitivity, move one percentage input in whole points and one currency input in whole units, and write down what each did to break-even ROAS — the ranking you get is the order in which to attack your own costs."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the result looks wrong: checks and limits",
+      "body": "Most confusing results come from the shape of the input, not from the arithmetic. The four checks below resolve nearly every \"this can't be right\" moment, and the limits afterwards describe what the tool deliberately does not model, so you know where its answer stops being the number you want. Costs cannot be negative — the calculator rejects a negative price, cost, fee or refund rate rather than returning a floor built from impossible money.",
+      "items": [
+        {
+          "title": "Revenue that is not attributed",
+          "body": "The tool trusts the revenue you attribute to the spend. If you paste platform revenue that includes orders from email, organic search or brand search, the actual ROAS inflates and every comparison against the floor flatters the campaign. Attribute first — first-click, last-click or a blended window, as long as it is the same rule you used to set the spend."
+        },
+        {
+          "title": "Orders that do not match revenue",
+          "body": "Price per order is derived as attributed revenue ÷ orders. If a wholesale order and a sample order sit in the same window, the derived price is an average that matches neither, and max CPA inherits the blur. Split the window or run the segments separately; the tool keeps the arithmetic honest, but it cannot untangle a mixed basket for you."
+        },
+        {
+          "title": "Costs entered where they do not belong",
+          "body": "Goods cost excludes inbound freight you have already capitalised into inventory, and delivery cost is what you pay the carrier, not what you charge for shipping. A shipping charge you collect belongs in revenue. Costs booked on the wrong side shift the floor by exactly their amount, so a $3 mistake is a $3 wrong floor."
+        },
+        {
+          "title": "Refunds as a rate of the wrong thing",
+          "body": "Enter the refund rate as refunded orders ÷ placed orders, not refunded value ÷ revenue and not a monthly churn figure. At the sample's 10%, the difference between those conventions is roughly $0.35 of profit per order — small here, large on a high-price, high-return product."
+        },
+        {
+          "title": "Limits worth knowing before you trust a number",
+          "body": "The tool models one product-shaped window: it does not amortise creative production, agency retainers or software into the spend; it treats every order as the same price; and it computes a single window, so lifetime value never enters. Use it to judge acquisition economics, then layer retention elsewhere."
+        },
+        {
+          "title": "Rounding and display",
+          "body": "Results are rounded for display only — the floor shows two decimals and money two decimals — while the arithmetic underneath runs at full precision. Two outputs that look inconsistent by a cent are the display rounding, not a calculation error; recompute by hand from the unrounded inputs before you report a discrepancy."
+        },
+        {
+          "title": "Percentages: 4 means 4 percent, never 0.04",
+          "body": "The payment percentage and refund rate fields both expect whole numbers — 4 is four percent, 10 is ten percent. Entering 0.04 sets a payment fee of two cents on a $50 order, and the outputs barely move, which is exactly why the mistake hides. If every result suddenly looks too good, check the two percentage fields first; it is the single most common mis-entry this page sees."
+        },
+        {
+          "title": "One currency across every field",
+          "body": "Spend, revenue, price and every cost must share one currency. Mixing a dollar spend with euro revenue doubles the error — once in the ratio, once in the window — and the tool cannot know which field is wrong. Pick the currency your ad platform bills in, convert the rest once, and keep the whole window on that basis."
+        },
+        {
+          "title": "A floor above 1x is not a malfunction",
+          "body": "Many healthy products break even only past 1.5x or 2x, because goods and delivery genuinely eat most of the price. A floor of 1.79x on the sample simply says the campaign must return more than $1.79 per dollar before the first dollar of profit exists. Alarmed reactions to a floor above 1x usually come from comparing it against a target set for a different product."
+        },
+        {
+          "t": "The ratio looks impossible — check the inputs were entered as labelled",
+          "body": "A break-even ratio above 10 usually means the goods or delivery figure was entered per unit of something else (a case, a pallet, a month) instead of per order, shrinking contribution to almost nothing. A ratio near 1 with healthy margins means price per order and attributed revenue disagree about what an order is worth. The panel prints the per-order stack it used; read that line first, because every wrong answer this tool can give starts with one of those six inputs not meaning what you intended."
+        },
+        {
+          "t": "Result is empty — every field needs a number",
+          "body": "The panel only appears once all required fields hold valid numbers; a single blank or non-numeric entry leaves the tool in its idle state with the guidance line instead of a result. Negative values are rejected with a named message rather than silently producing a negative floor, and percentage fields take bare numbers (4, not 0.04). If a calculate run returns nothing, the field in error state is named next to its own input."
+        },
+        {
+          "t": "Currency mismatch between revenue and costs",
+          "body": "The currency selector formats symbols only; it does not convert. Revenue from an ad platform reporting in one currency while goods costs sit in another will produce a confident-looking ratio that is meaningless. Convert one side to the other before entering values, and keep the same conversion direction for every field on the page."
+        },
+        {
+          "t": "Refund accounting: gross or net",
+          "body": "Enter the refund rate your finance reports use. If your revenue figure is already net of refunds, entering a refund rate again subtracts them twice and understates the floor. The sample assumes gross revenue with refunds subtracted in the stack; pick one convention per calculation and note it next to the campaign so a later re-run compares like with like."
+        },
+        {
+          "t": "Attribution mismatches between platforms",
+          "body": "The most common source of a result that looks impossible is revenue and spend arriving from platforms that count differently. One platform attributes on a seven-day click window, another on a one-day view window, and a campaign's revenue can differ by a third between them while spend matches exactly. Decide one attribution rule for the whole page, take both numbers from under that rule, and note the rule beside the result. Mixing windows is not an input error the tool can detect — the numbers it receives are each true under their own rule."
+        },
+        {
+          "t": "Period and currency mismatches",
+          "body": "Spend from a calendar month against revenue from the orders' ship dates, or a cost stack in one currency against revenue in another, both produce confident-looking nonsense. The check is mechanical: every input on this page must describe the same orders, the same period and the same currency, and the currency selector exists so the tool labels the result with what you actually used. When a marketplace pays out after fees in its own schedule, convert to the order period before entering anything."
+        },
+        {
+          "t": "Period mismatch between spend and revenue",
+          "body": "The most common wrong answer on any ROAS page is not arithmetic, it is calendar drift: ad spend from the full month against revenue attributed inside a seven-day window. The panel assumes both numbers cover the same period and the same attribution setting. If your ad platform reports a 7-day-click window and your store reports lifetime orders, enter the narrower window on both sides or the actual ROAS will read impossibly high, and the target comparison becomes meaningless. Check the reporting windows in both dashboards before you type either number."
+        }
+      ],
+      "table": {
+        "caption": "Symptoms, likely causes and the fix, in the order most visitors meet them",
+        "columns": [
+          "Symptom",
+          "Most likely cause",
+          "What to do"
+        ],
+        "rows": [
+          [
+            "Results barely move",
+            "A percentage entered as 0.04",
+            "Enter 4 for four percent"
+          ],
+          [
+            "Actual ROAS looks inflated",
+            "Revenue includes organic or email orders",
+            "Paste platform-attributed revenue only"
+          ],
+          [
+            "Floor jumps after one edit",
+            "A cost moved to the wrong field",
+            "Check delivery, goods and fee rows"
+          ],
+          [
+            "Profit per order negative",
+            "Target below the break-even floor",
+            "Raise the target above the floor"
+          ],
+          [
+            "Window far below expectation",
+            "Refunds or mixed orders in the window",
+            "Split the window; enter true refund rate"
+          ],
+          [
+            "Negative-value rejection",
+            "A negative price, cost or rate",
+            "Costs cannot be negative; correct the field"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "break-even-deep-dive",
+      "title": "Go deeper on the break-even page",
+      "body": "The break-even floor is the number every other result on this page rests on, and the [break-even ROAS calculator](/break-even-roas-calculator/) gives it a page of its own: the full formula with discounts, payment percentages and refunds spelled out step by step, the edge cases such as a negative contribution where no ratio saves the campaign, and a longer worked example on its own inputs. The two pages share the same arithmetic, so a floor of 1.79x here is a floor of 1.79x there; what the deep-dive adds is the derivation and the boundary behaviour. When you have read it, [come back to the calculator](#tool) and price your own campaign against the same floor.",
+      "items": [
+        {
+          "title": "Negative contribution and other edges",
+          "body": "The deep-dive page spends most of its length on the boundaries: a stack larger than the price makes the floor undefined because no ratio, however high, recovers the loss; a 100% refund rate leaves no kept orders to spread spend over; a zero target disables the per-order row rather than dividing by nothing. Each boundary is shown with its own worked figure so you recognise it in your own numbers rather than meeting it in production."
+        },
+        {
+          "title": "One arithmetic, two depths",
+          "body": "Nothing is recomputed differently between the two pages: the same six live fields feed the same formulas here and there. Use the homepage calculator for the everyday bid decision and the deep-dive when a stakeholder asks where the 1.79x came from. Coming back is one click — the [return on ad spend calculator](#tool) sits at the top of this page with your browser's last inputs exactly as you left them."
+        },
+        {
+          "title": "Taking the floor number with you",
+          "body": "Whatever the deep-dive adds, the number you carry back is the floor: the sample's 1.79x is the bid-side fact that survives every dashboard disagreement. When a platform suggests a target ratio, compare its suggestion to the floor before accepting it — a suggestion below the floor is the platform optimising toward volume at your expense. Return to the tool on this page, change one input, and the floor updates in the panel without leaving the screen."
+        },
+        {
+          "t": "What to change first when actual sits below break-even",
+          "body": "When the actual ROAS lands under the break-even figure, the order of operations matters. Raise price first if the market allows it, because price lifts the numerator with no new spend at all. Cut the cost stack second — delivery, discounts, payment mix — because contribution gains compound through the division. Reduce bids or budget last, because that shrinks the campaign while the per-order economics are still wrong. The break-even page walks this sequence with its own inputs, and this page's tool tells you which step your numbers make urgent."
+        },
+        {
+          "t": "What to carry over to the break-even page",
+          "body": "The break-even ROAS calculator on its own page takes the same six cost inputs and a price, and answers a narrower question: at what return does advertising stop costing money, before you set any target. Come to it when you are pricing a new product rather than judging a live campaign, because its answer sets the floor a target ROAS can never sit below. Everything you entered here — price, goods, delivery, discount, payment percentage, flat fee, refund rate — transfers unchanged, so the two pages always agree on the floor."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What is a ROAS calculator?",
-      "answer": "It divides attributed revenue by ad spend to give return on ad spend. Roas Calculator also works out the break-even ratio, the most you can pay per order and the profit left per order, so a ratio on its own never decides your bid."
+      "question": "What does a ROAS calculator do?",
+      "answer": "It divides attributed revenue by ad spend to give return on ad spend. This one also works out the break-even ratio, the most you can pay per order and the profit left per order, so a ratio on its own never decides your bid."
     },
     {
-      "question": "How do I work out break-even ROAS?",
-      "answer": "Divide the order price by the contribution left on one order after goods, delivery, fees, discounts and refunds. The [break-even ROAS calculator](/break-even-roas-calculator/) does it on your own numbers and returns the minimum ROAS you need to stay profitable."
+      "question": "Is a higher ROAS always profitable?",
+      "answer": "No. Profit needs the actual ratio above your break-even floor, and the floor depends on your per-order costs. The sample campaign on this page returns 1.04x against a 1.79x floor and still loses $1,000."
+    },
+    {
+      "question": "What inputs does the calculator need?",
+      "answer": "Six live fields: ad spend, attributed revenue, orders, unit cost (goods, delivery, discount, payment percentage and flat fee as one stack) and your target ROAS. Refund rate is optional; every field can be edited in place, including inside the worked example below."
+    },
+    {
+      "question": "How is break-even ROAS different from target ROAS?",
+      "answer": "The floor is what keeps you at zero profit: contribution per order divided into price. The target is what you choose to aim above it. On the sample, the floor is 1.79x and the target 3x — the target exists to leave margin, not to cover cost."
+    },
+    {
+      "question": "Does the calculator store my numbers?",
+      "answer": "No. Every field runs in your browser; nothing is uploaded to a server and nothing persists between visits unless your browser itself restores the page. Closing the tab is the same as clearing the inputs."
+    },
+    {
+      "question": "Why did profit barely move when I changed the payment percentage?",
+      "answer": "Because payment fees are reported as their own row rather than folded into the stack or the floor. A $50 order at 4% costs $2 of processing — real money, but a small share of a $22 cost stack — so a two-point change moves the window by about $100, not the floor."
+    },
+    {
+      "question": "Can I use it for a multi-product store?",
+      "answer": "Yes, with averaged inputs: enter the blended price per order and the blended cost stack for the window. For a single-product deep dive on the same arithmetic, the break-even page carries a longer example with discounts and refunds separated."
     },
     {
       "question": "Is this calculator free?",
       "answer": "Yes — your inputs stay on your device and nothing is uploaded to a server. Paid plans exist for bulk imports, sensitivity reports and multi-product reporting; the details are on the [pricing page](/pricing/)."
+    },
+    {
+      "q": "Does the calculator store my campaign numbers?",
+      "a": "No. Every figure you enter stays on your device; the page runs the arithmetic in your browser and sends nothing anywhere."
+    },
+    {
+      "q": "Why does my actual ROAS differ from my ad platform's report?",
+      "a": "Attribution windows and view-through conversions differ between platforms. Compute the ratio from your own order export against the spend the platform charged, and every campaign compares on the same basis."
+    },
+    {
+      "q": "Can I use it for a single order instead of a campaign?",
+      "a": "Yes — set ad spend to what that order cost in advertising and orders to 1, and every per-order figure reads directly."
+    },
+    {
+      "q": "What is a good ROAS to target?",
+      "a": "There is no universal number: the target only means something against your own break-even ratio, which this calculator computes from your real price, costs and refund rate. A 2x that beats your floor by 60% beats a 4x that sits under it."
+    },
+    {
+      "q": "Does the payment percentage change break-even ROAS?",
+      "a": "On this page it appears as its own cost line in the per-order stack and does not fold into the floor, so the break-even ratio is unchanged when only the payment percentage moves. If your margin accounting folds processing fees into goods cost, enter them there instead."
+    },
+    {
+      "q": "Does a high ROAS guarantee the campaign is profitable?",
+      "a": "No. ROAS compares revenue with ad spend only, so a 4.0 on the dashboard can still lose money once goods, delivery, discounts, payment fees and refunds come out of each order. Profitability needs the per-order form of the calculation — price per order against contribution per order — which is what the main panel computes. Treat dashboard ROAS as a platform claim to be checked, not a verdict."
+    },
+    {
+      "q": "Which revenue number should I attribute to the campaign?",
+      "a": "The revenue your attribution rule credits to the campaign's orders for the same period as the spend, taken from the platform you hold accountable to. Do not blend platform-reported revenue with backend revenue in one run: enter the backend figure as a separate check run instead, and compare the two results. Consistency between the spend and revenue windows matters more than which rule you pick."
+    },
+    {
+      "q": "Can I use this for campaigns without a fixed per-order price?",
+      "a": "Yes, if your orders cluster near an average. Enter the average order value as the price per order and your fulfilled cost per unit as the goods cost. If order values or costs swing widely, run the tool twice — once at a low realistic order value and once at a high one — and treat the worse of the two results as the campaign's honest answer."
     }
   ],
   "schema": {

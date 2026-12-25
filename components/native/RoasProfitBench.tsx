@@ -151,9 +151,21 @@ function blankValues(): Record<FieldId, string> {
   return out;
 }
 
-export default function RoasProfitBench({ strings }: { strings?: Record<string, string> }) {
+export default function RoasProfitBench({
+  strings,
+  initialValues,
+  variant,
+}: {
+  strings?: Record<string, string>;
+  /** Preloaded values for a labelled worked example below the main tool. */
+  initialValues?: Record<FieldId, string>;
+  variant?: string;
+}) {
   void strings;
-  const [values, setValues] = useState<Record<FieldId, string>>(blankValues);
+  const [values, setValues] = useState<Record<FieldId, string>>(() => ({
+    ...blankValues(),
+    ...(initialValues ?? {}),
+  }));
   const [showMore, setShowMore] = useState(true);
   const [currency, setCurrency] = useState("USD");
 
@@ -200,6 +212,7 @@ export default function RoasProfitBench({ strings }: { strings?: Record<string, 
   return (
     <section
       className="bench"
+      data-variant={variant}
       data-capability="roas-profit-bench"
       data-operation="formula"
       data-mode="break-even-roas"

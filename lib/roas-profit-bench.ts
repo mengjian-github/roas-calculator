@@ -88,6 +88,23 @@ export type BenchResult = {
   targetAdCost: number;
 };
 
+/** The sample as the fields read: preloaded by the page's worked example. */
+export const SAMPLE_INPUT_FIELDS: Record<FieldId, string> = {
+  "ad-spend": "2400",
+  "attributed-revenue": "2500",
+  orders: "50",
+  "price-per-order": "50",
+  "goods-cost": "15",
+  "delivery-cost": "5",
+  discount: "0",
+  "payment-pct": "4",
+  "flat-fee": "2",
+  "refund-rate": "0",
+  "target-roas": "3",
+  currency: "USD",
+  preset: "",
+};
+
 export type FieldId =
   | "ad-spend"
   | "attributed-revenue"
