@@ -12,6 +12,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 
 type SiteChromeProps = {
@@ -51,6 +52,7 @@ export function SiteHeader({ config }: SiteChromeProps) {
         </nav>
         {action ? <div className="ss-header-action">{action}</div> : null}
       </div>
+      <SiteEvents />
     </header>
   );
 }
