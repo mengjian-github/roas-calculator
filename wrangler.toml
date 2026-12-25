@@ -4,10 +4,6 @@ compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
-[[d1_databases]]
-binding = "DB"
-database_name = "roas-calculator-net"
-database_id = "00000000-0000-0000-0000-000000000000"
 
 [assets]
 directory = "dist"
@@ -29,10 +25,6 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
 
 
-[[d1_databases]]
-binding = "DB"
-database_name = "roas-calculator-net"
-database_id = "00000000-0000-0000-0000-000000000000"
 
 [env.preview]
 name = "roas-calculator-net-preview"
@@ -56,10 +48,6 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
 
 
-[[d1_databases]]
-binding = "DB"
-database_name = "roas-calculator-net"
-database_id = "00000000-0000-0000-0000-000000000000"
 
 [env.production]
 name = "roas-calculator-net"
@@ -81,3 +69,15 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-c30a80e9-25e-roas-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_c30a80e9-25e"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_id = "af6ac81b-508f-4366-bd40-70f7994ef2bc"
+database_name = "roas-calculator-net"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_id = "07ba06da-7d32-4232-bb9f-0a8c3d3b72a8"
+database_name = "roas-calculator-production"
+migrations_dir = "migrations"
