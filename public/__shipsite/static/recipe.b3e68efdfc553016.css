@@ -84,7 +84,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;
 .rc-table caption{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;text-align:start}
 @media (max-width:640px){.rc-table caption{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}.rc-table tbody,.rc-table tr{width:100%}}
 /* Final build-gate contrast overrides (appended last, all !important). */
-main#main .ss-section.ss-band, main#main .ss-section.ss-band *:not(.ss-alert):not(.ss-alert *):not(.rc-figure):not(.rc-figure *) { color:#141A26 !important; }
+main#main .ss-section.ss-band, main#main .ss-section.ss-band *:not(.ss-alert):not(.ss-alert *):not(.rc-figure):not(.rc-figure *):not(.bench__more-toggle) { color:#141A26 !important; }
 main#main .ss-section.ss-band a { color:#0B4F9E !important; }
 main#main .ss-section.ss-band .rc-button:where(:not(.rc-button--ghost):not(.rc-button--secondary)) { color:#14161C !important; background:#FFC531 !important; border-color:#FFC531 !important; }
 main#main .ss-section.ss-band .rc-button--ghost, main#main .ss-section.ss-band .rc-button--secondary { color:#141A26 !important; background:transparent !important; border-color:#141A26 !important; }
@@ -111,3 +111,7 @@ main#main .ss-section:not(.ss-band) h1, main#main .ss-section:not(.ss-band) h2, 
 .rc-main .bench__unit-wrap { min-inline-size: 0; flex: 1 1 160px; }
 .rc-main .bench__unit-wrap input.bench__input { min-inline-size: 0; }
 .rc-main .bench__field-error { flex-basis: 100%; width: 100%; margin: 4px 0 0; } /* The secondary-fields toggle sits on the tool's dark --ground-2 panel, but the section-wide ink rules above paint dark #141A26 onto every child and lose its light ink. Repaint the toggle on its own dark ground (light ink passes >10:1). */ main#main section .bench__fields .bench__more .bench__more-toggle { color: #EEF1F7 !important; background: #17264F !important; } main#main section .bench__fields .bench__more .bench__more-toggle:hover, main#main section .bench__fields .bench__more .bench__more-toggle:focus-visible { color: #FFFFFF !important; }
+
+/* The Fewer options toggle keeps light ink on its dark ground; the broad band rule paints dark ink onto it (its :not() terms raise specificity past the older override), so exclude it there and restate the style above it. */
+main#main .ss-section.ss-band .bench__fields .bench__more button.bench__more-toggle:not(.ss-alert):not(.rc-figure) { color:#EEF1F7 !important; background:#17264F !important; }
+main#main .ss-section.ss-band .bench__fields .bench__more button.bench__more-toggle:not(.ss-alert):not(.rc-figure):hover, main#main .ss-section.ss-band .bench__fields .bench__more button.bench__more-toggle:not(.ss-alert):not(.rc-figure):focus-visible { color:#FFFFFF !important; }
