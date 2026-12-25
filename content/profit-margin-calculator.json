@@ -33,7 +33,7 @@
       "items": [
         {
           "title": "Profit per order",
-          "body": "Revenue minus goods, delivery, discounts, payment fees and refunds, in the currency you enter."
+          "body": "What one order leaves in your pocket, in the currency you enter. On the worked example below it reads $28: a $50 order that costs $22 to fulfil, deliver and take payment on."
         },
         {
           "title": "Net margin",
