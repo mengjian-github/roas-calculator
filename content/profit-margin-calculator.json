@@ -168,6 +168,10 @@
         {
           "title": "Break-even ROAS",
           "body": "How far ad spend can push the margin before the order stops paying."
+        },
+        {
+          "title": "Amazon FBA profit",
+          "body": "The same per-order margin for an FBA unit, with referral, fulfillment and storage fees included: the [Amazon FBA profit calculator](/amazon-fba-profit-calculator/)."
         }
       ]
     }

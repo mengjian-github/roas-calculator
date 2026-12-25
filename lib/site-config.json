@@ -350,6 +350,17 @@
       "copyContractRef": "copy:af2669b4173e68be42b589248a3db5e81a52f6ea48d5097c0be24f01455d32f0",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/amazon-fba-profit-calculator/",
+      "contentKey": "amazon-fba-profit-calculator",
+      "role": "tool_adjacent",
+      "title": "Amazon FBA Profit Calculator — Net Profit, Margin & ROI",
+      "description": "Free Amazon FBA profit calculator: enter price, costs, referral fee, FBA fees and ad spend per unit for net profit, margin, ROI and ROAS. Runs in your browser.",
+      "index": true,
+      "navLabel": "FBA Profit Calculator",
+      "lastModified": "2026-12-25",
+      "canonical": "/amazon-fba-profit-calculator/"
     }
   ],
   "nav": [
@@ -373,6 +384,10 @@
         {
           "label": "Profit Margin",
           "href": "/profit-margin-calculator/"
+        },
+        {
+          "label": "FBA Profit Calculator",
+          "href": "/amazon-fba-profit-calculator/"
         }
       ]
     }
@@ -1918,6 +1933,10 @@
         {
           "label": "Selling Price",
           "href": "/selling-price-calculator/"
+        },
+        {
+          "label": "FBA Profit Calculator",
+          "href": "/amazon-fba-profit-calculator/"
         }
       ]
     },

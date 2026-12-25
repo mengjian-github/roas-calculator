@@ -352,6 +352,33 @@ export default {
         return await handleContact(request, env);
       }
 
+      // Site analytics events: track() in lib/shipsite-events.ts POSTs here.
+      // Tolerant by design — analytics never throws back at the page.
+      if (url.pathname === "/api/_site/events" && request.method === "POST") {
+        try {
+          const body = await request.json().catch(() => null);
+          if (!body || typeof body.name !== "string" || !body.name) {
+            return json({ error: "bad_request" }, 400);
+          }
+          if (env.DB) {
+            const { props, ...rest } = body;
+            await env.DB
+              .prepare("INSERT INTO site_events (name, props, probe, received_at) VALUES (?, ?, ?, ?)")
+              .bind(
+                body.name.slice(0, 120),
+                JSON.stringify(rest ?? {}).slice(0, 4000),
+                body.probe === true ? 1 : 0,
+                Date.now(),
+              )
+              .run();
+          }
+          return json({ ok: true }, 202);
+        } catch (err) {
+          console.error("events error", err);
+          return json({ ok: true }, 202);
+        }
+      }
+
       // /api/pay/relay is owned by the platform relay mount above
       // (handleShipsiteRelay), which verifies OWNER_RELAY_SECRET itself and
       // calls the same fulfillStripeEvent. The legacy own handler is gone;

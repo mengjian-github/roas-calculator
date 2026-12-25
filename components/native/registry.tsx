@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import type { UiStrings } from "../../lib/ui-strings";
 
 import HomePage from "./HomePage";
+import AmazonFbaProfitCalculatorPage from "./AmazonFbaProfitCalculatorPage";
 import BreakEvenRoasCalculatorPage from "./BreakEvenRoasCalculatorPage";
 import CpaCalculatorPage from "./CpaCalculatorPage";
 import ProfitMarginCalculatorPage from "./ProfitMarginCalculatorPage";
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/break-even-roas-calculator/": BreakEvenRoasCalculatorPage,
   "/cpa-calculator/": CpaCalculatorPage,
   "/profit-margin-calculator/": ProfitMarginCalculatorPage,
+  "/amazon-fba-profit-calculator/": AmazonFbaProfitCalculatorPage,
   "/markup-calculator/": MarkupCalculatorPage,
   "/selling-price-calculator/": SellingPriceCalculatorPage,
   "/pricing/": PricingPage,
