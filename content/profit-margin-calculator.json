@@ -2,7 +2,7 @@
   "title": "Profit Margin Calculator — Net Margin per Order",
   "description": "Free profit margin calculator for ecommerce: net margin and profit per order after goods, delivery, discounts, payment fees and refunds, with a worked example.",
   "h1": "Profit Margin Calculator — Net Margin per Order",
-  "heroText": "Profit margin is the share of each sale you keep: profit divided by revenue, as a percentage. This free calculator runs in your browser with no sign-up. Enter the order price and every cost that comes out of it — goods, delivery, discounts, payment fees and refunds — and it returns the profit per order and the net margin, with the full arithmetic shown underneath.",
+  "heroText": "Profit margin is the share of each sale you keep: profit divided by revenue, as a percentage. This free calculator runs in your browser with no sign-up. Enter the order price and every cost that comes out of it, and it returns the profit per order and the net margin, with the full arithmetic shown underneath.",
   "ctas": [
     {
       "label": "Calculate my margin",
@@ -75,7 +75,7 @@
     {
       "id": "example",
       "title": "Worked example",
-      "body": "The same order the rest of this site uses: $50 of revenue, $15 goods, $5 delivery, $2 in payment and flat fees, with discounts already netted and no refunds. These inputs give the profit per order and the net margin the CPA calculator's target case rests on.",
+      "body": "The same order the rest of this site uses — revenue, goods, delivery and fees already prefilled in the calculator above, with discounts netted and no refunds. These inputs give the profit per order and the net margin the CPA calculator's target case rests on.",
       "table": {
         "caption": "Net margin on one $50 order",
         "columns": [
