@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · ROAS Calculator keeps its prefilled example values and their styling, with the deep-blue-and-yellow brand retained, a logo reduced to 32–40px, and brand and navigation aligned. — owner's words: "仅按当前项目正式源代码做下述小范围修复。保留原品牌、语言、页面路径、内链、SEO、无障碍、登录、定价、支付、权益、数据、统计、API、安全头及既有功能。不要改部署及后台配置。按既有质量和自动发布流程。用现有组件及局部样式，避免全局覆盖、固定列宽、裁切或隐藏溢出掩盖问题，桌面1440、平板768和手机320均验键盘、菜单和工具交互。 首页 RoasProfitBench、lib/roas-profit-bench.ts 和实际注入的 recipe-styles。双表各有12个相同ID，点示例手续费标签竟聚焦主表。每个实例用稳定 useId 前缀隔离所有 input、label、hint/error、aria关系，双表状态及下载独立。保留预填示例及其样式，空主表不要启动就满屏红字，按交互显示一次有效提示，负值成本/费用及时拒算并清空该表旧结果和导出，修正恢复。computeBench把付款手续" — examples, not rules: 标题简洁; 桌面主计算区留合理宽度; 用均衡两列分组紧凑显示相关输入及单位; 展开按钮有内边距 — why: The operator wants the fix to preserve what already works visually while correcting the double-table, layout and fee bugs. (from owner)
+- 2026-12-26 · This site's pages, paths, brand, language, SEO, login, pricing, payments, entitlements, data, stats, API and security headers stay as they are; only the described in-code fixes are made. — owner's words: "仅按当前项目正式源代码做下述小范围修复。保留原品牌、语言、页面路径、内链、SEO、无障碍、登录、定价、支付、权益、数据、统计、API、安全头及既有功能。不要改部署及后台配置。" — why: The operator scoped this run to a narrow repair of the formal source without touching deployment or backend configuration. (from owner)
 
 ## Never do
 _(none yet)_

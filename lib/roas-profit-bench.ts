@@ -67,6 +67,37 @@ export const SAMPLE_INPUT: BenchInput = {
   targetRoas: 3,
 };
 
+/** The home tool's "Try a sample": the compact three-order example. */
+export const SAMPLE_INPUT_FIELDS: Record<FieldId, string> = {
+  "ad-spend": "2400",
+  "attributed-revenue": "2500",
+  orders: "50",
+  "price-per-order": "50",
+  "goods-cost": "15",
+  "delivery-cost": "5",
+  discount: "0",
+  "payment-pct": "4",
+  "flat-fee": "2",
+  "refund-rate": "0",
+  "target-roas": "3",
+  currency: "USD",
+  preset: "",
+};
+
+export const MAIN_SAMPLE_INPUT: BenchInput = {
+  ...SAMPLE_INPUT,
+  adSpend: 50,
+  revenue: 150,
+  orders: 3,
+};
+
+export const MAIN_SAMPLE_FIELDS: Record<FieldId, string> = {
+  ...SAMPLE_INPUT_FIELDS,
+  "ad-spend": "50",
+  "attributed-revenue": "150",
+  orders: "3",
+};
+
 export type BenchResult = {
   /** Break-even ROAS: price per order divided by the per-order cost stack. */
   breakevenRoas: number;
@@ -86,23 +117,6 @@ export type BenchResult = {
   costPerOrder: number;
   /** Ad cost per order at the target ROAS. */
   targetAdCost: number;
-};
-
-/** The sample as the fields read: preloaded by the page's worked example. */
-export const SAMPLE_INPUT_FIELDS: Record<FieldId, string> = {
-  "ad-spend": "2400",
-  "attributed-revenue": "2500",
-  orders: "50",
-  "price-per-order": "50",
-  "goods-cost": "15",
-  "delivery-cost": "5",
-  discount: "0",
-  "payment-pct": "4",
-  "flat-fee": "2",
-  "refund-rate": "0",
-  "target-roas": "3",
-  currency: "USD",
-  preset: "",
 };
 
 export type FieldId =
@@ -222,16 +236,16 @@ export function round2(n: number): number {
 /** The four figures of the tool's output, from the tool's own definitions. */
 export function computeBench(input: BenchInput): BenchResult {
   const netPrice = input.price - input.discount;
-  const paymentFee = (input.paymentPct / 100) * input.price;
   // Per-order pre-ad cost stack = goods + delivery + flat order fee. The
-  // payment percentage is a share of gross revenue taken at payout; it is
-  // reported as its own result row and is not part of the approved stack.
+  // payment percentage is charged on revenue (收入 × 费率) and enters the
+  // maths exactly once: per order at the net price in the break-even stack,
+  // and on kept revenue in the period profit — never twice, never nowhere.
+  const feePerOrder = netPrice * (input.paymentPct / 100);
   const costPerOrder = input.goods + input.delivery + input.flatFee;
-  const contribution = netPrice - costPerOrder;
-  // Break-even ROAS = price per order / max CPA. Max CPA is the most one
-  // order can cost in full (goods, delivery, flat fee) and still break
-  // even: net price - that stack. On the fixed sample (price 50, stack 22)
-  // that reads 28 and 50/28 = 1.79.
+  const contribution = netPrice - costPerOrder - feePerOrder;
+  // Break-even ROAS = net price / max CPA. Max CPA is the most one order can
+  // cost in full (goods, delivery, flat fee, its payment fee) and still break
+  // even. Sample: net 50, stack 22, fee 2 → CPA 26, ROAS 50/26 = 1.92.
   const maxCpa = contribution;
   // Ad cost per order at the target ROAS: net price split over that many
   // turns of return, so the result row shows what the target costs.
@@ -240,12 +254,13 @@ export function computeBench(input: BenchInput): BenchResult {
   const keepRate = 1 - input.refundRate / 100;
   const revenueKept = input.revenue * keepRate;
   const ordersKept = input.orders * keepRate;
-  const profitPerOrder =
-    ordersKept > 0 && input.targetRoas > 0
-      ? maxCpa - netPrice / input.targetRoas
-      : null;
+  // Profit per order spreads the period's profit over the kept orders, so it
+  // uses the same computation as the profit row: every output reads from one
+  // maths. Sample: (150 − 6 − 66 − 50) / 3 = 9.33.
+  const paymentFee = revenueKept * (input.paymentPct / 100);
+  const profit = revenueKept - paymentFee - costPerOrder * ordersKept - input.adSpend;
+  const profitPerOrder = ordersKept > 0 ? profit / ordersKept : null;
   const actualRoas = input.adSpend > 0 ? revenueKept / input.adSpend : 0;
-  const profit = revenueKept - costPerOrder * ordersKept - input.adSpend;
   const marginPct = revenueKept > 0 ? (profit / revenueKept) * 100 : 0;
   return {
     breakevenRoas,
@@ -344,7 +359,14 @@ export function scenarioCsv(input: BenchInput, currency: string = "USD"): string
   const spendStep = Math.max(0.01, round2(input.adSpend * 0.1));
   const rows = [row("base", input)];
   for (let i = 1; i <= 3; i += 1) {
-    rows.push(row(`price+${i * 10}pct`, { ...input, price: round2(input.price + priceStep * i) }));
+    const nextPrice = round2(input.price + priceStep * i);
+    rows.push(row(`price+${i * 10}pct`, {
+      ...input,
+      price: nextPrice,
+      // A scenario at a new price is a campaign that sells the same orders at
+      // that price: revenue and the payment fee follow the row's own price.
+      revenue: round2(nextPrice * input.orders),
+    }));
   }
   for (let i = 1; i <= 3; i += 1) {
     rows.push(row(`spend+${i * 10}pct`, { ...input, adSpend: round2(input.adSpend + spendStep * i) }));
@@ -361,7 +383,9 @@ export function sensitivity(input: BenchInput, steps: number = 6): SensRow[] {
   const step = Math.max(0.01, base * 0.1);
   for (let i = 0; i < steps; i += 1) {
     const price = round2(base - step * (steps - 1 - i));
-    const r = computeBench({ ...input, price });
+    // The row's own scenario: revenue and fees recomputed at this price, so
+    // its ROAS reads from the scenario, never carried over from the actuals.
+    const r = computeBench({ ...input, price, revenue: round2(price * input.orders) });
     rows.push({ price, roas: r.actualRoas, profit: round2(r.profit) });
   }
   return rows;

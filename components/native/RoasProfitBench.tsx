@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Field } from "@/components/Layout";
 import {
   DEFAULT_INPUT,
@@ -111,6 +111,8 @@ function buildInput(values: Record<string, string>): RawBenchInput {
 
 type FieldProps = {
   id: FieldId;
+  /** Stable per-instance prefix (React useId) so two tools on one page never share a DOM id. */
+  uid: string;
   value: string;
   currency: string;
   error: string | null;
@@ -118,17 +120,20 @@ type FieldProps = {
   onChange: (v: string) => void;
 };
 
-function NumberField({ id, value, currency, error, hint, onChange }: FieldProps) {
+function NumberField({ id, uid, value, currency, error, hint, onChange }: FieldProps) {
   const label = LABELS[id];
   const pctField = PERCENT_FIELDS.includes(id);
   const unit = pctField ? "%" : currency;
   const help = (HINTS[id] ?? "").replace("{currency}", currency);
+  const inputId = `${uid}-${id}`;
+  const hintId = `${uid}-hint-${id}`;
+  const errorId = `${uid}-error-${id}`;
   return (
-    <Field label={label} htmlFor={`bench-${id}`}>
-      {help ? <span className="bench__hint">{help}</span> : null}
+    <Field label={label} htmlFor={inputId}>
+      {help ? <span className="bench__hint" id={hintId}>{help}</span> : null}
       <span className="bench__unit-wrap">
         <input
-          id={`bench-${id}`}
+          id={inputId}
           type="number"
           inputMode="decimal"
           step="any"
@@ -137,10 +142,12 @@ function NumberField({ id, value, currency, error, hint, onChange }: FieldProps)
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={error ? "true" : undefined}
+          aria-describedby={help ? hintId : undefined}
+          aria-errormessage={error ? errorId : undefined}
         />
         <span className="bench__unit" aria-hidden="true">{unit}</span>
       </span>
-      {error ? <p className="bench__field-error" role="alert">{error}</p> : null}
+      {error ? <p className="bench__field-error" role="alert" id={errorId}>{error}</p> : null}
     </Field>
   );
 }
@@ -168,11 +175,18 @@ export default function RoasProfitBench({
   }));
   const [showMore, setShowMore] = useState(true);
   const [currency, setCurrency] = useState("USD");
+  // React useId: every DOM id, label link and hint/error relation is prefixed
+  // per instance, so the main tool and the worked example never share an id.
+  const uid = useId();
+  // Errors stay quiet until the visitor interacts: an empty main tool opens
+  // with the empty note, not a screen of red; one interaction shows the hint.
+  const [touched, setTouched] = useState(false);
 
   const symbol = useMemo(() => CURRENCIES.find((c) => c.value === currency)?.symbol ?? "$", [currency]);
 
   const input = useMemo(() => buildInput(values), [values]);
   const err = validate(input);
+  const errShown = touched ? err : null;
   const ready = err === null;
   // A validated input has every field present, so the bench sees real numbers.
   const benchInput = useMemo<BenchInput | null>(
@@ -180,9 +194,11 @@ export default function RoasProfitBench({
     [input, ready],
   );
   const bench = useMemo<BenchResult | null>(() => (benchInput ? computeBench(benchInput) : null), [benchInput]);
-  const state = err ? "error" : bench ? "success" : "idle";
+  const state = errShown ? "error" : bench ? "success" : "idle";
+  const currencyId = `${uid}-currency`;
 
   const setField = (id: FieldId, raw: string) => {
+    setTouched(true);
     setValues((prev) => ({ ...prev, [id]: raw }));
   };
 
@@ -193,6 +209,7 @@ export default function RoasProfitBench({
   };
 
   const loadSample = () => {
+    setTouched(true);
     setValues({ ...blankValues(), ...SAMPLE_VALUES });
     track("task_start", { capability: "roas-profit-bench", operation: "sample" });
   };
@@ -220,10 +237,10 @@ export default function RoasProfitBench({
       aria-busy="false"
     >
       <div className="bench__fields">
-        <Field label="Currency" htmlFor="bench-currency">
+        <Field label="Currency" htmlFor={currencyId}>
           <span className="bench__unit-wrap">
             <select
-              id="bench-currency"
+              id={currencyId}
               className="bench__select"
               data-tool-input="currency"
               value={currency}
@@ -240,9 +257,10 @@ export default function RoasProfitBench({
           <NumberField
             key={id}
             id={id}
+            uid={uid}
             value={values[id] ?? ""}
             currency={symbol}
-            error={err && err.field === id ? err.message : null}
+            error={errShown && errShown.field === id ? errShown.message : null}
             hint={HINTS[id] ?? ""}
             onChange={(v) => setField(id, v)}
           />
@@ -262,9 +280,10 @@ export default function RoasProfitBench({
               <NumberField
                 key={id}
                 id={id}
+                uid={uid}
                 value={values[id] ?? ""}
                 currency={symbol}
-                error={err && err.field === id ? err.message : null}
+                error={errShown && errShown.field === id ? errShown.message : null}
                 hint={HINTS[id] ?? ""}
                 onChange={(v) => setField(id, v)}
               />
@@ -287,8 +306,8 @@ export default function RoasProfitBench({
             Try a sample
           </button>
         )}
-        {err ? (
-          <p className="bench__error" role="alert" data-tool-error>{err.message}</p>
+        {errShown ? (
+          <p className="bench__error" role="alert" data-tool-error>{errShown.message}</p>
         ) : (
           <p className="bench__empty-note">
             {values["ad-spend"].trim() && values["attributed-revenue"].trim()
@@ -362,7 +381,10 @@ function BreakEvenFloor({ bench }: { bench: BenchResult }) {
 }
 
 function Waterfall({ input, currency }: { input: BenchInput; currency: string }) {
-  const paymentFee = (input.paymentPct / 100) * input.price;
+  // The payment fee is charged on what an order actually nets, the same basis
+  // computeBench uses, so the strip and the figures never disagree.
+  const netPrice = input.price - input.discount;
+  const paymentFee = (input.paymentPct / 100) * netPrice;
   const rows: Array<[string, number]> = [
     ["Net price", input.price - input.discount],
     ["Goods", -input.goods],
