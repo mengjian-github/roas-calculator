@@ -236,16 +236,14 @@ export function round2(n: number): number {
 /** The four figures of the tool's output, from the tool's own definitions. */
 export function computeBench(input: BenchInput): BenchResult {
   const netPrice = input.price - input.discount;
-  // Per-order pre-ad cost stack = goods + delivery + flat order fee. The
-  // payment percentage is charged on revenue (收入 × 费率) and enters the
-  // maths exactly once: per order at the net price in the break-even stack,
-  // and on kept revenue in the period profit — never twice, never nowhere.
-  const feePerOrder = netPrice * (input.paymentPct / 100);
+  // Per-order cost stack = goods + delivery + flat order fee. The payment
+  // percentage is displayed as its own row (see content/home.json) and is
+  // never folded into max CPA.
   const costPerOrder = input.goods + input.delivery + input.flatFee;
-  const contribution = netPrice - costPerOrder - feePerOrder;
-  // Break-even ROAS = net price / max CPA. Max CPA is the most one order can
-  // cost in full (goods, delivery, flat fee, its payment fee) and still break
-  // even. Sample: net 50, stack 22, fee 2 → CPA 26, ROAS 50/26 = 1.92.
+  // Contribution = netPrice − costPerOrder. Sample: 50 − 22 = 28.
+  const contribution = netPrice - costPerOrder;
+  // Max CPA = contribution, what one order can cost in full (goods, delivery,
+  // flat fee) and still break even. Sample: CPA 28.
   const maxCpa = contribution;
   // Ad cost per order at the target ROAS: net price split over that many
   // turns of return, so the result row shows what the target costs.
@@ -254,12 +252,13 @@ export function computeBench(input: BenchInput): BenchResult {
   const keepRate = 1 - input.refundRate / 100;
   const revenueKept = input.revenue * keepRate;
   const ordersKept = input.orders * keepRate;
-  // Profit per order spreads the period's profit over the kept orders, so it
-  // uses the same computation as the profit row: every output reads from one
-  // maths. Sample: (150 − 6 − 66 − 50) / 3 = 9.33.
-  const paymentFee = revenueKept * (input.paymentPct / 100);
-  const profit = revenueKept - paymentFee - costPerOrder * ordersKept - input.adSpend;
-  const profitPerOrder = ordersKept > 0 ? profit / ordersKept : null;
+  // Profit per order is the per-order profit at the TARGET ROAS:
+  // contribution − targetAdCost. Sample: 28 − 50/3 ≈ 11.33.
+  const profitPerOrder = ordersKept > 0 ? contribution - targetAdCost : null;
+  // Period profit = revenueKept − costPerOrder×ordersKept − adSpend (no
+  // payment fee deducted). Sample window: 2500 − 22×50 − 2400 = −1000.00,
+  // margin −40%.
+  const profit = revenueKept - costPerOrder * ordersKept - input.adSpend;
   const actualRoas = input.adSpend > 0 ? revenueKept / input.adSpend : 0;
   const marginPct = revenueKept > 0 ? (profit / revenueKept) * 100 : 0;
   return {

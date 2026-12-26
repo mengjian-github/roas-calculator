@@ -119,15 +119,15 @@
           {
             "cells": [
               "Target CPA at 3x",
-              "$28.00 ÷ 3",
-              "$9.33 cost per order"
+              "$50.00 ÷ 3",
+              "$16.67 cost per order"
             ],
-            "recordKey": "cpa-target-9-33"
+            "recordKey": "cpa-target-16-67"
           },
           {
             "cells": [
               "Profit at 3x target",
-              "$50 − $22 − $9.33",
+              "$50 − $22 − $16.67",
               "$11.33 per order"
             ],
             "recordKey": "cpa-profit-11-33"

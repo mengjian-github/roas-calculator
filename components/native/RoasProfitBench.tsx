@@ -381,19 +381,22 @@ function BreakEvenFloor({ bench }: { bench: BenchResult }) {
 }
 
 function Waterfall({ input, currency }: { input: BenchInput; currency: string }) {
-  // The payment fee is charged on what an order actually nets, the same basis
-  // computeBench uses, so the strip and the figures never disagree.
+  // Rows sum to the per-order profit at the TARGET ROAS, the figure
+  // computeBench returns, so the strip and the figures never disagree. The
+  // payment percentage is displayed as its own row on the page (see
+  // content/home.json) and is not folded into this per-order sum.
   const netPrice = input.price - input.discount;
-  const paymentFee = (input.paymentPct / 100) * netPrice;
+  const targetAdCost = input.targetRoas > 0 ? netPrice / input.targetRoas : 0;
+  const profitPerOrder = netPrice - input.goods - input.delivery - input.flatFee - targetAdCost;
   const rows: Array<[string, number]> = [
-    ["Net price", input.price - input.discount],
+    ["Net price", netPrice],
     ["Goods", -input.goods],
     ["Delivery", -input.delivery],
-    ["Payment", -paymentFee],
     ["Flat fee", -input.flatFee],
-    ["Profit per order", input.price - input.discount - input.goods - input.delivery - paymentFee - input.flatFee],
+    ["Target ad cost", -targetAdCost],
+    ["Profit per order", profitPerOrder],
   ];
-  const peak = Math.max(input.price, input.goods + input.delivery + paymentFee + input.flatFee, 1);
+  const peak = Math.max(netPrice, input.goods + input.delivery + input.flatFee + targetAdCost, 1);
   return (
     <figure className="bench__figure">
       <ul className="bench__waterfall">
