@@ -278,4 +278,42 @@ main#main .ss-section.ss-band .bench__fields .bench__more button.bench__more-tog
 /* The wordmark logo keeps the brand mark at a readable 36px instead of the
    oversized rendering; brand and navigation share one header line. */
 .rc-main .brand-logo, .ss-header .brand-logo { width: 36px; height: 36px; }
+
+/* --- Verified replay CSS (this version): bench layout, units, header, actions --- */
+#main.rc-main{width:100%;max-width:none}
+#main .ss-hero{padding:clamp(22px,3vw,36px) 0}
+#main .ss-hero-tool{width:min(100%,64rem);margin:auto}
+#main .bench{min-width:0;font:16px/1.45 var(--font-display,sans-serif)}
+#main .bench__fields,#main .bench__fields .bench__more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px;align-items:start}
+#main .bench__fields .ss-field{grid-column:auto;grid-template-columns:minmax(0,1fr);min-width:0;gap:5px}
+#main .bench .ss-field-control{display:flex;flex-flow:column;align-items:stretch;gap:4px}
+#main .bench .bench__unit-wrap{display:flex;align-items:center;position:relative;flex:none}
+#main .bench .bench__unit{position:absolute;right:14px;pointer-events:none;color:#435174}
+#main .bench .bench__unit-wrap input{padding-inline:12px 48px}
+#main .bench .bench__hint{order:1;font:14px/1.4 var(--font-display,sans-serif);color:inherit;flex-basis:auto;opacity:.82}
+#main .bench__more,#main .bench__more-toggle{grid-column:1/-1}
+@media(min-width:1080px){#main .ss-hero-tool .bench__fields,#main .ss-hero-tool .bench__fields .bench__more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#main .bench__fields,#main .bench__fields .bench__more{grid-template-columns:minmax(0,1fr)}}
+header.ss-header .ss-header-row{box-sizing:border-box;max-width:1112px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px);justify-content:space-between}
+header.ss-header .ss-wordmark{display:inline-flex;gap:10px;align-items:center;font:bold 18px/1.15 var(--font-display,sans-serif)}
+
+/* Actions: one filled primary (brand yellow, deep-blue ink) and a light
+   outlined secondary; both round 8, at least 48 tall, 20 inset. */
+#main .bench__actions{display:flex;flex-flow:row wrap;align-items:center;gap:12px}
+#main .bench .bench__primary{background:var(--accent,#FFC531);color:#14161C;border:1px solid var(--accent,#FFC531);border-radius:8px;min-height:48px;padding:0 20px;cursor:pointer;font-weight:600}
+#main .bench .bench__primary:hover,#main .bench .bench__primary:focus-visible{background:#FFD25A;border-color:#FFD25A}
+#main .bench .bench__secondary{background:var(--surface-alt,#EEF1F7);color:#14161C;border:1px solid var(--line,#DCE1EC);border-radius:8px;min-height:48px;padding:0 20px;cursor:pointer;font-weight:600}
+#main .bench .bench__secondary:hover,#main .bench .bench__secondary:focus-visible{border-color:#B9C2D4;background:#F7F9FC}
+
+/* Readout: adaptive grid; each cell stacks its label above its value so the
+   number never glues itself to the name. */
+#main .bench__readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px}
+#main .bench__cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+#main .bench__cell-label{font:14px/1.3 var(--font-display,sans-serif);opacity:.75}
+#main .bench__cell-value{font:600 20px/1.2 var(--font-display,sans-serif);overflow-wrap:anywhere}
+
+/* Waterfall rows keep the label, the bar track and the amount apart. */
+#main .bench__waterfall-row{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr) auto;gap:10px;align-items:center}
+#main .bench__waterfall-label{min-width:0}
+#main .bench__waterfall-track{min-width:0}
 `;

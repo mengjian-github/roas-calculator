@@ -54,6 +54,8 @@ const HINTS: Partial<Record<FieldId, string>> = {
 };
 
 const PERCENT_FIELDS: FieldId[] = ["payment-pct", "refund-rate"];
+/** Count or ratio fields: no currency mark, no percent mark. */
+const BARE_FIELDS: FieldId[] = ["orders", "target-roas"];
 
 /** Engine key (camelCase) for each field id (kebab, the spec's input ids). */
 const INPUT_KEY: Record<FieldId, keyof BenchInput> = {
@@ -123,7 +125,10 @@ type FieldProps = {
 function NumberField({ id, uid, value, currency, error, hint, onChange }: FieldProps) {
   const label = LABELS[id];
   const pctField = PERCENT_FIELDS.includes(id);
-  const unit = pctField ? "%" : currency;
+  // Orders is a count and Target ROAS is a ratio: neither takes a currency
+  // mark, only money fields carry it (percent fields carry %).
+  const bareField = BARE_FIELDS.includes(id);
+  const unit = pctField ? "%" : bareField ? "" : currency;
   const help = (HINTS[id] ?? "").replace("{currency}", currency);
   const inputId = `${uid}-${id}`;
   const hintId = `${uid}-hint-${id}`;
@@ -145,7 +150,7 @@ function NumberField({ id, uid, value, currency, error, hint, onChange }: FieldP
           aria-describedby={help ? hintId : undefined}
           aria-errormessage={error ? errorId : undefined}
         />
-        <span className="bench__unit" aria-hidden="true">{unit}</span>
+        {unit ? <span className="bench__unit" aria-hidden="true">{unit}</span> : null}
       </span>
       {error ? <p className="bench__field-error" role="alert" id={errorId}>{error}</p> : null}
     </Field>
@@ -195,6 +200,12 @@ export default function RoasProfitBench({
   );
   const bench = useMemo<BenchResult | null>(() => (benchInput ? computeBench(benchInput) : null), [benchInput]);
   const state = errShown ? "error" : bench ? "success" : "idle";
+  // One accessible announcement: each inline error beside its field announces
+  // while it is visible; the global line (kept for data-tool-error and for
+  // when its field sits inside the collapsed block) re-announces only when
+  // that field is currently hidden.
+  const errFieldHidden =
+    !!errShown && errShown.field != null && SECONDARY.includes(errShown.field) && !showMore;
   const currencyId = `${uid}-currency`;
 
   const setField = (id: FieldId, raw: string) => {
@@ -307,13 +318,19 @@ export default function RoasProfitBench({
           </button>
         )}
         {errShown ? (
-          <p className="bench__error" role="alert" data-tool-error>{errShown.message}</p>
+          <p
+            className="bench__error"
+            role={errFieldHidden ? "alert" : undefined}
+            data-tool-error
+          >{errShown.message}</p>
         ) : (
-          <p className="bench__empty-note">
-            {values["ad-spend"].trim() && values["attributed-revenue"].trim()
-              ? "Enter your orders and cost per order, then calculate."
-              : "Enter your ad spend and attributed revenue to calculate."}
-          </p>
+          !bench && (
+            <p className="bench__empty-note">
+              {values["ad-spend"].trim() && values["attributed-revenue"].trim()
+                ? "Enter your orders and cost per order, then calculate."
+                : "Enter your ad spend and attributed revenue to calculate."}
+            </p>
+          )
         )}
       </div>
 
