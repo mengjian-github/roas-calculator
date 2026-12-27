@@ -370,13 +370,18 @@ export default {
             return json({ error: "bad_request" }, 400);
           }
           if (env.DB) {
-            const { props, ...rest } = body;
+            // The reader (site-event-sync) filters rows by the validated
+            // site_version_id and the entrance flag, both of which travel in
+            // body.props — so props must reach the table, not be dropped here.
+            const { name: eventName, props, ...rest } = body;
+            const stored = { ...rest, ...(props && typeof props === "object" ? props : {}) };
+            const marked = (v) => v === 1 || v === true || (typeof v === "string" && /^(1|true)$/i.test(v.trim()));
             await env.DB
               .prepare("INSERT INTO site_events (name, props, probe, received_at) VALUES (?, ?, ?, ?)")
               .bind(
-                body.name.slice(0, 120),
-                JSON.stringify(rest ?? {}).slice(0, 4000),
-                body.probe === true ? 1 : 0,
+                eventName.slice(0, 120),
+                JSON.stringify(stored ?? {}).slice(0, 4000),
+                marked(body.probe) || marked(props?.probe) ? 1 : 0,
                 Date.now(),
               )
               .run();
