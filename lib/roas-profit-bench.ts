@@ -115,6 +115,7 @@ export type BenchResult = {
   netPrice: number;
   /** Every per-order cost added up. */
   costPerOrder: number;
+  paymentFeePerOrder: number;
   /** Ad cost per order at the target ROAS. */
   targetAdCost: number;
 };
@@ -236,14 +237,11 @@ export function round2(n: number): number {
 /** The four figures of the tool's output, from the tool's own definitions. */
 export function computeBench(input: BenchInput): BenchResult {
   const netPrice = input.price - input.discount;
-  // Per-order cost stack = goods + delivery + flat order fee. The payment
-  // percentage is displayed as its own row (see content/home.json) and is
-  // never folded into max CPA.
-  const costPerOrder = input.goods + input.delivery + input.flatFee;
-  // Contribution = netPrice − costPerOrder. Sample: 50 − 22 = 28.
+  const feeRate = input.paymentPct / 100;
+  const paymentFeePerOrder = netPrice * feeRate;
+  const fixed = input.goods + input.delivery + input.flatFee;
+  const costPerOrder = fixed + paymentFeePerOrder;
   const contribution = netPrice - costPerOrder;
-  // Max CPA = contribution, what one order can cost in full (goods, delivery,
-  // flat fee) and still break even. Sample: CPA 28.
   const maxCpa = contribution;
   // Ad cost per order at the target ROAS: net price split over that many
   // turns of return, so the result row shows what the target costs.
@@ -252,13 +250,9 @@ export function computeBench(input: BenchInput): BenchResult {
   const keepRate = 1 - input.refundRate / 100;
   const revenueKept = input.revenue * keepRate;
   const ordersKept = input.orders * keepRate;
-  // Profit per order is the per-order profit at the TARGET ROAS:
-  // contribution − targetAdCost. Sample: 28 − 50/3 ≈ 11.33.
   const profitPerOrder = ordersKept > 0 ? contribution - targetAdCost : null;
-  // Period profit = revenueKept − costPerOrder×ordersKept − adSpend (no
-  // payment fee deducted). Sample window: 2500 − 22×50 − 2400 = −1000.00,
-  // margin −40%.
-  const profit = revenueKept - costPerOrder * ordersKept - input.adSpend;
+  // Actual revenue may differ from the catalog price times orders.
+  const profit = revenueKept - revenueKept * feeRate - fixed * ordersKept - input.adSpend;
   const actualRoas = input.adSpend > 0 ? revenueKept / input.adSpend : 0;
   const marginPct = revenueKept > 0 ? (profit / revenueKept) * 100 : 0;
   return {
@@ -270,6 +264,7 @@ export function computeBench(input: BenchInput): BenchResult {
     profit,
     netPrice,
     costPerOrder,
+    paymentFeePerOrder,
     targetAdCost,
   };
 }

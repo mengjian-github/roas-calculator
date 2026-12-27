@@ -341,7 +341,7 @@ export default function RoasProfitBench({
             Net price per order {money(bench.netPrice, currency)} · Cost per order {money(bench.costPerOrder, currency)}
           </p>
           <BreakEvenFloor bench={bench} />
-          <Waterfall input={benchInput} currency={currency} />
+          <Waterfall bench={bench} input={benchInput} currency={currency} />
           <SensitivityTable input={benchInput} bench={bench} currency={currency} />
           <button type="button" className="bench__secondary" data-download="csv" onClick={downloadCsv}>
             Download scenario (CSV)
@@ -380,23 +380,19 @@ function BreakEvenFloor({ bench }: { bench: BenchResult }) {
   );
 }
 
-function Waterfall({ input, currency }: { input: BenchInput; currency: string }) {
-  // Rows sum to the per-order profit at the TARGET ROAS, the figure
-  // computeBench returns, so the strip and the figures never disagree. The
-  // payment percentage is displayed as its own row on the page (see
-  // content/home.json) and is not folded into this per-order sum.
-  const netPrice = input.price - input.discount;
-  const targetAdCost = input.targetRoas > 0 ? netPrice / input.targetRoas : 0;
-  const profitPerOrder = netPrice - input.goods - input.delivery - input.flatFee - targetAdCost;
+function Waterfall({input,currency,bench}: {input: BenchInput; currency:string; bench:BenchResult}) {
+  const {netPrice,targetAdCost,paymentFeePerOrder,profitPerOrder}=bench;
+  if (profitPerOrder === null) return null;
   const rows: Array<[string, number]> = [
     ["Net price", netPrice],
     ["Goods", -input.goods],
     ["Delivery", -input.delivery],
     ["Flat fee", -input.flatFee],
+    ["Payment fee", -paymentFeePerOrder],
     ["Target ad cost", -targetAdCost],
     ["Profit per order", profitPerOrder],
   ];
-  const peak = Math.max(netPrice, input.goods + input.delivery + input.flatFee + targetAdCost, 1);
+  const peak = Math.max(netPrice, bench.costPerOrder + targetAdCost, 1);
   return (
     <figure className="bench__figure">
       <ul className="bench__waterfall">

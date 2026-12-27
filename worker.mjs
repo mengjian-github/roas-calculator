@@ -267,23 +267,32 @@ async function handleContact(request, env) {
   const message = String(body?.message ?? "").trim().slice(0, 4000);
   if (!email || !message) return json({ error: "missing_fields" }, 400);
 
+  // Contact messages use the same site-only inbox as the Studio. A
+  // successful response means the row was committed, even on a fresh preview.
+  const db = env.DB;
+  if (!db) return json({ error: "contact_unavailable" }, 503);
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  const allowed = await checkRateLimit(env.DB, `contact:${ip}`, 60, 5);
-  if (!allowed) return json({ error: "rate_limited" }, 429);
-
-  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
-    .map((b) => b.toString(16).padStart(2, "0")).join("");
-  const path = String(body?.path ?? "").slice(0, 300) || "/";
+  const id = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  const path = String(body?.path ?? "").slice(0, 300) || "/contact/";
   const payload = JSON.stringify({ email, message });
   const createdAt = new Date().toISOString();
-
-  if (env.DB) {
-    await env.DB
-      .prepare(
-        "INSERT INTO contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
-      )
-      .bind(id, path, payload, createdAt)
-      .run();
+  try {
+    await db.prepare(
+      "CREATE TABLE IF NOT EXISTS rate_limits (key TEXT NOT NULL, created_at INTEGER NOT NULL)"
+    ).run();
+    const allowed = await checkRateLimit(db, `contact:${ip}`, 60, 5);
+    if (!allowed) return json({ error: "rate_limited" }, 429);
+    await db.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT)"
+    ).run();
+    const write = await db.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+    ).bind(id, path, payload, createdAt).run();
+    if (write?.success !== true || write.meta?.changes !== 1) {
+      return json({ error: "contact_not_stored" }, 503);
+    }
+  } catch {
+    return json({ error: "contact_not_stored" }, 503);
   }
 
   return json({ ok: true, id });
