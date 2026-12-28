@@ -7,7 +7,7 @@
 // Static pages are served from the built dist/ by the ASSETS binding; this
 // script only takes over /api/* (and adds no headers of its own for pages).
 
-import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteAuth, unifiedBrokerConfig } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
 import { handlePayCheckout } from "./backend/stripe-checkout.mjs";
@@ -400,6 +400,15 @@ export default {
       // anything else falls through to the honest 404.
 
       // Session routes: read shipsite_sessions written by the auth module.
+      // /api/auth/config is public (tells the header whether sign-in is
+      // ready); when the bridge pair is not bound yet the answer is
+      // sign_in_ready:false, never a 404, so the signed-out header still
+      // renders honestly.
+      if (url.pathname === "/api/auth/config" && request.method === "GET") {
+        if (!unifiedBrokerConfig(env)) {
+          return json({ sign_in_ready: false, unified_broker: true }, 200);
+        }
+      }
       if (url.pathname === "/api/auth/me" && request.method === "GET") {
         return await handleAuthMe(request, env);
       }
