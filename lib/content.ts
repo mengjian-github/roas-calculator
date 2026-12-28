@@ -58,7 +58,14 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: {
+    title: string;
+    body: string;
+    /** A paid plan's own checkout link (the Worker creates the session). */
+    checkout?: { href: string; label: string; product?: string };
+    /** Monthly/annual sets both stay in the HTML; the toggle switches which shows. */
+    period?: "monthly" | "annual";
+  }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

@@ -27,11 +27,43 @@
         },
         {
           "title": "Pro",
-          "body": "For a seller who has outgrown one row of numbers at a time: import spreadsheets, save scenarios and show how the result moves when an input changes."
+          "body": "For a seller who has outgrown one row of numbers at a time: import spreadsheets, save scenarios and show how the result moves when an input changes.",
+          "period": "monthly",
+          "checkout": {
+            "href": "/api/pay/checkout?plan=pro",
+            "label": "Start Pro — $5 first month",
+            "product": "pro"
+          }
         },
         {
           "title": "Pro Max",
-          "body": "For agencies and sellers running many products: everything in Pro at larger limits, with reports covering several products at once."
+          "body": "For agencies and sellers running many products: everything in Pro at larger limits, with reports covering several products at once.",
+          "period": "monthly",
+          "checkout": {
+            "href": "/api/pay/checkout?plan=pro_max",
+            "label": "Start Pro Max — $12 first month",
+            "product": "pro_max"
+          }
+        },
+        {
+          "title": "Pro — annual billing",
+          "body": "Everything in Pro, billed $120 once a year — about $10 a month. The card shows the yearly charge.",
+          "period": "annual",
+          "checkout": {
+            "href": "/api/pay/checkout?plan=pro_annual",
+            "label": "Start Pro — $120 a year",
+            "product": "pro_annual"
+          }
+        },
+        {
+          "title": "Pro Max — annual billing",
+          "body": "Everything in Pro Max, billed $290 once a year — about $24.17 a month. The card shows the yearly charge.",
+          "period": "annual",
+          "checkout": {
+            "href": "/api/pay/checkout?plan=pro_max_annual",
+            "label": "Start Pro Max — $290 a year",
+            "product": "pro_max_annual"
+          }
         }
       ],
       "table": {
@@ -102,19 +134,19 @@
         "rows": [
           {
             "cells": [
-      "Price",
-      "Free",
-      "$5 first month, then $12/mo",
-      "$12 first month, then $29/mo"
-    ]
+              "Price",
+              "Free",
+              "$5 first month, then $12/mo",
+              "$12 first month, then $29/mo"
+            ]
           },
           {
             "cells": [
-      "Annual view",
-      "Free",
-      "$10/mo, billed $120 yearly",
-      "$24.17/mo, billed $290 yearly"
-    ]
+              "Annual view",
+              "Free",
+              "$10/mo, billed $120 yearly",
+              "$24.17/mo, billed $290 yearly"
+            ]
           },
           {
             "cells": [

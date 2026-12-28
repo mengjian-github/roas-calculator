@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import type { PageSection } from "@/lib/content";
 import { Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { PlanPeriodToggle } from "@/components/native/PlanPeriodToggle";
 
 /* Inline markdown the approved copy uses inside body text: [text](/route/),
  * [text](https://…), and bare URLs. Nothing else is interpreted. */
@@ -74,16 +75,36 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
             </p>
           </div>
           {s.items ? (
-            <ul className="rc-list">
-              {s.items.map((it) => (
-                <li key={it.title}>
-                  <strong>{it.title}</strong>{" "}
-                  <span>
-                    <RichText text={it.body} />
-                  </span>
-                </li>
-              ))}
-            </ul>
+            (() => {
+              const hasToggle = s.items.some((it) => it.period === "annual");
+              return (
+                <div className="rc-plans" data-active-period={hasToggle ? "monthly" : undefined}>
+                  {hasToggle ? <PlanPeriodToggle /> : null}
+                  <ul className="rc-list">
+                    {s.items.map((it) => (
+                      <li key={it.title} data-period={it.period ?? "monthly"}>
+                        <strong>{it.title}</strong>{" "}
+                        <span>
+                          <RichText text={it.body} />
+                        </span>
+                        {it.checkout ? (
+                          <p className="rc-plan-cta">
+                            <a
+                              className="rc-button rc-button--primary"
+                              href={it.checkout.href}
+                              data-shipsite-checkout
+                              data-product={it.checkout.product ?? ""}
+                            >
+                              {it.checkout.label}
+                            </a>
+                          </p>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()
           ) : null}
           {s.steps ? (
             <ol className="rc-steps">

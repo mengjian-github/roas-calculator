@@ -1219,3 +1219,38 @@ a { color: inherit; }
 .ss-section {
   color: #f5f7fc;
 }
+
+/* Pricing: monthly/annual plan sets — both stay in the HTML, the toggle
+   (PlanPeriodToggle) only switches which set is visible. */
+.rc-period-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.rc-period-toggle button {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--rc-ink-strong, #33415c);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.rc-period-toggle button[aria-pressed="true"] {
+  background: var(--rc-ink-strong, #33415c);
+  color: #fff;
+}
+.rc-plans[data-active-period="monthly"] [data-period="annual"],
+.rc-plans[data-active-period="annual"] [data-period="monthly"] {
+  display: none;
+}
+.rc-plan-cta {
+  margin: 0.75rem 0 0;
+}
+.rc-plan-cta .rc-button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}

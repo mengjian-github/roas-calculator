@@ -3,15 +3,14 @@
 // against — `config.nav` is the flat `[{ label, href }]` list from
 // lib/site-config.json and `currentPath` is an optional prop.
 //
-// Free-first launch: the site shows no sign-in and no checkout control at all.
 // Free tools need no account and keep their settings on the visitor's device;
-// the Pro plan reads "Coming soon" with nothing to buy today (see the
-// pricing page). The header's action slot stays an empty string so the
-// launch never carries a disabled "Sign-in coming soon" button either.
+// the header's action slot carries the unified sign-in/account control
+// (AccountArea, data-shipsite-google-login) and the pricing page its checkout.
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -26,9 +25,6 @@ type SiteChromeProps = {
 };
 
 export function SiteHeader({ config }: SiteChromeProps) {
-  // Free-first: the launch ships with no sign-in and no checkout. The action
-  // slot is deliberately empty — a later change turns both on.
-  const action: string = "";
   const currentPath = usePathname();
   return (
     <header className="ss-header">
@@ -50,7 +46,9 @@ export function SiteHeader({ config }: SiteChromeProps) {
             </Link>
           ))}
         </nav>
-        {action ? <div className="ss-header-action">{action}</div> : null}
+        <div className="ss-header-actions">
+          <AccountArea layout="menu" pricingHref="/pricing/" portalHref="/api/pay/portal" />
+        </div>
       </div>
       <SiteEvents />
     </header>

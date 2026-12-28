@@ -10,6 +10,7 @@
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
+import { handlePayCheckout } from "./backend/stripe-checkout.mjs";
 
 const API_PREFIX = "/api";
 
@@ -420,19 +421,58 @@ export default {
           : secretKey
             ? "test"
             : "setup";
+        // The price ids checkout actually charges with, from this environment's
+        // vars — never a hard-coded catalog.
+        const priceVars = [
+          "STRIPE_PRICE_PRO",
+          "STRIPE_PRICE_PRO_ANNUAL",
+          "STRIPE_PRICE_PRO_MAX",
+          "STRIPE_PRICE_PRO_MAX_ANNUAL",
+        ];
+        const products = priceVars
+          .map((name) => env[name])
+          .filter((id) => typeof id === "string" && id.startsWith("price_"));
         return json({
           keysBound: Boolean(secretKey),
           mode,
           project: env.SHIPSITE_PROJECT_ID ?? "",
-          products: env.SHIPSITE_PROJECT_ID
-            ? ["roas-pro", "roas-pro-max"]
-            : [],
+          products,
         });
       }
 
       if (url.pathname === "/api/pay/plan" && request.method === "GET") {
-        return json({ tier: "free", rows_left: 5, scenarios_left: 5 });
+        const token = readCookie(request, "shipsite_session");
+        const row = await findSession(env.DB, token);
+        if (!row) return json({ signedIn: false, tier: "free", rows_left: 5, scenarios_left: 5 });
+        const planRow = env.DB
+          ? await env.DB
+              .prepare(
+                `SELECT tier FROM shipsite_entitlements
+                 WHERE project_id = ? AND status = 'active'
+                 AND (user_sub = ? OR user_email = ?)
+                 ORDER BY updated_at DESC LIMIT 1`
+              )
+              .bind(env.SHIPSITE_PROJECT_ID || "", row.user_sub || "", row.user_email || "")
+              .first()
+          : null;
+        const tier =
+          planRow && typeof planRow.tier === "string" && planRow.tier ? planRow.tier : "free";
+        const pro = tier === "pro" || tier === "pro_max" || tier === "pro_annual" || tier === "pro_max_annual";
+        return json({
+          signedIn: true,
+          tier,
+          rows_left: pro ? 9999 : 5,
+          scenarios_left: tier === "pro_max" || tier === "pro_max_annual" ? 9999 : pro ? 50 : 5,
+        });
       }
+
+      // Checkout: creates this site's own Stripe Checkout Session and answers
+      // its hosted URL. backend/stripe-checkout.mjs resolves the plan, binds
+      // the signed-in buyer's session and persists the opaque order first.
+      if (url.pathname === "/api/pay/checkout" && request.method === "GET") {
+        return await handlePayCheckout(request, env);
+      }
+
 
       // Unmatched /api route: honest 404, not a page.
       return json({ error: "not_found" }, 404);
