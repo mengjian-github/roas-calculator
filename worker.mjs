@@ -193,22 +193,22 @@ async function handlePayWebhook(request, env) {
   // and OWNER_RELAY_SECRET; this site's own route verifies the Stripe
   // signature itself and then calls the same shared fulfillment.
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const secret = env.STRIPE_WEBHOOK_SECRET;
-  if (typeof secret !== "string" || secret.length === 0) {
-    return json({ error: "webhook_unavailable" }, 503);
-  }
   const signature = request.headers.get("stripe-signature");
-  if (!signature) return json({ error: "missing_signature" }, 400);
+  if (!signature) return json({ error: "bad_signature" }, 400);
   const rawBody = await request.text();
   const parts = String(signature).split(",").map((s) => s.trim());
   const timestamp = parts.find((s) => s.startsWith("t="))?.slice(2);
   const v1 = parts.filter((s) => s.startsWith("v1=")).map((s) => s.slice(3));
   const t = Number(timestamp);
   if (!timestamp || v1.length === 0 || !Number.isInteger(t)) {
-    return json({ error: "malformed_signature" }, 400);
+    return json({ error: "bad_signature" }, 400);
   }
   const nowSeconds = Math.floor(Date.now() / 1000);
-  if (Math.abs(nowSeconds - t) > 300) return json({ error: "stale_timestamp" }, 400);
+  if (Math.abs(nowSeconds - t) > 300) return json({ error: "bad_signature" }, 400);
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  if (typeof secret !== "string" || secret.length === 0) {
+    return json({ error: "bad_signature" }, 400);
+  }
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
@@ -229,7 +229,7 @@ async function handlePayWebhook(request, env) {
     }
     if (diff === 0) valid = true;
   }
-  if (!valid) return json({ error: "bad_signature" }, 401);
+  if (!valid) return json({ error: "bad_signature" }, 400);
   let event;
   try {
     event = JSON.parse(rawBody);
