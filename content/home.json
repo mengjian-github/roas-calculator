@@ -679,6 +679,25 @@
           "body": "The break-even ROAS calculator on its own page takes the same six cost inputs and a price, and answers a narrower question: at what return does advertising stop costing money, before you set any target. Come to it when you are pricing a new product rather than judging a live campaign, because its answer sets the floor a target ROAS can never sit below. Everything you entered here — price, goods, delivery, discount, payment percentage, flat fee, refund rate — transfers unchanged, so the two pages always agree on the floor."
         }
       ]
+    },
+    {
+      "id": "related-calculators",
+      "title": "Related calculators: carry one number into the next decision",
+      "body": "Break-even ROAS answers whether a campaign paid for itself, but the next decision you make rarely lives in a ratio. Once you know the revenue an order brings in and what goods, delivery and payment fees take out of it, the follow-up questions are concrete: how much can you afford to pay for one order, is your pre-ad margin wide enough to fund growth, and what price would give you a margin worth defending? Three companion tools pick up exactly where this page leaves off, each taking one figure from your result and turning it into a working limit.",
+      "items": [
+        {
+          "title": "Turn pre-ad contribution into a bid ceiling with the CPA calculator",
+          "body": "Start here when your margin per order is settled and the open question is what a new customer or order is allowed to cost. Contribution before advertising is the pool of money left after goods, fulfilment and payment fees but before ad spend, and the [maximum allowable CPA calculator](/cpa-calculator/) converts that pool — together with how many orders a conversion produces and any target return you set — into a maximum cost per acquisition you can enter as a bid or cost-per-order cap. Where this page tells you the CPA you actually achieved on past spend, the CPA calculator works in the opposite direction and tells you the ceiling you must not cross before spending starts."
+        },
+        {
+          "title": "Check pre-ad margin before you trust a ROAS target",
+          "body": "ROAS only protects profit when the margin underneath it is honest. If you have not yet separated what a product earns before ads from what it leaves after ads, run the order price and its non-ad costs through the [pre-ad profit margin calculator](/profit-margin-calculator/) first. It expresses pre-ad contribution as a percentage of selling price rather than as a dollar stack, which makes it easy to compare products with very different price tags: a high-ticket item with a thin pre-ad margin needs a far lower break-even ROAS ceiling on paper than its revenue suggests, while a healthy pre-ad margin gives you room to bid for volume. That margin percentage then feeds straight back into your target ROAS and allowable ad cost per order here."
+        },
+        {
+          "title": "Set the price from a target margin when costs move",
+          "body": "Sometimes the calculation runs backwards from the market to the price tag. When supplier costs rise or a discount campaign eats into contribution, the [selling price calculator for target margin](/selling-price-calculator/) takes your unit cost and the margin percentage you want to keep and solves for the price that delivers it, instead of leaving you to guess a markup and re-check the result. Once that price is set, bring it back to this calculator with your expected goods, delivery and payment costs: the new price changes pre-ad contribution per order, which raises or lowers your break-even ROAS, resets your maximum allowable CPA on the CPA page, and shows immediately whether your current ad spend still clears the higher bar."
+        }
+      ]
     }
   ],
   "faq": [
