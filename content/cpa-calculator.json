@@ -52,7 +52,7 @@
     {
       "id": "formula",
       "title": "The formulas",
-      "body": "Every number here is one division. The [official Google Ads guide](https://support.google.com/css-center/answer/13278730?hl=en) defines CPA as total cost divided by the actions received, and [its average CPA page](https://support.google.com/google-ads/answer/6396841?hl=en-ME) divides the total cost of conversions by the total number of conversions — the same arithmetic as cost per order. Ad spend here means the total paid for ads over the period you enter.",
+      "body": "Every number here is one division. The [official Google Ads guide](https://support.google.com/css-center/answer/13278730?hl=en) defines CPA as total cost divided by the actions received, and [its average CPA page](https://support.google.com/google-ads/answer/6396841?hl=en-ME) divides the total cost of conversions by the total number of conversions — the same arithmetic as cost per order. Meta's [cost per result guide](https://www.facebook.com/business/help/762109693832964) reports the same average the same way: amount spent divided by results counted, with the result defined by the objective you chose. Ad spend here means the total paid for ads over the period you enter.",
       "steps": [
         {
           "title": "Actual cost per order",

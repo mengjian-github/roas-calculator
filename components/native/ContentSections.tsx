@@ -98,6 +98,16 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
                               {it.checkout.label}
                             </a>
                           </p>
+                        ) : it.portal ? (
+                          <p className="rc-plan-cta">
+                            <a
+                              className="rc-button rc-button--ghost"
+                              href="/api/pay/portal"
+                              data-shipsite-billing-portal
+                            >
+                              {it.portal.label}
+                            </a>
+                          </p>
                         ) : null}
                       </li>
                     ))}

@@ -63,6 +63,8 @@ export type PageSection = {
     body: string;
     /** A paid plan's own checkout link (the Worker creates the session). */
     checkout?: { href: string; label: string; product?: string };
+    /** Billing-portal link (the Worker opens the provider's manage/cancel page). */
+    portal?: { label: string };
     /** Monthly/annual sets both stay in the HTML; the toggle switches which shows. */
     period?: "monthly" | "annual";
   }[];

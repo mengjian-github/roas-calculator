@@ -11,6 +11,7 @@ import { handleShipsiteAuth, unifiedBrokerConfig } from "./lib/shipsite-auth.mjs
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
 import { handlePayCheckout } from "./backend/stripe-checkout.mjs";
+import { handlePayPortal } from "./backend/stripe-portal.mjs";
 
 const API_PREFIX = "/api";
 
@@ -482,6 +483,11 @@ export default {
         return await handlePayCheckout(request, env);
       }
 
+      // Billing portal: manage or cancel the subscription (B1). GET, 303 to
+      // Stripe's hosted portal for the signed-in buyer's customer.
+      if (url.pathname === "/api/pay/portal" && request.method === "GET") {
+        return await handlePayPortal(request, env);
+      }
 
       // Unmatched /api route: honest 404, not a page.
       return json({ error: "not_found" }, 404);

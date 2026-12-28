@@ -120,6 +120,18 @@
       }
     },
     {
+      "id": "manage",
+      "title": "Manage or cancel your plan",
+      "body": "Any paid plan can be managed or cancelled from the billing portal — the same place shows your invoices. Cancelling keeps the plan active until the end of the period you have already paid for.",
+      "items": [
+        {
+          "title": "Billing portal",
+          "body": "Sign in with the account you subscribed with, then open the portal to update your payment method or cancel.",
+          "portal": { "label": "Manage or cancel your plan" }
+        }
+      ]
+    },
+    {
       "id": "comparison",
       "title": "Comparison",
       "body": "The free plan covers the calculation itself. The paid plans cover the work around it: larger inputs, more scenarios and the reports that follow from them.",
@@ -180,7 +192,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your account page at any time. The plan stays active until the end of the period you have already paid for."
+      "answer": "Use the “Manage or cancel your plan” button in the billing-portal section of this page (or the account menu when you are signed in). The plan stays active until the end of the period you have already paid for."
     },
     {
       "question": "Can I get a refund?",
@@ -243,7 +255,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account page at any time. The plan stays active until the end of the period you have already paid for."
+              "text": "Use the Manage or cancel your plan button in the billing-portal section of the pricing page, or the account menu when you are signed in. The plan stays active until the end of the period you have already paid for."
             }
           },
           {
