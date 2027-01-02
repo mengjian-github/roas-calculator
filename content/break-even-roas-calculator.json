@@ -2,7 +2,7 @@
   "title": "Break-Even ROAS Calculator — Minimum ROAS to Stay Profitable",
   "description": "Free break-even ROAS calculator: enter price, costs and refund rate to get the minimum ROAS and max CPA you need. Runs in your browser, no sign-up.",
   "h1": "Break-Even ROAS Calculator",
-  "heroText": "Roas Calculator works out the minimum return on ad spend you need before an order stops losing money. Enter price per order, goods cost, delivery, discount, payment percentage and flat fee, and your refund rate, and it returns the break-even ROAS, the maximum cost per order you can pay, and the profit per order at your target ROAS. It runs in your browser with no sign-up, and the free core costs nothing to use.",
+  "heroText": "A store keeping 26 of every 50 in sales before advertising needs about 1.92 in sales for each unit of ad spend to cover the costs entered here. Use the break-even ROAS calculator on the home page to test your own price, fees and delivery costs. The examples below show how to check the result.",
   "ctas": [
     {
       "label": "Open the free calculator",
@@ -18,13 +18,39 @@
   "sections": [
     {
       "id": "formula",
-      "title": "Formula",
-      "body": "Break-even ROAS = price per order ÷ contribution per order, where contribution per order = price − goods − delivery − discount − (payment % × price) − flat fee − (refund rate × price). A negative contribution means no viable break-even exists. The general break-even arithmetic is set out in [SBA's break-even guidance](https://www.sba.gov/es/node/56191), and a refunded order's share of the price comes from [GOV.UK's guidance on returned goods](https://www.gov.uk/hmrc-internal-manuals/vat-supply-and-consideration/vatsc10130). The ratio itself is defined in [Shopify's ROAS definition](https://www.shopify.com/blog/roas-benchmarks-by-industry)."
+      "title": "How to calculate the minimum return on ad spend",
+      "body": "The break-even ROAS calculator answers a specific question. After the costs of fulfilling a sale, how much of the order value is left to pay for the ad? Divide the net selling price by that amount. The result is the revenue multiple needed to cover those costs. You can read about general cost coverage in [SBA's break-even guidance](https://www.sba.gov/es/node/56191). For the context of returned goods see [GOV.UK's guidance on returned goods](https://www.gov.uk/hmrc-internal-manuals/vat-supply-and-consideration/vatsc10130). [Shopify's ROAS definition](https://www.shopify.com/blog/roas-benchmarks-by-industry) describes the advertising ratio. The following steps explain the arithmetic used by this particular tool.\n\nA quick way to check the formula is to imagine a budget of 100. An order priced at 40 costs 24 to fulfill. It can cover 16 of advertising, so the break-even ROAS calculator gives 40 divided by 16, or 2.50x. The campaign needs 250 in revenue to recover 100 of spend. You might ask how to sell a quarter of an order. For this product six orders bring in 240 and contribute 96, leaving a loss of four. A seventh order brings revenue to 280 and contribution to 112, leaving 12. The exact threshold describes a continuous line. Sales of a single product arrive in whole units, so the first profitable order count may be a little higher.\n\nThis distinction matters most on a small test. At the same unit economics a budget of 1,600 needs exactly 100 sales at 40. At 99 sales the shortfall is 16, while 101 sales leave 16. Identical one-order differences have a much smaller effect on the larger campaign's reported ratio. When comparing a new test with a busy store, include both spend and order count alongside the multiple.",
+      "items": [
+        {
+          "title": "Start with the amount the buyer actually pays.",
+          "body": "Use price per order less the average discount. With a list price of 60 and a discount of 10, the net price is 50. If your report already shows 50 after discounts, enter that value with a zero discount. Applying the same reduction twice changes both the revenue available to cover costs and the percentage fee. Make this check before looking at the return multiple."
+        },
+        {
+          "title": "Build a cost for one kept order.",
+          "body": "Add goods, delivery and the flat payment charge. Work out the percentage charge on the discounted selling price, then add it to those fixed amounts. With a net price of 50, goods of 15, delivery of 5, a flat fee of 2 and a four percent processing rate, the percentage fee is 2. The total cost before ads is 24. Use one currency for every amount."
+        },
+        {
+          "title": "Work out the contribution.",
+          "body": "Subtract 24 from 50 and you have 26. That is the most this order can cover in advertising before the modeled surplus disappears. The break-even ROAS calculator labels the amount Max CPA. The dollars left over after an actual ad purchase depend on what that purchase cost. Do not enter ad spend again under goods or delivery."
+        },
+        {
+          "title": "Convert contribution to a multiple.",
+          "body": "Divide 50 by 26 to get 1.9230769. The displayed result rounds to 1.92x. You can check it the other way around by dividing contribution by net price. The share available is 26 divided by 50, or 52 percent. Dividing one by 0.52 gives the same multiple. Entering 52 instead of 0.52 in that last step gives a hundredfold error."
+        },
+        {
+          "title": "Check whether your margin is suitable.",
+          "body": "A product report may subtract only the cost of the item. In the example that leaves 35 before shipping and fees. Dividing 50 by 35 would suggest a much lower threshold. If the report you use for margin leaves out the other nine units of expense, work from the individual costs instead. This is often the simplest way to explain two different estimates for the same product."
+        },
+        {
+          "title": "Identify a case with no finite answer.",
+          "body": "At a net price of 24 and a total pre-ad cost of 24, there is no contribution to pay for a click. A positive ad bill makes the result negative. When costs exceed price the issue begins even before advertising. Stop and check the inputs if you see a warning or a zero placeholder. Neither describes a workable positive target."
+        }
+      ]
     },
     {
       "id": "example",
-      "title": "Example",
-      "body": "One worked example, run in the browser on your own inputs, is what this page is for. The [ROAS Calculator](/) opens with the same arithmetic for a campaign: total ad spend and attributed revenue give the ratio, and the per-order costs give the break-even line beneath it.",
+      "title": "Reproduce two different results on the same order",
+      "body": "Open the [ROAS Calculator](/) and choose Try a sample. Read the fields before you change them. The sample makes a useful starting point because it supplies both the price of one order and the totals for the advertising window. The table in this section uses a simpler fee assumption. Here is how to reproduce each case in the break-even ROAS calculator and tell which one applies to your own figures.\n\nFor an independent check, translate the return into the share of a sale consumed by ads. At 2.50x, advertising uses one divided by 2.50, which is 40 percent. A product with a 52 percent contribution margin retains 12 points of the sale. A second product with a 35 percent contribution margin loses five points on the same advertised return. Enter each product separately in the break-even ROAS calculator. The first needs roughly 1.92x and the second needs about 2.86x. Looking only at the two campaign multiples would make them seem equally successful. Keeping the pre-ad percentage beside each return shows which product paid for its campaign.",
       "table": {
         "caption": "Worked example: 50 orders with $15 goods, $5 delivery, $2 fees and no refunds",
         "columns": [
@@ -49,40 +75,118 @@
           }
         ],
         "lastCheckedAt": "2026-12-22"
-      }
+      },
+      "items": [
+        {
+          "title": "Case A, one fee only.",
+          "body": "Keep the price at 50, goods at 15, delivery at 5 and the flat fee at 2. Set the percentage fee, discount and refund rate to zero. Cost is 22, leaving 28 per order for advertising. Dividing 50 by 28 gives about 1.79x. This is the case behind the table below. An extra processing charge would change the answer."
+        },
+        {
+          "title": "Case B, a percentage and a flat fee.",
+          "body": "Restore the four percent processing rate. Two more units now come out of each sale. The amount available for advertising drops from 28 to 26. The break-even ROAS calculator should now show 1.92x. If you still have 1.79x, check the payment percentage and whether you recalculated the form you edited. The example lower down the home page has its own inputs."
+        },
+        {
+          "title": "Compare the sample with actual spend.",
+          "body": "At 50 orders and 2,500 of revenue, spending 2,400 on ads means 48 of advertising per order. Actual ROAS is about 1.04x. In Case B, each order contributes 26 before ads, so each is short by 22 after ads. Over 50 orders the shortfall is 1,100. A revenue total just above ad spend can coexist with a substantial loss."
+        },
+        {
+          "title": "Try the exact boundary.",
+          "body": "Keep Case B and multiply 26 by 50. With no refunds the campaign can absorb 1,300 in advertising under these assumptions. Change only ad spend to 1,300 and calculate again. Revenue less costs less ad spend is now zero. If you start from the rounded 1.92 on screen instead, you can miss that boundary by a few units. Use the unrounded contribution for this check."
+        },
+        {
+          "title": "Move one variable at a time.",
+          "body": "Try ad spend of 1,000. On the same 2,500 in sales, Actual ROAS should read 2.50x and profit for the window should be 300. Now increase goods cost from 15 to 16. The break-even ROAS calculator shows 2.00x because contribution falls to 25. Actual ROAS stays at 2.50x. The difference of one per order lowers the window result to 250."
+        },
+        {
+          "title": "Separate a plan from a result.",
+          "body": "With the original price and costs, a target of 3x allows about 16.67 in ads per order. Deduct that from 26 and the planned profit per order is about 9.33. That figure can be positive even when the actual campaign lost money. Look at Profit for the window for the result based on the entered spend. Changing Target ROAS alone does not change any past invoice."
+        }
+      ]
     },
     {
       "id": "common-mistakes",
-      "title": "Common mistakes",
-      "body": "Three ways this number goes wrong in practice.",
+      "title": "How discounts, refunds and mixed orders affect the comparison",
+      "body": "Before you copy a number from the break-even ROAS calculator into a campaign review, write down the assumptions behind it. A concise note might say that the figure covers kept orders for one product, includes delivery and both processing charges, and excludes warehouse rent. That makes the number useful when someone returns to the sheet next month. The checks below explain which changes affect the threshold and which change the comparison instead.",
       "table": {
         "caption": "Three common mistakes and what to do instead",
-        "columns": ["Mistake", "What happens", "Instead"],
+        "columns": [
+          "Mistake",
+          "What happens",
+          "Instead"
+        ],
         "rows": [
-          { "cells": ["Double counting costs", "Goods, delivery, discount, payment percentage and flat fee get entered twice.", "Enter each cost once: each one appears in a single field only."] },
-          { "cells": ["ROAS without profit", "A ratio of 3x still loses money per order if the break-even line sits above it.", "Compare the ratio with your break-even ROAS before bidding."] },
-          { "cells": ["Ignoring refunds", "A zero refund rate assumes every order sticks.", "Enter your refund rate; it subtracts the refunded share of the price."] }
+          {
+            "cells": [
+              "Double counting costs",
+              "Goods, delivery, discount, payment percentage and flat fee get entered twice.",
+              "Enter each cost once: each one appears in a single field only."
+            ]
+          },
+          {
+            "cells": [
+              "ROAS without profit",
+              "A ratio of 3x still loses money per order if the break-even line sits above it.",
+              "Compare the ratio with your break-even ROAS before bidding."
+            ]
+          },
+          {
+            "cells": [
+              "Ignoring refunds",
+              "A zero refund rate assumes every order sticks.",
+              "Enter your refund rate; it subtracts the refunded share of the price."
+            ]
+          }
         ],
         "lastCheckedAt": "2026-12-22"
-      }
+      },
+      "items": [
+        {
+          "title": "A refund changes the totals in this model.",
+          "body": "With 50 orders, 2,500 in revenue and 1,000 in spend, restore goods to 15 and set refunds to ten percent. The form keeps 45 orders and 2,250 in revenue. It applies costs to those 45 and keeps the full ad bill. That leaves 45 times 26 less 1,000, or 170. Actual ROAS falls to 2.25x. The contribution on each kept order still equals 26."
+        },
+        {
+          "title": "Some costs can survive a return.",
+          "body": "If shipping a returned order still cost you money, a model that removes the order and its costs together will omit that charge. Make a separate note of lost outbound delivery, return postage and any nonrefundable fees. Subtract their total from the window estimate once when reconciling to your own records. Do not automatically subtract the entire refunded price a second time."
+        },
+        {
+          "title": "A promotion changes both sides of the ratio.",
+          "body": "A discount of 5 on the original price of 50 makes the net price 45. At four percent, the variable fee is now 1.80. With the same goods, shipping and flat charge, contribution becomes 21.20. The new threshold is 45 divided by 21.20, about 2.12x. Use the corresponding discounted revenue total if you also want a meaningful actual comparison."
+        },
+        {
+          "title": "A mixed cart needs a weighted calculation.",
+          "body": "Suppose one order yields 20 in sales and 10 in contribution and another yields 100 and 25. The two separate thresholds are 2x and 4x. The combined threshold is 120 divided by 35, about 3.43x. Taking the simple average of the two displayed multiples would give 3x. For very different products, sum the underlying amounts before dividing."
+        },
+        {
+          "title": "Keep your time window consistent.",
+          "body": "Check the dates, attribution window and currency for revenue and spend. A payment report for the week of fulfillment may include earlier clicks, while the campaign view can still be adding late conversions. If the totals disagree, save a dated copy of the inputs and reconcile them before treating movement in the ratio as a change in order economics."
+        },
+        {
+          "title": "Allow for costs outside the form.",
+          "body": "The break-even ROAS calculator covers the costs you enter. A zero result for the campaign leaves nothing for expenses omitted from those inputs. For an internal scenario, start with the contribution and subtract the amount you want each order to retain for other expenses. Keeping six out of 26 leaves 20 for ads, which implies 50 divided by 20, or 2.50x."
+        },
+        {
+          "title": "Read the summary before sharing it.",
+          "body": "Record net price, contribution, the calculated threshold, actual return and the assumed refund rate on the same line. If someone can recover the multiple by dividing the first amount by the second, the arithmetic is clear. If their figure still differs, compare the cost definitions and the date range. A change of scope is much easier to spot with the inputs beside the result."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "What is break-even ROAS?",
-      "answer": "The lowest return on ad spend at which an order neither loses nor makes money. Below it, each order costs you money; at or above it, the order covers its own costs."
+      "answer": "It is the revenue multiple at which contribution covers the modeled ad bill. The result depends on which expenses you include."
     },
     {
       "question": "How do I calculate break-even ROAS from margin?",
-      "answer": "Divide the order price by the contribution per order. Contribution is price less goods, delivery, discount, payment percentage, flat fee and the refunded share of price. The calculator returns this directly from your inputs."
+      "answer": "Use contribution before advertising divided by the discounted price as a decimal. Divide one by that share. A 40 percent contribution margin gives one divided by 0.40, or 2.50x."
     },
     {
       "question": "Can break-even ROAS be less than 1?",
-      "answer": "No. Break-even ROAS equals price ÷ contribution per order, and contribution never exceeds price when costs are nonnegative, so the ratio is always at least 1. The tool reports the ratio your inputs produce and does not clamp it."
+      "answer": "For a positive selling price and nonnegative costs, contribution cannot exceed the selling price. The smallest possible threshold in this model is 1x when those costs are zero."
     },
     {
       "question": "What if my contribution margin is negative?",
-      "answer": "No viable break-even exists, and the calculator says so instead of returning a ratio. Reprice the order or cut costs before setting a target ROAS."
+      "answer": "There is no positive advertising allowance for that order. Check the price, discount and per-order costs before interpreting the ratio."
     }
   ],
   "schema": {

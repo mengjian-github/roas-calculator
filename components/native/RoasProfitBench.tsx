@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./PriceScenarios.module.css";
 import { useId, useMemo, useState } from "react";
 import { Field } from "@/components/Layout";
 import {
@@ -319,12 +320,12 @@ export default function RoasProfitBench({
 
       {bench && benchInput && (
         <div className="bench__result" data-tool-output data-tool-result aria-live="polite">
-          <div className="bench__readout">
+          <div className={`bench__readout ${styles.metrics}`}>
             {([
-              ["Break-even ROAS", formatRatio(bench.breakevenRoas), "breakevenRoas"],
-              ["Max CPA", money(bench.maxCpa, currency), "maxCpa"],
+              ["Break-even ROAS", bench.breakevenRoas === null ? "N/A" : formatRatio(bench.breakevenRoas), "breakevenRoas"],
+              ["Max CPA", bench.maxCpa < 0 ? "N/A" : money(bench.maxCpa, currency), "maxCpa"],
               [
-                "Profit per order",
+                "Profit per order at target",
                 bench.profitPerOrder === null ? "—" : money(bench.profitPerOrder, currency),
                 "profitPerOrder",
               ],
@@ -353,6 +354,16 @@ export default function RoasProfitBench({
 }
 
 function BreakEvenFloor({ bench }: { bench: BenchResult }) {
+  if (bench.breakevenRoas === null) {
+    return (
+      <p role="status" className="bench__note">
+        {bench.maxCpa < 0
+          ? "Costs exceed the net price even before advertising. There is no affordable acquisition cost."
+          : "Costs equal the net price. Any positive acquisition cost creates a loss."}
+        {" "}No positive ad spend can break even at this price. Unavailable values are blank in the CSV.
+      </p>
+    );
+  }
   const cap = Math.max(bench.breakevenRoas, bench.actualRoas, 1) * 1.6;
   const x = (v: number) => 40 + (Math.max(0, v) / cap) * 520;
   const hit = bench.actualRoas >= bench.breakevenRoas;
@@ -390,12 +401,12 @@ function Waterfall({input,currency,bench}: {input: BenchInput; currency:string; 
     ["Flat fee", -input.flatFee],
     ["Payment fee", -paymentFeePerOrder],
     ["Target ad cost", -targetAdCost],
-    ["Profit per order", profitPerOrder],
+    ["Profit per order at target", profitPerOrder],
   ];
   const peak = Math.max(netPrice, bench.costPerOrder + targetAdCost, 1);
   return (
     <figure className="bench__figure">
-      <ul className="bench__waterfall">
+      <ul className={`bench__waterfall ${styles.costs}`}>
         {rows.map(([label, value]) => (
           <li key={label} className="bench__waterfall-row">
             <span className="bench__waterfall-label">{label}</span>
@@ -409,7 +420,7 @@ function Waterfall({input,currency,bench}: {input: BenchInput; currency:string; 
           </li>
         ))}
       </ul>
-      <figcaption>Where the price per order goes, before ad spend.</figcaption>
+      <figcaption>How the price covers order costs and ad spend at the target ROAS.</figcaption>
     </figure>
   );
 }
@@ -419,27 +430,29 @@ function SensitivityTable({ input, bench, currency }: { input: BenchInput; bench
   const rows = sensitivity(input);
   if (!rows.length) return null;
   return (
-    <figure className="bench__figure">
+    <figure className={`bench__figure ${styles.prices}`}>
       <table className="bench__table">
-        <caption>Break-even price, and profit at this scenario's ROAS, across price points.</caption>
+        <caption>Price scenarios with the same order count and ad spend</caption>
         <thead>
           <tr>
             <th scope="col">Price</th>
-            <th scope="col">Break-even ROAS</th>
-            <th scope="col">Profit at this ROAS</th>
+            <th scope="col">Break-even<br />ROAS</th>
+            <th scope="col">Scenario<br />ROAS</th>
+            <th scope="col">Window<br />profit</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.price}>
               <td>{money(r.price, currency)}</td>
+              <td>{r.breakevenRoas === null ? "—" : formatRatio(r.breakevenRoas)}</td>
               <td>{formatRatio(r.roas)}</td>
               <td>{money(r.profit, currency)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <figcaption>Read down the price column to see what the campaign earns at each price point.</figcaption>
+      <figcaption>Each row uses price times orders as revenue before refunds. A dash means the order covers no advertising cost at that price.</figcaption>
     </figure>
   );
 }

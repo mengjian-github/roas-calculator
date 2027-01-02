@@ -2,13 +2,13 @@
   "title": "Amazon FBA Profit Calculator — Net Profit, Margin & ROI",
   "description": "Free Amazon FBA profit calculator: enter price, costs, referral fee, FBA fees and ad spend per unit for net profit, margin, ROI and ROAS. Runs in your browser.",
   "h1": "Amazon FBA Profit Calculator",
-  "heroText": "Calculate profit on one Fulfilled by Amazon unit with editable selling price, product cost, shipping or inbound cost, Amazon referral fee percentage, FBA fulfillment fee per unit, storage or other per-unit costs, and ad spend per unit. The live results show net profit per unit, profit margin percentage, ROI and ROAS, so you can see what remains after the cost stack rather than judging a listing by revenue alone. The calculator is free and runs in your browser; no sign-up or account connection is needed. Start with your own figures, or enter the labelled example below to check that every result matches the formulas.",
+  "heroText": "Estimate what one Fulfillment by Amazon sale leaves after product cost, inbound shipping, referral and fulfillment fees, storage and advertising. Change one amount to compare profit, margin, return on costs and return on ads. This independent tool uses your figures and does not obtain a fee quote from Amazon.",
   "ctas": [],
   "sections": [
     {
       "id": "inputs",
-      "title": "What to enter in the FBA profit calculator",
-      "body": "Keep every money field on the same per-unit basis. Selling price is the amount received from one sale before subtracting this page's costs; do not enter campaign revenue here. Product cost is what one unit costs you, shipping or inbound is the cost of getting that unit to Amazon, and the FBA fulfillment fee is the per-unit handling charge for fulfilment. Storage/other is a per-unit allowance for monthly storage and similar unit-level costs: estimate it for the period you are modelling and keep it consistent with the other figures. Ad spend per unit is advertising cost attributed to one unit, not the total campaign budget. Enter the referral fee as a percentage; the calculator converts it into a currency amount by applying that percentage to the selling price. Use the same currency for every currency field and leave the percentage field as a percentage rather than converting it to a decimal yourself.",
+      "title": "Begin with one sellable unit",
+      "body": "A box of twenty units arrives at a fulfillment center. Inbound shipping for the box totals 40. The Amazon FBA profit calculator needs 2 per unit for that shipment. Entering 40 would assign the full box cost to every sale. Before working through the fields, decide whether the customer buys one item, a pair or a multipack. Use exactly that selling unit for the price and every amount that follows.",
       "items": [
         {
           "title": "Selling price",
@@ -41,9 +41,14 @@
       ]
     },
     {
+      "id": "fee-card",
+      "title": "Check the actual fee assumptions",
+      "body": "Record the marketplace, date, product category, packaged dimensions and weight behind the fee estimate. Compare the appropriate item in Amazon's own Revenue Calculator or the fee details on a completed order before copying amounts. A package that looks similar in a photograph can fall into a different fee tier. The sample on this page contains fictional figures chosen for clear arithmetic. The Amazon FBA profit calculator cannot identify a fee tier from the selling price alone or determine whether an additional charge applies to a particular seller."
+    },
+    {
       "id": "formulas",
-      "title": "Profit, margin, ROI and ROAS formulas",
-      "body": "First convert the referral percentage into money: referral fee = selling price × (referral fee % ÷ 100). Then calculate net profit = selling price − product cost − shipping − referral fee − FBA fulfillment fee − storage/other − ad spend per unit. Each cost is subtracted once, and net profit is the money left from that one unit after the entered costs. Profit margin % = net profit ÷ selling price × 100, so margin expresses the result as a share of sales revenue. Total cost per unit = product cost + shipping + referral fee + FBA fulfillment fee + storage/other + ad spend per unit. ROI = net profit ÷ total cost per unit × 100. ROI measures return on money invested in the unit, whereas ROAS compares sales revenue with advertising spend alone: ROAS = selling price ÷ ad spend per unit, written with an “x”. A margin can be negative when net profit is negative, and ROAS can look healthy even when the non-advertising costs make the unit unprofitable.",
+      "title": "Four results from one set of costs",
+      "body": "Convert the referral percentage to money by multiplying the selling price by the rate divided by one hundred. Add that result to product cost, inbound shipping, fulfillment, storage and advertising. Subtract the total from the sale. Divide what remains by the sale to obtain margin, or by the entire cost total to obtain the return on those costs. The Amazon FBA profit calculator uses the latter definition for ROI. A comparison based only on inventory cost will show a different percentage. For ROAS the numerator changes to sales and the denominator is ad cost alone.",
       "items": [
         {
           "title": "Why referral fee needs its own step",
@@ -61,8 +66,8 @@
     },
     {
       "id": "worked-example",
-      "title": "Worked example with editable sample inputs",
-      "body": "All figures below are illustrative examples, not Amazon's real rates or fee quotes. Enter these values into the calculator on this page: selling price $40, product cost $10, shipping/inbound $2, referral fee 15%, FBA fulfillment fee per unit $5.50, storage/other $0.50, and ad spend per unit $4. You can then edit one field at a time and watch the same arithmetic update. The referral fee is $40 × 0.15 = $6. The entered non-advertising and advertising costs total $10 + $2 + $6 + $5.50 + $0.50 + $4 = $28, leaving $40 − $28 = $12 of net profit. Margin is $12 ÷ $40 = 30%. ROI is $12 ÷ $28 = 42.857142…%, displayed to two decimal places as 42.86%. ROAS is $40 ÷ $4 = 10x.",
+      "title": "Rebuild the fictional 40 sale",
+      "body": "The Amazon FBA profit calculator sample starts with a price of 40. The item costs 10 to buy and 2 to send in. A fictional referral rate of fifteen percent takes 6. Fulfillment uses 5.50, storage uses 0.50 and ads cost 4 per unit. Add those amounts to get 28. The remaining 12 gives a margin of 30 percent because 12 divided by 40 is 0.30. Divide 12 by 28 instead and ROI is about 42.86 percent. The same sale has a ROAS of 10 because 40 divided by 4 equals ten.",
       "items": [
         {
           "title": "Check a price change",
@@ -79,9 +84,14 @@
       ]
     },
     {
+      "id": "batch",
+      "title": "Check the result against twenty units",
+      "body": "Imagine every unit from the shipment sells at the sample price under identical terms. Revenue is 800. Product cost is 200, inbound shipping 40, referral fees 120, fulfillment 110, storage 10 and advertising 80. Combined costs are 560 and the difference is 240. Divide 240 by twenty and you recover the 12 shown per unit. If a period report includes ten units sold this month and ten still in storage, this multiplication no longer describes its results. Keep sales timing and carrying costs separate."
+    },
+    {
       "id": "verification-and-troubleshooting",
-      "title": "Validation, edge cases and troubleshooting",
-      "body": "The calculator runs its checks while you edit. Negative numbers are rejected with a stated reason that identifies the invalid field and explains that costs, fees, price and advertising inputs cannot be negative; the message is there so you can correct the entry rather than interpret an output built from it. A zero or blank ad spend per unit still produces net profit and profit margin. With no ad spend to use as a divisor, ROI and ROAS display as undefined rather than crashing or being forced to zero. The main calculate control remains available: you do not need to reload the page, and you can type an advertising figure afterwards to obtain those ratios. Blank ad spend is not an error in this field's handling. For the other fields, make sure the entry is a number in the expected unit and contains no negative sign.",
+      "title": "Locate a missing or surprising result",
+      "body": "A positive price starts the calculation. An empty cost field can count as zero in the Amazon FBA profit calculator. A result appearing on screen therefore says nothing about whether your list of charges is complete. Enter a deliberate zero where a cost does not apply. If the charge is still unknown, mark any comparison provisional in your own notes. The form flags negative entries. With advertising set to zero, the revenue to ad spend ratio has no denominator. With every cost at zero, ROI on those costs is undefined as well.",
       "items": [
         {
           "title": "Margin is missing or undefined when price is zero",
@@ -106,9 +116,14 @@
       ]
     },
     {
+      "id": "fractions",
+      "title": "Check a percentage entry against a fee amount",
+      "body": "A fee statement lists 3.60 against a price of 30. Dividing 3.60 by 30 gives 0.12. Enter 12 in the referral percentage box. If you enter 0.12, the calculated amount is only 0.036, about four cents at display precision. An unusually small fee can also result from typing an amount into the rate field. For a minimum charge or a tiered fee, a rate inferred from one specific sale may describe that sale only. Check the charge again for a new price."
+    },
+    {
       "id": "limitations-and-caveats",
-      "title": "What this per-unit calculation does and does not include",
-      "body": "This calculator is independent and unofficial. It is not affiliated with, endorsed by, or acting on behalf of Amazon. Referral and fulfilment charges can differ by category and size tier, and your own seller terms may include costs this page does not model. Confirm your applicable fees in Seller Central's Revenue Calculator and enter the resulting per-unit amounts yourself; this page never supplies or updates Amazon's rates. Its output is arithmetic for the inputs you provide, not a fee quote, an accounting statement, tax advice, or a forecast of future sales. It models one unit in isolation and does not connect to an advertising account, retrieve orders, or infer attribution.",
+      "title": "Which comparisons need a separate worksheet?",
+      "body": "This independent Amazon FBA profit calculator does not connect to Seller Central. It uses a single referral percentage, a fixed fulfillment amount and the expenses you enter. A minimum referral charge, a change in size tier, a seasonal storage amount or a separate service cost can change the actual result. Confirm the applicable marketplace and dates when comparing estimates. A single result for an assumed sale cannot establish a seller's accounting income, tax position or future performance.",
       "items": [
         {
           "title": "Refunds and post-purchase costs",
@@ -129,9 +144,14 @@
       ]
     },
     {
+      "id": "ads",
+      "title": "Match attributed units to the ad cost",
+      "body": "A campaign spends 120 and receives credit for twenty orders. Eight orders each contain two units and twelve contain one. That is twenty eight units. Dividing by orders gives 6 per order, while dividing by units gives about 4.29 per unit. The Amazon FBA profit calculator needs the second amount for identical units in this illustration. When a basket contains different products, the total does not say how much advertising belongs to each one. Keep the allocation assumption with your example."
+    },
+    {
       "id": "related-calculators",
-      "title": "Use the related calculator for the question you are asking",
-      "body": "Choose this page when you want the complete Amazon FBA unit stack with fulfilment and referral fees shown separately. Use the [ROAS calculator](/) when the next question is about refund-adjusted profit per order, break-even ROAS, maximum CPA or the revenue a campaign needs to cover its costs. Use the [profit margin calculator](/profit-margin-calculator/) when you want margin per order without this page's FBA-specific input layout. These pages solve neighbouring calculations rather than being three names for the same result, so pick the one whose inputs match the figures you already trust.",
+      "title": "Move from the unit to the whole basket",
+      "body": "Use the [campaign return calculator](/) when the evidence consists of sales and advertising totals for a period. The [profit margin calculator](/profit-margin-calculator/) works at order level and can illustrate what happens when fully refunded orders reverse the entered nonadvertising costs. Keep the unit and the order distinct. If a single basket contains three of these products and one shipping charge, count the shared amount once.",
       "items": [
         {
           "title": "Moving from FBA profit to break-even advertising",
@@ -145,8 +165,8 @@
     },
     {
       "id": "calculate-your-profit",
-      "title": "Calculate profit on your own SKU",
-      "body": "Replace the illustrative values with your selling price, complete per-unit costs, referral percentage, fulfilment charge, storage allowance and advertising cost. Keep the currency basis consistent, read net profit alongside margin and ROI, and use ROAS only as the revenue-to-ad-spend comparison it is. When the inputs reconcile with your own fee sources, [Calculate profit](#calculator) in the calculator at the top of this page."
+      "title": "Reproduce a result after an input changes",
+      "body": "Start with the original seven figures in the Amazon FBA profit calculator and keep the initial result alongside the updated one. Note the source and effective date of the changed charge. With an unchanged sale price and a fixed fulfillment charge that rises by 0.40, the amount left falls by exactly 0.40. A change in sale price also affects the referral amount, so check both lines in that case. Reconcile the result to one actual fee breakdown before using the same assumptions for a different item."
     }
   ],
   "faq": [

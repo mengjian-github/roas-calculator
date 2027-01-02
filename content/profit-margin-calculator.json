@@ -2,7 +2,7 @@
   "title": "Profit Margin Calculator — Net Margin per Order",
   "description": "Free profit margin calculator for ecommerce: net margin and profit per order after goods, delivery, discounts, payment fees and refunds, with a worked example.",
   "h1": "Profit Margin Calculator — Net Margin per Order",
-  "heroText": "Profit margin is the share of each sale you keep: profit divided by revenue, as a percentage. This free calculator runs in your browser with no sign-up. Enter the order price and every cost that comes out of it, and it returns the profit per order and the net margin, with the full arithmetic shown underneath.",
+  "heroText": "How much of a sale do you keep? Take the money earned on the order, subtract the costs you want to include, then divide what remains by that same revenue. Use the profit margin calculator with one of the examples below, or open the free ROAS calculator to work with your own sales and costs.",
   "ctas": [
     {
       "label": "Calculate my margin",
@@ -28,54 +28,54 @@
   "sections": [
     {
       "id": "what-you-get",
-      "title": "What you get",
-      "body": "The result panel gives the two numbers a seller checks first: profit per order in your currency, and net margin as a percentage of revenue. Nothing is uploaded — the figures stay in your browser.",
+      "title": "How much of a 50 sale is left?",
+      "body": "A customer spends 50 in a store. The shop paid 15 for the goods and another five for delivery. It pays a flat processing charge of two. After those deductions the order has 28 left, or 56 percent of the sale. Now look at the payment statement. If the processor also took four percent of the sale, another two went out. The amount left drops to 26 and the margin falls to 52 percent. That extra line explains why two apparently similar orders can produce different answers.\n\nThe profit margin calculator helps you keep track of which costs you have included. Start with one completed order that you can check against its receipt. Write the price, the actual discount and the cost of delivering that specific order on separate lines. Keep the currency the same throughout. Use the link to run the free ROAS calculator and choose Try a sample if you want to see the second case in the browser. The result for the full advertising window includes additional figures. Below you can see how to reconcile them.",
       "items": [
         {
-          "title": "Profit per order",
-          "body": "What one order leaves in your pocket, in the currency you enter. On the worked example below it reads $28: a $50 order that costs $22 to fulfil, deliver and take payment on."
+          "title": "Find the money earned on this order.",
+          "body": "A customer who uses a discount of five on a list price of 55 has paid 50. You can work from the 55 less five, or start with the actual sale of 50. Entering a discount a second time would understate revenue. Check the value used for the calculation before moving on to the cost lines."
         },
         {
-          "title": "Net margin",
-          "body": "That profit as a share of revenue, the number you compare across products and periods."
+          "title": "Add up the costs that follow the sale.",
+          "body": "Use the cost of the units actually shipped. Two identical items can share one packing box, a single delivery charge and one flat payment fee. Charging a full shipping label against each item can turn a profitable basket into an apparent loss. An order containing several products is often easier to check as one transaction first."
         },
         {
-          "title": "Every cost line",
-          "body": "Each deduction listed with its amount, so a margin that surprises you has a visible cause."
+          "title": "Read an amount and a percentage together.",
+          "body": "Keeping 26 from a sale of 50 and keeping 13 from a sale of 25 give the same 52 percent margin. The first sale leaves twice as much cash toward the expenses that still have to be covered. When the profit margin calculator gives similar percentages for very different products, compare their contributions for the same number of completed sales."
         },
         {
-          "title": "ROAS from the same costs",
-          "body": "The per-order costs here also feed the [CPA calculator](/cpa-calculator/) and the [break-even ROAS view](/break-even-roas-calculator/)."
+          "title": "Decide where to stop subtracting costs.",
+          "body": "Set aside advertising until you know what a sale contributes before ads. The [CPA calculator](/cpa-calculator/) helps translate a campaign bill into a cost per order. The [break-even ROAS view](/break-even-roas-calculator/) expresses the same spending limit as a required return on advertising. Use the pre-ad amount for that comparison."
         }
       ]
     },
     {
       "id": "formula",
-      "title": "The formulas",
-      "body": "Two divisions carry the whole calculation. Shopify's [net profit margin guide](https://www.shopify.com/blog/net-profit-margin) states it plainly: net profit margin divides net profit by net sales, then multiplies by 100. Its [profit margin overview](https://www.shopify.com/blog/profit-margin) adds what net margin deducts — cost of goods sold, operating expenses, interest and taxes — from total revenue.",
+      "title": "Profit margin formula, with the denominator explained",
+      "body": "Use profit divided by revenue times 100. Put the amount left after costs above the line and the revenue that earned it below the line. The name of the margin depends on what came out before the division. A profit margin calculator can show a gross margin, a contribution margin or a result after advertising from the same receipt. The cost list tells you which one you have.\n\nFor the broader business measure, Shopify's [net profit margin guide](https://www.shopify.com/blog/net-profit-margin) covers net profit relative to net sales. Its [profit margin overview](https://www.shopify.com/blog/profit-margin) discusses the expenses behind different margins. A model for an individual order may leave out rent, staff, interest and taxes. Keep those omissions visible when you compare an order result with the bottom line in a company statement.",
       "steps": [
         {
-          "title": "Profit per order",
-          "body": "Revenue − goods − delivery − discounts − payment fees − refunds. Payment fees are a percentage of revenue plus a flat charge per order, applied once."
+          "title": "1. Calculate the product margin.",
+          "body": "With sales of 50 and product cost of 15, gross profit under this cost definition is 35. Divide 35 by 50 to get 0.70, then multiply by 100 to express the result as 70 percent. This figure answers how much of the product price remains after the goods alone. It says little about what it costs to ship a parcel."
         },
         {
-          "title": "Net margin",
-          "body": "Profit per order ÷ revenue × 100. A profit of 30% of revenue is a 30% net margin."
+          "title": "2. Include fulfillment and payment costs.",
+          "body": "Take five for delivery and four for payment charges from that 35. Contribution before ads is now 26. Divide by the same 50 to arrive at 52 percent. The difference between 70 and 52 is 18 percentage points. Nine in additional cost divided by the original sale of 50 gives you an independent check on that movement."
         },
         {
-          "title": "Markup is a different ratio",
-          "body": "Markup divides profit by cost, not by revenue. The [markup calculator](/markup-calculator/) works that direction; this page measures what you keep of the sale."
+          "title": "3. Check whether someone quoted markup.",
+          "body": "If you use costs of 24 as the denominator, the same 26 in contribution becomes a markup of about 108.33 percent. You can check this calculation with the [markup calculator](/markup-calculator/). Markup can exceed 100 percent on an ordinary sale. With positive revenue and nonnegative costs the corresponding profit margin cannot exceed 100 percent."
         },
         {
-          "title": "Advertising comes after",
-          "body": "Contribution here is before advertising. The [CPA calculator](/cpa-calculator/) subtracts ad spend next, so the two pages never count the same cost twice."
+          "title": "4. Attach advertising for the right period.",
+          "body": "For 50 completed orders and 1,000 in advertising spend, cost per order is 20. The [CPA calculator](/cpa-calculator/) explains how to verify the order count. Subtracting 20 from 26 leaves six per order, or 12 percent. If you already used a total campaign cost in a window calculation, leave the individual acquisition cost out of that same calculation."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Worked example",
-      "body": "The same order the rest of this site uses — revenue, goods, delivery and fees already prefilled in the calculator above, with discounts netted and no refunds. These inputs give the profit per order and the net margin the CPA calculator's target case rests on.",
+      "title": "Two worked examples you can reproduce",
+      "body": "Start with the simpler case in the table. In the home tool, use 50 for price, 15 for goods, five for shipping and two for the flat fee. Set the percentage fee, discounts and refunds to zero. The allowance before advertising should be 28. With a target return of three times ad spend you would spend about 16.67 to earn 50. Using that rounded charge leaves 11.33 per order. The table uses the rounded amounts for the last percentage as well. Carry the division through before rounding and the percentage is about 22.67. This one hundredth of a point comes from the order of rounding.\n\nFor the second case use Try a sample to restore the four percent fee. Keep the target at three. The profit margin calculator now has 26 available before advertising. An order acquired at the target return leaves around 9.33. Check the target against what actually happened. The sample reports 2,500 of revenue and 2,400 of advertising spend across 50 orders. Cost of acquisition is 48, so each sale loses 22 after ads. Across all 50 sales the loss is 1,100. Relative to 2,500 in revenue that gives a margin of negative 44 percent. A positive target profit can sit beside a loss in the window because the two figures answer different questions.\n\nChange only the advertising spend to 1,000 and calculate again. Each order now costs 20 to acquire. The total profit for the window is 50 times six, or 300. Divide 300 by 2,500 and the result is 12 percent. The profit margin calculator should still show about 9.33 at the target because neither your target nor your unit costs changed. Check the window result when you want to know how the campaign performed.\n\nOne more change will test your cost assumptions. Raise the cost of goods from 15 to 16 with the same 50 orders. An extra unit of cost on every order takes 50 off the total. The new profit is 250, and 250 divided by 2,500 gives ten percent. Revert the cost before testing a different scenario. It is easier to spot a duplicate fee when only one line moves at a time.",
       "table": {
         "caption": "Net margin on one $50 order",
         "columns": [
@@ -138,40 +138,67 @@
     },
     {
       "id": "errors",
-      "title": "When the numbers refuse",
-      "body": "The calculator names the problem instead of guessing:",
+      "title": "What to check when the percentage looks wrong",
+      "body": "An empty cell and a zero tell different stories. A store offering free delivery to the customer can still pay a carrier. A waived carrier charge may genuinely be zero. Before running the profit margin calculator, check the invoice for each blank and write down which costs you have assumed. Use the table below as checks for the inputs. The percentage range applies to rates. A flat charge is a money amount, so enter it in the same units as the sale.\n\nA margin below zero is valid when the price is positive. If you collect 20 and spend 24 before advertising, you lose four per order. Divide negative four by 20 to get negative 20 percent. If revenue is zero, the ratio has no denominator even when you know the exact cost. Record the loss in money and leave the percentage undefined. A fully refunded order may still have a carrier charge, and ignoring that charge would overstate the contribution of the remaining orders.\n\nTo see the effect of returns in the sample, restore goods to 15, use advertising spend of 1,000 and set refunds to ten percent. The example now uses 2,250 in retained revenue and the equivalent of 45 retained orders. At 26 per retained order there is 1,170 before advertising. Deduct the original spend to get 170, or roughly 7.6 percent of retained revenue. Compare this with your own return terms. If you bear additional return freight or unrecovered charges, show them separately in a reconciliation.\n\nFor a portfolio of products, add revenue and profit first. One sale of 100 with 40 in profit and another of 20 with two in profit together yield 42 on 120. The combined margin is 35 percent. Averaging 40 and ten would give 25 percent because it gives the smaller sale the same weight. Use the combined figures in a profit margin calculator when the question concerns the whole store.",
       "table": {
         "caption": "What the calculator refuses, and why",
-        "columns": ["The refusal", "What it means"],
+        "columns": [
+          "The refusal",
+          "What it means"
+        ],
         "rows": [
-          { "cells": ["Revenue at or below zero", "A zero or negative sale has no margin to compute."], "recordKey": "margin-revenue-refuse" },
-          { "cells": ["Rates outside 0–100%", "Payment and flat fee rates outside the range are rejected."], "recordKey": "margin-rates" },
-          { "cells": ["Negative or missing costs", "Negative costs are rejected, and a missing required value stops the calculation rather than being read as zero."], "recordKey": "margin-costs-refuse" },
-          { "cells": ["Rounding", "Display only — the percentage you see is the full-precision result written out."], "recordKey": "margin-rounding" }
+          {
+            "cells": [
+              "Revenue at or below zero",
+              "A zero or negative sale has no margin to compute."
+            ],
+            "recordKey": "margin-revenue-refuse"
+          },
+          {
+            "cells": [
+              "Rates outside 0–100%",
+              "Payment and flat fee rates outside the range are rejected."
+            ],
+            "recordKey": "margin-rates"
+          },
+          {
+            "cells": [
+              "Negative or missing costs",
+              "Negative costs are rejected, and a missing required value stops the calculation rather than being read as zero."
+            ],
+            "recordKey": "margin-costs-refuse"
+          },
+          {
+            "cells": [
+              "Rounding",
+              "Display only — the percentage you see is the full-precision result written out."
+            ],
+            "recordKey": "margin-rounding"
+          }
         ],
         "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "related",
-      "title": "Next steps",
-      "body": "Margin tells you what an order keeps; these pages tell you what to charge for it.",
+      "title": "Use the result to compare two offers",
+      "body": "Take a picture of the order economics before changing the offer. Record the sale price, the included costs, the time period and whether advertising has been deducted. Use the same definitions in the second column. The profit margin calculator is most useful when a reader can point to the line that explains the change.",
       "items": [
         {
-          "title": "Selling price",
-          "body": "Start from a target margin and work back to the price that reaches it."
+          "title": "Test a price reduction.",
+          "body": "Start with costs of 24 and a selling price of 50. Reduce price to 45 while holding costs fixed. Contribution drops from 26 to 21 and margin falls to about 46.67 percent. Selling 100 orders at the original contribution produces 2,600. At 21 each, you would need at least 124 orders to reach that amount. Recalculate percentage fees if they change with price."
         },
         {
-          "title": "Markup",
-          "body": "The same gap measured against cost instead of revenue."
+          "title": "Work back from a margin goal.",
+          "body": "For a cost of 24 and a desired margin of 40 percent, costs can occupy 60 percent of the sale. Divide 24 by 0.60 to get a selling price of 40. Entering a price of 40 and a cost of 24 in a profit margin calculator gives 16 on 40, which confirms the goal. This shortcut assumes costs stay fixed at that price."
         },
         {
-          "title": "Break-even ROAS",
-          "body": "How far ad spend can push the margin before the order stops paying."
+          "title": "Compare orders with different discounts.",
+          "body": "Keep the coupon amount separate from the cost of acquiring the shopper. A lower selling price reduces the money coming in. A campaign charge consumes part of what is left. If the discount is already reflected on the receipt, the only new deduction at this step is the campaign cost attributable to the order."
         },
         {
-          "title": "Amazon FBA profit",
-          "body": "The same per-order margin for an FBA unit, with referral, fulfillment and storage fees included: the [Amazon FBA profit calculator](/amazon-fba-profit-calculator/)."
+          "title": "Allow for marketplace charges.",
+          "body": "An order shipped through a marketplace may carry referral, fulfillment and storage charges that never appear on a direct store receipt. Use the [Amazon FBA profit calculator](/amazon-fba-profit-calculator/) for a fee breakdown. Match the shipment size and time period before comparing the resulting contribution with your store example."
         }
       ]
     }
@@ -179,27 +206,27 @@
   "faq": [
     {
       "question": "What is a good profit margin for an ecommerce store?",
-      "answer": "It depends on the category and how much of the order's costs you carry. A 2% net margin means $2 of net income for every $100 of revenue, as Shopify's guide puts it; high volume can still produce a large total profit at a thin margin."
+      "answer": "Compare like products over a complete sales and returns period. A useful margin covers the expenses left out of the order calculation at a sales volume you can actually fulfill."
     },
     {
       "question": "How is profit margin different from markup?",
-      "answer": "Margin divides profit by the selling price; markup divides it by the cost. A $30 profit on a $50 price is a 60% margin and a 150% markup on a $20 cost — two ratios, one gap."
+      "answer": "Margin measures the gap against revenue. Markup measures it against cost. A gap of 30 on a price of 50 and cost of 20 is a 60 percent margin and 150 percent markup."
     },
     {
       "question": "Does this margin include advertising?",
-      "answer": "The default result is contribution before advertising, so you can compare orders without a campaign attached. Add your ad spend afterwards — the [CPA calculator](/cpa-calculator/) does that subtraction exactly once."
+      "answer": "The first example excludes advertising. The home tool also reports a window result after ads. Use the [CPA calculator](/cpa-calculator/) to check the allocation per order."
     },
     {
       "question": "What counts as a cost on this calculator?",
-      "answer": "Goods, delivery, discounts, payment fees as a percentage plus a flat charge per order, and refund assumptions. Each is a line in the result, so you can remove any you do not pay."
+      "answer": "Include goods, fulfillment, shipping and payment processing that apply to your sale. Keep discounts and returns consistent with the revenue figure."
     },
     {
       "question": "Why is my margin lower than the price minus cost I expected?",
-      "answer": "Usually a fee or a refund is missing from the mental arithmetic. Flat charges, a payment percentage and an expected refund rate each take a bite; list them all and the result matches the shop's books."
+      "answer": "Check whether fees are partly fixed and partly proportional. A flat charge has a larger percentage effect on a small basket."
     },
     {
       "question": "Is the calculator free?",
-      "answer": "Yes. The core calculation runs in your browser with no account, and you can save a scenario locally and download it as a CSV."
+      "answer": "You can try the sample and calculate with the home tool in the browser without signing in."
     }
   ],
   "schema": {

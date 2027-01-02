@@ -2,7 +2,7 @@
   "title": "CPA Calculator — Max CPA & Cost per Order for Ads",
   "description": "Free CPA calculator for ad spend and orders: find your actual cost per order, the max CPA you can afford, and the target CPA that keeps each order profitable.",
   "h1": "CPA Calculator — Max CPA & Cost per Order for Ads",
-  "heroText": "CPA is what one order costs you in ad spend: divide the money spent on ads by the orders those ads brought in. This free calculator runs in your browser with no sign-up, and shows three numbers side by side — your actual cost per order, the maximum CPA that still leaves a profit, and the CPA to aim for at the target ROAS you set.",
+  "heroText": "This CPA calculator guide follows a campaign with 50 orders from the ad report through to the cost of a single sale. Open the live form on the home page using the link below. The actual cost and target cost are worked out here from the inputs. The form shows the maximum as Max CPA.",
   "ctas": [
     {
       "label": "Calculate my CPA",
@@ -28,54 +28,54 @@
   "sections": [
     {
       "id": "what-you-get",
-      "title": "What you get",
-      "body": "The bench returns cost per order and break-even CPA from your inputs, in your browser.",
+      "body": "The question behind a CPA calculator is which action you counted. In this example an action is one attributed order. A buyer who places two orders contributes two actions, even if the store counts just one new customer. Use the same definition at every step of the comparison.\n\nImagine a shop that shipped 65 parcels in one week. The ad platform attributes 50 orders to the campaign. Ten other orders came from an email and five from direct visits. Dividing $2,400 by all 65 would produce roughly $36.92 per shipment. That answers a different question from the $48 spent per attributed order.\n\nStart your CPA calculator worksheet with the campaign name, dates and currency. Write the order count beside the source that reported it. If another report credits only 45 sales to the campaign, keep its total on a separate line until you know how the two reports assign credit. Combining the larger count with the smaller revenue can make a profitable order look unprofitable.",
       "items": [
         {
           "title": "Actual cost per order",
-          "body": "What one order cost in ad money, as your ad account reports it."
+          "body": "Divide the amount already spent on advertising by the attributed orders in that same window. The result measures past activity."
         },
         {
           "title": "Maximum CPA",
-          "body": "Contribution before advertising per order — the most an order can cost you and still make money."
+          "body": "Subtract the listed variable costs from one sale. Spending this entire remainder on ads leaves exactly zero on the order before other business expenses."
         },
         {
           "title": "Target CPA",
-          "body": "The cost per order your plan allows if you set a ROAS target for the campaign."
+          "body": "Divide the revenue per order by the chosen return multiple. This gives the amount of spend per order implied by that target at this price."
         },
         {
-          "title": "ROAS alongside",
-          "body": "Return on ad spend and profit from the same inputs, so the ad view and the profit view agree."
+          "title": "Return on the campaign",
+          "body": "Use the attributed revenue and advertising totals to check the multiple. A campaign can return more than one dollar in sales per advertising dollar and still lose money."
         }
-      ]
+      ],
+      "title": "What you get"
     },
     {
       "id": "formula",
-      "title": "The formulas",
-      "body": "Every number here is one division. The [official Google Ads guide](https://support.google.com/css-center/answer/13278730?hl=en) defines CPA as total cost divided by the actions received, and [its average CPA page](https://support.google.com/google-ads/answer/6396841?hl=en-ME) divides the total cost of conversions by the total number of conversions — the same arithmetic as cost per order. Meta's [cost per result guide](https://www.facebook.com/business/help/762109693832964) reports the same average the same way: amount spent divided by results counted, with the result defined by the objective you chose. Ad spend here means the total paid for ads over the period you enter.",
+      "body": "You can check all three CPA calculator figures on paper. Draw three columns headed Actual, Maximum and Target. Put the units at the top of each column. All three are dollars per order. A value in dollars for the whole campaign belongs above the columns, alongside the order count.\n\nFor Actual, use the bill for the campaign and the count of resulting orders. No product price enters this division. For Maximum, use the selling price and the costs attached to a sale. The campaign bill stays out of that subtraction because the result is what remains to pay that bill. For Target, start with the price again and use the return multiple you want to model.\n\nA quick way to catch a unit error in the CPA calculator example is to multiply a per-order figure by 50. At $48 per order you should get back to $2,400 of advertising. If you get $120,000, you used the full bill as the cost of a single action. If you get $48 in total, you divided by the order count twice.\n\nFor the terms on a campaign report, compare the [Google Ads definition of CPA](https://support.google.com/css-center/answer/13278730?hl=en), the [average CPA example](https://support.google.com/google-ads/answer/6396841?hl=en-ME) and the [Meta cost per result guide](https://www.facebook.com/business/help/762109693832964). Write the name of the counted action next to each figure before comparing two reports.",
       "steps": [
         {
-          "title": "Actual cost per order",
-          "body": "40 of spend across 60 orders gives $4 per order."
+          "title": "Actual",
+          "body": "Spend of $240 across 60 orders gives $4 per order. Doubling both the spend and the order count leaves that average unchanged."
         },
         {
-          "title": "Maximum CPA",
-          "body": "Contribution before advertising ÷ orders sets the ceiling an order can cost and still break even."
+          "title": "Maximum",
+          "body": "A $50 sale with $22 in total costs before advertising leaves $28. The costs here are already expressed per order."
         },
         {
-          "title": "Target CPA",
-          "body": "Contribution before advertising divided by the target return on ad spend. Set a target of 3x and each order may spend up to a third of its revenue on ads."
+          "title": "Target",
+          "body": "At 3x, the target cost is $50 divided by three. Keep the repeating decimal until you finish the calculation. Rounding to cents gives $16.67."
         },
         {
-          "title": "What is not counted twice",
-          "body": "The maximum CPA is derived from contribution before advertising — advertising is subtracted once."
+          "title": "Compare like quantities",
+          "body": "Multiply the unrounded target by 50 for a total of about $833.33. Using the rounded $16.67 for every order would give $833.50. The small difference comes from rounding."
         }
-      ]
+      ],
+      "title": "The formulas"
     },
     {
       "id": "example",
+      "body": "Use Run the free ROAS calculator near the top of this page. Choose Try a sample on the home page and open the additional fields if they are folded. To reproduce the CPA calculator table here, set Payment provider % to zero. Leave Flat fee per order at $2. This is the one change that separates this table from the initial home page example.\n\nCheck the rest of the form in order. Ad spend is $2,400 and attributed revenue is $2,500. Orders is 50. Price per order is $50, goods cost $15 and delivery costs $5. Discount and refund rate are zero. Keep Target ROAS at 3. Calculate again and look for Max CPA of $28, break-even return of 1.79x and a loss of $1,000 for the window.\n\nThe CPA calculator arithmetic ties those figures together. Each sale contributes $28 before advertising. Multiply by 50 and the campaign has $1,400 available for ads. It spent $2,400, so the shortfall is $1,000. The same calculation per order is $28 less $48, or a loss of $20. This is a check on the entire period using the order detail.\n\nThe positive $11.33 in the final row assumes that each order costs only a third of $50 to acquire. Compare it with the observed loss of $20. The difference is about $31.33 per order, which is also the gap between actual advertising cost and the cost implied by the 3x target. You can verify the gap without making a forecast.",
       "title": "Worked example",
-      "body": "One campaign: $2,400 of ad spend brought 50 orders at $50 each. Goods cost $15, delivery $5, and payment and flat fees $2 per order, with discounts already netted and no refunds. Run these inputs and the CPA calculator answers everything at once.",
       "table": {
         "caption": "Cost per order on a $2,400 campaign",
         "columns": [
@@ -138,44 +138,76 @@
     },
     {
       "id": "errors",
-      "title": "When the numbers refuse",
-      "body": "The calculator names the problem instead of guessing:",
+      "title": "Which inputs stop the calculator and which results need care?",
+      "body": "With 50 orders and zero ad spend the arithmetic cost per order is $0. The CPA calculator still requires positive spend to calculate the revenue multiple. Enter an order count above zero before dividing spend by orders.\n\nThe CPA calculator accepts a payment fee of 100%, but rejects a refund rate of 100%. A full refund would leave no orders in the calculation. For the original sample use 4 for payment and 0 for refunds. With $41 in goods and $5 for delivery, the fees bring the full cost to $50. Max CPA is $0 and no finite return can cover extra ad spend. The break-even field shows N/A and its CSV cell stays empty.",
       "table": {
-        "caption": "What the calculator refuses, and why",
-        "columns": ["The refusal", "What it means"],
+        "caption": "Input checks and limits on interpreting the result",
+        "columns": [
+          "Input or result",
+          "What it means"
+        ],
         "rows": [
-          { "cells": ["Zero ad spend", "Cost per order is undefined — there was nothing spent to divide."], "recordKey": "cpa-zero-spend" },
-          { "cells": ["Non-positive contribution", "The order costs more than it earns before advertising, so no break-even CPA exists."], "recordKey": "cpa-nonpositive" },
-          { "cells": ["Bad inputs", "Negative values, rates outside 0–100% and missing required fields are rejected."], "recordKey": "cpa-bad-inputs" },
-          { "cells": ["Rounding", "Display only — every step is computed at full precision."], "recordKey": "cpa-rounding" }
+          {
+            "cells": [
+              "Zero ad spend",
+              "ROAS requires positive spend. With positive orders and no spend, cost per order is $0. With zero orders, cost per order is undefined."
+            ],
+            "recordKey": "cpa-zero-spend"
+          },
+          {
+            "cells": [
+              "Non-positive contribution",
+              "Order costs equal or exceed the selling price. No positive advertising spend can break even."
+            ],
+            "recordKey": "cpa-nonpositive"
+          },
+          {
+            "cells": [
+              "Bad inputs",
+              "Use a payment fee from 0% through 100%. The refund rate must be at least 0% and less than 100%."
+            ],
+            "recordKey": "cpa-bad-inputs"
+          },
+          {
+            "cells": [
+              "Rounding",
+              "Display only — every step is computed at full precision."
+            ],
+            "recordKey": "cpa-rounding"
+          }
         ],
         "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "related",
-      "title": "Next steps",
-      "body": "A cost per order answers one campaign; these pages answer the questions it raises.",
+      "body": "Now try a second version of the CPA calculator example. Set the percentage fee back to 4 and keep the flat fee at $2. Those fees apply together. Four percent of $50 adds another $2 to the cost of every sale. If the displayed cost per order is $24 and Max CPA is $26, you have reproduced the starting sample.\n\nThe actual acquisition cost stays at $48 because neither spend nor order count changed. The target cost remains about $16.67 because price and target also stayed fixed. Only the maximum of the three CPA calculator figures has moved. The loss for the week grows by $100. That is the extra $2 charged on each of 50 payments.\n\nFor a refund test, leave those fees in place and change Refund rate to 10. In this simplified example five of the 50 orders are refunded. The remaining 45 sales account for $2,250 in revenue. Dividing by $2,400 gives 0.9375, displayed as 0.94x. The form reports a loss of $1,230, which agrees with 45 times $26 less $2,400.\n\nKeep two denominators in your notes. There were 50 initial orders, which cost $48 each to acquire. There were 45 retained orders, which work out to about $53.33 each against the full spend. Label the second number as cost per retained order. Switching counts halfway through a comparison would make a change in refunds look like a change in advertising spend.\n\nThe refund example assumes the same contribution on each retained order. A shop might also pay return postage or lose a fee on a returned item. If that cost is missing, record it separately. Five returns at $3 each would create another $15 of expense outside this calculation.",
       "items": [
         {
-          "title": "Break-even ROAS",
-          "body": "The same contribution seen as a multiple: the minimum return your ads must beat to make money."
+          "title": "Check the return multiple",
+          "body": "For the 4% fee case, use $50 divided by $26 to get the 1.92x threshold. In the home page price table the $50 scenario earns 1.04x on the recorded spend. Compare actual_roas and break_even_roas in the base row of the download to see the two values side by side."
         },
         {
-          "title": "Profit margin",
-          "body": "Net margin per order after goods, delivery, fees and refunds."
+          "title": "Check the margin",
+          "body": "With zero refunds the same $26 represents 52 percent of the selling price before advertising. The week loses $22 per order once you include the actual $48 spent to acquire it."
         },
         {
-          "title": "Markup and selling price",
-          "body": "From cost to a price that hits the margin you want."
+          "title": "Check another price",
+          "body": "Changing the selling price also changes any percentage fee. Recalculate the fee in dollars before comparing the new contribution against the original one."
         }
-      ]
+      ],
+      "title": "Next steps"
+    },
+    {
+      "id": "sample-recheck",
+      "body": "If your report shows no orders, try entering zero in Orders to see how the live form responds. It asks for a value greater than zero. There is no measured CPA for a campaign with spend and no orders. Replacing zero with one would create an acquisition that never occurred.\n\nTo restore the CPA calculator example after this test, return Orders to 50, set Refund rate to zero and check the percentage fee. Use zero for the table on this page or four for the original sample. Confirm the flat charge still reads $2. Check the $48 actual cost first, then match the maximum to the chosen fee.\n\nIf you need to share the calculation, use Download scenario on the home page and keep a short note beside the file. Name the action you counted and explain which fee setting you used. A useful note for this CPA calculator comparison would say that 50 attributed purchases included repeat buyers, that no refunds were deducted and that the processor charged only a flat $2 per order.\n\nFor a more detailed CPA calculator check, open the downloaded CSV in a spreadsheet. Find the row labelled base and read across to payment_pct and flat_fee. On the zero percentage run these cells read 0.00 and 2.00. The max_cpa column reads 28.00. In that same row the profit_per_order cell reads 11.33 and the profit cell reads negative 1000.00. The first uses the target and the second describes the whole campaign at actual spend.\n\nCheck the next row before copying any totals into a report. In our file the price+10pct row used a price of $55 and revenue of $2,750. It kept the count at 50 and the advertising bill at $2,400. The resulting $33 maximum and $750 loss describe a price comparison. They belong on a separate line from the observed $50 sales. A spreadsheet filtered to show only higher prices can easily hide the original row.\n\nOne other input can interrupt the CPA calculator workflow. Entering zero for Ad spend prompts the form to ask for a positive amount. With no spend you cannot divide revenue by spend to get a return multiple. With positive orders and zero spend the arithmetic cost per order alone would be zero. This distinction matters when reading the zero spend message in the table above.\n\nKeep the three dates that can affect the comparison together. Record when the advertising ran, when the orders were counted and when you checked for refunds. A later return can change the number of retained sales without changing the original ad invoice. That gives another reader a way to explain a difference without changing the original record.\n\nTo review account options, see [plans and pricing](/pricing/). To run another calculation, use the [home calculator](/) and load the sample again.",
+      "title": "Recover from a zero order count and save the assumptions"
     }
   ],
   "faq": [
     {
       "question": "What is a good CPA for an ecommerce store?",
-      "answer": "There is no universal good CPA. The right number is the one your own margins allow: compare your cost per order with the maximum CPA this page calculates, and set the target you can afford at the return on ad spend you expect."
+      "answer": "Start with the contribution available from an order before advertising. A cost equal to that amount uses it all. The example on this page shows how a change to just one processor fee changes that comparison."
     },
     {
       "question": "How is CPA different from CAC?",
@@ -187,7 +219,7 @@
     },
     {
       "question": "Can I use this CPA calculator with ROAS together?",
-      "answer": "Yes. Both read from the same inputs: this page divides spend by orders, while the [break-even ROAS calculator](/break-even-roas-calculator/) divides attributed revenue by spend. Enter the numbers once and the two views agree."
+      "answer": "Follow the link above to run the campaign on the home page. Compare spend per order with Max CPA. Use the [break-even ROAS calculator](/break-even-roas-calculator/) to check the same margin as a revenue multiple."
     },
     {
       "question": "Does the calculator charge costs twice?",
@@ -195,7 +227,7 @@
     },
     {
       "question": "Are my numbers sent anywhere?",
-      "answer": "No. The calculations run in your browser and no account is needed for the core tools. You can save a scenario locally and download it as a CSV file from this page."
+      "answer": "Use the fictional sample to try the workflow without entering any store information. The Download scenario button is on the home page with the results."
     }
   ],
   "schema": {

@@ -2,7 +2,7 @@
   "title": "Markup Calculator — Markup %, Selling Price & Margin",
   "description": "Markup calculator: markup %, selling price from cost, gross profit per item, and target margin — free, in your browser.",
   "h1": "Markup Calculator — Markup %, Selling Price & Margin",
-  "heroText": "Enter what the item costs you and the markup you want to add. The tool returns the selling price, the profit kept on each item, and the profit margin you get — which is lower than your markup, because a margin counts profit against the selling price. The free core runs in your browser with no account, so you can price a shelf of items straight away.",
+  "heroText": "Buy a lamp for 30 and sell it for 48. You added 18 to a cost of 30, so your markup is 60%. Only 37.5% of the selling price is gross profit. Use this markup calculator worksheet to work from either end of the quote. For a live check, follow the link to the home calculator with your cost and price.",
   "ctas": [
     {
       "label": "Calculate my markup",
@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "markup-vs-margin",
-      "title": "Markup and margin, side by side",
+      "title": "What does a 60% markup mean on one sale?",
       "kind": "table",
       "table": {
         "columns": [
@@ -38,70 +38,71 @@
             "Margin % of price"
           ]
         ]
-      }
+      },
+      "body": "Set the supplier invoice beside the receipt. On a blank line write the difference between the two amounts. Now cover the receipt and divide that difference by the invoice cost. You have the percentage added to cost. Cover the invoice instead and divide by the amount on the receipt. You have the share of the sale left over. The distinction matters when a buyer asks for a discount. Reducing the ticket by 10% takes 4.80 from this sale, even though 10% of the original cost is only 3."
     },
     {
       "id": "what-you-get",
-      "title": "What the calculator gives you",
-      "body": "Enter the cost and a markup percentage, and the calculator returns the selling price and the gross profit per item. Add shipping to the cost and choose how exact to be: the result rounds to the nearest 0.01, and the currency symbol follows your entry. A discount is applied after the markup, so the final price is not simply cost times a markup factor. Use the target margin field when you know the percentage you want to hold instead of the markup you want to add. Nothing is uploaded: the arithmetic runs in your browser.",
+      "title": "Four numbers to keep on a price card",
+      "body": "A markup calculator is easiest to check when every amount refers to the same sellable unit. A case of six lamps costing 180 has to be divided into six before you compare it with one price tag. Record the four figures below for one lamp, then add the quantity to the quote.",
       "items": [
         {
+          "title": "Unit cost",
+          "body": "Write 30 in the cost column. If the supplier later adds a delivery charge for the whole case, decide how much belongs to one lamp and include that amount once. Keep the invoice date next to it. The price card for a replacement order may need a different cost from the one in the stockroom."
+        },
+        {
           "title": "Selling price",
-          "body": "Cost × (1 + markup), the price a shopper pays."
+          "body": "A 60% markup on 30 adds 18. The customer sees 48 on the ticket. For an order that has already shipped, substitute the amount actually charged for the item after any discount. A list price and a realised price can answer different questions about the same product."
         },
         {
           "title": "Gross profit per item",
-          "body": "Selling price − cost: what you keep from each sale."
+          "body": "Subtract the unit cost from the selling price. On six full-price sales the difference is 108 in total, or 18 per lamp. That difference still has to cover costs outside the unit figure. Keep a second line for outgoing postage, card charges and any advertising attached to each order."
         },
         {
-          "title": "Profit margin",
-          "body": "Gross profit ÷ selling price, the share of the sale price you keep."
-        },
-        {
-          "title": "Break-even check",
-          "body": "Your true unit cost — goods, delivery and payment fees — so the price still covers what an order really costs."
+          "title": "Gross margin",
+          "body": "Divide the 18 by 48 and multiply by 100. The resulting 37.5% is useful for comparing the lamp with an accessory sold at a very different price. Check both the percentage and the cash left. A small accessory can have a higher margin yet leave less money to pay for packing."
         }
       ]
     },
     {
       "id": "formula",
-      "title": "Markup and margin formulas",
-      "body": "Markup divides profit by cost; margin divides the same profit by the selling price. The dollar profit is identical either way — only the percentage differs.",
+      "title": "Markup calculator formulas you can check in both directions",
+      "body": "Use 0.60 when a formula calls for the decimal form of 60%. A quick way to check the scale is to picture a 100% markup. Starting with 30, the amount added should be another 30 and the total should be 60. If a spreadsheet gives 3,030 instead, check how the percentage cell is formatted.",
       "steps": [
         {
-          "title": "Markup %",
-          "body": "(Selling price − cost) ÷ cost, as a percentage."
+          "title": "Find the markup from a quote",
+          "body": "Take selling price minus cost, divide the difference by cost, then multiply by 100. For the lamp the arithmetic is 18 divided by 30, or 60%. Cost must be positive for this calculation. If a supplier gave you one free sample, write down the cash profit separately and obtain a repeatable unit cost before quoting a batch."
         },
         {
-          "title": "Selling price",
-          "body": "cost × (1 + markup)."
+          "title": "Set a price from a markup",
+          "body": "Multiply unit cost by one plus the markup as a decimal. At 30 times 1.60 the result is 48. To check a markup calculator result, divide the proposed price by the same multiplier. A price of 48 divided by 1.60 should bring you back to exactly 30."
         },
         {
-          "title": "Profit margin %",
-          "body": "(selling price − cost) ÷ selling price, as a percentage."
+          "title": "Work back from a shelf price",
+          "body": "A retailer caps the ticket at 45 and wants a 50% markup. Divide 45 by 1.50 to obtain the maximum cost of 30. At a supplier quote of 32 the gross profit is 13 and the markup falls to 40.625%. Record that change before agreeing on the order size."
         },
         {
-          "title": "Conversions",
-          "body": "margin = markup ÷ (1 + markup); markup = margin ÷ (1 − margin)."
+          "title": "Translate markup into margin",
+          "body": "Divide the decimal markup by one plus that same number. For 0.60 the calculation is 0.60 divided by 1.60, or 0.375. The markup calculator gives the same margin whether you start from the multiplier or use the two amounts on the invoice and receipt."
         },
         {
-          "title": "Target margin price",
-          "body": "cost ÷ (1 − target margin) — the [selling price calculator](/selling-price-calculator/) solves it in one step."
+          "title": "Start from a required margin",
+          "body": "If the buyer says the store needs to retain 40% of the sale, the cost can occupy only 60% of the price. Divide 30 by 0.60 to get 50. Use the [selling price calculator](/selling-price-calculator/) for that reverse calculation and for handling a price that falls between cents."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Example",
-      "body": "One worked run, rounded for display only: a unit cost of 30.00 at a 60% markup sells at 48.00. Goods at 15.00, delivery at 5.00 and fees of 2.00 leave 26.00 of contribution before refunds, a 54.17% margin, and a break-even ROAS of 1.85×. At 3× the same order returns 3.67 per order — the ad figures on [the break-even ROAS calculator](/break-even-roas-calculator/).",
+      "title": "Markup calculator example with an 18.00 unit cost",
+      "body": "Compare the same item at three prices. The table holds its cost at 18.00 throughout. Follow the middle row first. Doubling the cost makes a price of 36.00. Half of each sale replaces the item and the other half remains. When the sale also depends on an ad, carry that remainder into [the break-even ROAS calculator](/break-even-roas-calculator/) after allowing for any other order costs.",
       "items": [
         {
-          "title": "Markup",
-          "body": "You keep 60% on top of cost, and the selling price is 1.60× cost."
+          "title": "Check the low and high rows",
+          "body": "For the first row, half of 18 is 9. Add 9 to the cost and divide 9 by 27 to recover a margin of one third. In the final row the added amount is twice the cost. That makes the ticket three times the cost. A 200% markup can therefore coexist with a margin below 67%."
         },
         {
-          "title": "Margin",
-          "body": "54.17% — you keep that share of the selling price, and margin is always the smaller number."
+          "title": "Test a promotion on the middle row",
+          "body": "A voucher worth 6 reduces the 36.00 price to 30.00. Gross profit falls from 18 to 12. Entering the realised price into the markup calculator arithmetic gives 12 divided by 18, about 66.67% markup. The gross margin is 12 divided by 30, or 40%. The discount consumed a third of the original gross profit."
         }
       ],
       "table": {
@@ -164,55 +165,55 @@
     },
     {
       "id": "when-each-measure",
-      "title": "When to use markup, and when to use margin",
-      "body": "Both are useful; they answer different questions.",
+      "title": "Which percentage belongs in a supplier negotiation?",
+      "body": "The easiest way to clear up an ambiguous percentage is to ask for a worked price on a familiar cost. If two people say 30% but quote different numbers for a 100 cost, ask each person to point to the amount they divided by.",
       "items": [
         {
-          "title": "Setting prices",
-          "body": "Markup tells you what to add to a known cost, which is why buyers price new stock with it — a standard markup can be applied across hundreds of items at once."
+          "title": "The buyer speaks in multiples",
+          "body": "A buyer who says to multiply wholesale cost by 2.2 is asking for a 120% markup. The multiplier already contains the starting cost. A markup calculator should give a selling price of 66 for a 30 cost under that agreement."
         },
         {
-          "title": "Reading results",
-          "body": "Margin tells you what you kept out of the sale, and is the figure lenders and accountants look at."
+          "title": "The sales team promises a margin",
+          "body": "A margin of 30% on a product costing 100 puts the unrounded price near 142.86. Adding 30 to the cost produces a ticket of 130 and a margin near 23.08%. Put the requested measure in the column heading before circulating a price list."
         },
         {
-          "title": "Comparing with benchmarks",
-          "body": "Margin is lower than markup on every profitable item, so a markup figure is never a margin."
+          "title": "The customer wants a bundle",
+          "body": "A lamp costs 30 and a shade costs 10. At a bundle price of 60, the combined gross profit is 20 and the markup on the 40 cost is 50%. The shade can be advertised as included while still contributing its full cost to the order."
         },
         {
-          "title": "When costs move",
-          "body": "A fixed percentage markup keeps your margin steady as costs change; a fixed dollar amount lets the margin drift."
+          "title": "The catalogue has mixed quantities",
+          "body": "For a range review, add the cost of every unit sold and separately total the matching sales. Feed those two totals into the markup calculator formula. An unweighted average gives a slow seller just as much influence as an item that sells by the hundred."
         }
       ]
     },
     {
       "id": "what-you-enter",
-      "title": "What to enter, and how exact to be",
-      "body": "The cost you give is the cost of goods sold — the price you pay for the item. Fees and delivery are handled separately, so nothing is charged twice.",
+      "title": "Build a cost that survives the next order",
+      "body": "A useful price sheet identifies the exact stock unit, currency and cost period. A change in any of those can look like a change in profitability. If a case now contains five pieces instead of six, a familiar invoice total can conceal a substantial increase per item.",
       "items": [
         {
-          "title": "Cost of goods sold",
-          "body": "What you paid for the item itself."
+          "title": "Allow for units you can sell",
+          "body": "A case priced at 180 yields six good lamps in the original example. If one is damaged and there is no credit, five sales now need to cover 180. The effective cost becomes 36. At the old price of 48, the markup calculator gives roughly 33.33%, even though the invoice total stayed flat."
         },
         {
-          "title": "Delivery and fees",
-          "body": "Only if they count as part of the cost of each unit, not as overhead you charge elsewhere."
+          "title": "Keep delivery costs in one place",
+          "body": "Freight to the stockroom may already be included in your unit figure. Shipping a packed order to a customer is a separate event. If you decide to include either charge in unit cost, make a note so it does not return as a second deduction in the campaign calculation."
         },
         {
-          "title": "Target margin",
-          "body": "Optional: the margin you want to keep — the [selling price calculator](/selling-price-calculator/) solves it from your cost."
+          "title": "Recheck a firm minimum",
+          "body": "Calculate with unrounded numbers and check the final ticket on its own. If the rule is a minimum margin, a price rounded down by one cent can miss it. The [selling price calculator](/selling-price-calculator/) includes an example where two neighbouring prices display the same rounded percentage."
         }
       ]
     },
     {
       "id": "free-use",
-      "title": "Free, offline, no sign-up",
-      "body": "The core runs in your browser, so your inputs stay on your device — there is nothing to create and no account to manage. The numbers are yours to edit for as long as you need."
+      "title": "Make a private check before sharing the quote",
+      "body": "You can follow the markup calculator examples here with a pencil or spreadsheet. The live fields are on the home page. Use invented prices for a demonstration, replace those amounts only on a device you control and keep the supplier name out of screenshots. To share the result, send the cost basis, the actual selling price and the calculation date along with the percentage. A colleague can then reproduce the result without relying on your browser session."
     },
     {
       "id": "contribution-margin",
-      "title": "Where markup meets break-even ROAS",
-      "body": "### The question a markup calculator answers\nA [markup calculator](https://www.lightspeedhq.com/blog/markup-vs-margin) answers how much you add on top of cost.\n\n### What you keep per order\nWhat you actually keep per order — the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) — is what ad tools spend from. It is your selling price minus goods, delivery, fees and refunds.\n\n- Selling price minus costs: the money one order contributes.\n- Ad tools spend from that amount, not from your markup.\n- It is what the break-even ROAS calculator and the CPA calculator work with.",
+      "title": "From gross profit to an advertising limit",
+      "body": "The distinction in this [markup calculator](https://www.lightspeedhq.com/blog/markup-vs-margin) example starts with the divisor. Once the price is fixed, the next question is how much remains after the costs of filling the order. Treat the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) calculation as a separate step. Return to the lamp priced at 48 with a cost of 30. Outgoing delivery of 4, a flat fee of 1 and a payment charge of 2.5% of 48 use another 6.20. That leaves 11.80 before ads. A spend of 10 per sale now leaves 1.80 for everything else. That is a much narrower cushion than the 18 on the original price card suggests.",
       "table": {
         "caption": "What each calculator does with one order's contribution",
         "columns": [
@@ -238,24 +239,24 @@
     },
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields to see a worked cost of 30.00. Enter your unit cost and either the markup percentage you want to add or the selling price you already charge, then read what sits beside it.",
+      "title": "Check the lamp in the live calculator",
+      "body": "The [Try a sample](#example) link returns to the worked price table on this page. To check the lamp with the live fields, use Run the free ROAS calculator near the top. The sample button there fills a separate advertising example. Replace its values with the ones below before comparing results.",
       "items": [
         {
-          "title": "Add the cost",
-          "body": "Product cost plus delivery and fees, counted once so nothing is charged twice."
+          "title": "Enter the order window",
+          "body": "Set ad spend to 100, attributed revenue to 480 and orders to 10. Enter 48 for price per order and 30 for goods cost. Expand the extra fields if they are closed. For the first pass, set delivery, discount, both payment charges and refunds to zero, then set target ROAS to 3."
         },
         {
-          "title": "Choose markup or price",
-          "body": "Enter a markup percentage to find the selling price, or enter a selling price to find the markup it already carries."
+          "title": "Read the two limits",
+          "body": "Press Calculate. Max CPA should be 18.00 and break-even ROAS should display 2.67x. With ten orders and 100 of spend, profit for the window should be 80.00. This is the clean check that connects the markup calculator result to the order totals."
         },
         {
-          "title": "Read the check",
-          "body": "The tool shows the profit kept per order and the margin, and names any negative cost or impossible rate before you use the result."
+          "title": "Restore real costs",
+          "body": "Set delivery to 4, payment provider to 2.5% and flat fee to 1. Calculate again. Max CPA falls to 11.80 and the displayed break-even multiple rises to 4.07x. The same ten orders now leave 18.00 for the window. If you see a different number, check whether a sample refund rate or a discount is still active."
         },
         {
-          "title": "Save the scenario",
-          "body": "Name and store this one locally, reopen it with [Try a sample](#example), and download the scenario as a CSV."
+          "title": "Keep a control row",
+          "body": "Record the original 30 cost, 48 ticket, 60% markup and 37.5% margin. After a cost change, run the markup calculator worksheet on a separate row. The [Try a sample](#example) table is a quick check that your spreadsheet still divides by cost in the markup column and by price in the margin column."
         }
       ]
     }

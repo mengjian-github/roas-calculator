@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:0b88169788aa310d2cf3160ccb066ac2f56921e33be593db0c47f5fa02a0f429",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/break-even-roas-calculator/",
@@ -98,7 +98,7 @@
       ],
       "copyContractRef": "copy:3fac1a4603358e9b4a31e8e6e75a7d439d90b117bba89dbca5ca69a13627eb36",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/profit-margin-calculator/",

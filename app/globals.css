@@ -1254,3 +1254,32 @@ a { color: inherit; }
   font-weight: 600;
   text-decoration: none;
 }
+
+@media (max-width: 640px) {
+  .rc-section .rc-table tr {
+    box-sizing: border-box;
+  }
+  .rc-section .rc-table thead {
+    display: block;
+  }
+  .rc-section .rc-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 0;
+    padding: .5rem 0;
+    border: 0;
+  }
+  .rc-section .rc-table thead th {
+    padding: 0;
+    width: auto;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .rc-section .rc-table thead th,
+  .rc-section .rc-table td::before {
+    color: inherit;
+    font-size: .8125rem;
+    font-weight: 600;
+  }
+}

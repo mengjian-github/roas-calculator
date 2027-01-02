@@ -100,7 +100,7 @@ export const MAIN_SAMPLE_FIELDS: Record<FieldId, string> = {
 
 export type BenchResult = {
   /** Break-even ROAS: price per order divided by the per-order cost stack. */
-  breakevenRoas: number;
+  breakevenRoas: number | null;
   /** Max CPA: what one order can cost in full and still break even. */
   maxCpa: number;
   /** Profit per order at the target ROAS (null when no orders to spread it over). */
@@ -195,6 +195,9 @@ export function validate(input: RawBenchInput): ValidationError | null {
   if (v.paymentPct < 0) {
     return { field: "payment-pct", message: "Costs cannot be negative" };
   }
+  if (v.paymentPct > 100) {
+    return { field: "payment-pct", message: "Enter a payment percentage between 0 and 100." };
+  }
   if (v.adSpend < 0 || v.revenue < 0) {
     return { field: v.adSpend < 0 ? "ad-spend" : "attributed-revenue", message: "Costs cannot be negative" };
   }
@@ -246,7 +249,7 @@ export function computeBench(input: BenchInput): BenchResult {
   // Ad cost per order at the target ROAS: net price split over that many
   // turns of return, so the result row shows what the target costs.
   const targetAdCost = input.targetRoas > 0 ? netPrice / input.targetRoas : 0;
-  const breakevenRoas = maxCpa > 0 ? netPrice / maxCpa : 0;
+  const breakevenRoas = maxCpa > 0 ? netPrice / maxCpa : null;
   const keepRate = 1 - input.refundRate / 100;
   const revenueKept = input.revenue * keepRate;
   const ordersKept = input.orders * keepRate;
@@ -341,8 +344,8 @@ export function scenarioCsv(input: BenchInput, currency: string = "USD"): string
       round2(i.flatFee).toFixed(2),
       round2(i.refundRate).toFixed(2),
       round2(i.targetRoas).toFixed(2),
-      r.breakevenRoas.toFixed(2),
-      round2(r.maxCpa).toFixed(2),
+      r.breakevenRoas === null ? "" : r.breakevenRoas.toFixed(2),
+      r.maxCpa < 0 ? "" : round2(r.maxCpa).toFixed(2),
       r.profitPerOrder === null ? "" : round2(r.profitPerOrder).toFixed(2),
       r.actualRoas.toFixed(2),
       r.marginPct.toFixed(1),
@@ -369,7 +372,7 @@ export function scenarioCsv(input: BenchInput, currency: string = "USD"): string
 }
 
 /** The price/ROAS/profit strip the sensitivity table draws. */
-export type SensRow = { price: number; roas: number; profit: number };
+export type SensRow = { price: number; roas: number; breakevenRoas: number | null; profit: number };
 
 export function sensitivity(input: BenchInput, steps: number = 6): SensRow[] {
   const rows: SensRow[] = [];
@@ -380,7 +383,12 @@ export function sensitivity(input: BenchInput, steps: number = 6): SensRow[] {
     // The row's own scenario: revenue and fees recomputed at this price, so
     // its ROAS reads from the scenario, never carried over from the actuals.
     const r = computeBench({ ...input, price, revenue: round2(price * input.orders) });
-    rows.push({ price, roas: r.actualRoas, profit: round2(r.profit) });
+    rows.push({
+      price,
+      roas: r.actualRoas,
+      breakevenRoas: r.maxCpa > 0 ? r.breakevenRoas : null,
+      profit: round2(r.profit),
+    });
   }
   return rows;
 }

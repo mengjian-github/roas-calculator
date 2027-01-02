@@ -1,0 +1,87 @@
+.prices {
+  margin-inline: 0;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.prices table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.prices th, .prices td {
+  padding: 0.6rem 0.25rem;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.prices th:first-child, .prices td:first-child {
+  width: 19%;
+  text-align: left;
+}
+
+.prices th:last-child, .prices td:last-child {
+  width: 30%;
+}
+
+@container (max-width: 420px) {
+  .prices table, .prices caption, .prices th, .prices td {
+    font: 0.8125rem/1.4 system-ui, sans-serif;
+  }
+
+  .prices th {
+    font-weight: 650;
+  }
+
+  .prices th, .prices td {
+    padding-inline: 0.125rem;
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.625rem;
+  margin-block: 1rem;
+}
+.metrics output {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  font: 0.875rem/1.35 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.metrics output > span:last-child {
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.costs {
+  padding: 0;
+  list-style: none;
+  font: 0.875rem/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.costs li {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 42%) 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+}
+.costs li > span:nth-child(2) > span {
+  display: block;
+  height: 0.35rem;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.7;
+}

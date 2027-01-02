@@ -2,7 +2,7 @@
   "title": "Selling Price Calculator — Hit a Target Margin",
   "description": "Free selling price calculator: enter cost and target margin to get the price that keeps that margin. The result shows the profit per item and what happens when costs move. No sign-up, runs in your browser.",
   "h1": "Selling Price Calculator — Hit a Target Margin",
-  "heroText": "Enter the cost of your item and the profit margin you want to keep. The calculator returns the selling price that holds that margin, the profit kept on each sale, and the margin you actually get from a price you were already considering. The free core runs in your browser with no account, so you can price a line of items one cost at a time.",
+  "heroText": "A product costs 18. You want to keep 30% of each sale before other expenses. The exact price is 25.714285… and the first cent price that meets the goal is 25.72. Use the selling price calculator examples here to set a price, then test that ticket with your order costs in the linked home calculator.",
   "ctas": [
     {
       "label": "Find my price",
@@ -13,62 +13,62 @@
   "sections": [
     {
       "id": "what-you-get",
-      "title": "What the calculator gives you",
-      "body": "Enter a cost and a target margin, and you get four numbers back.",
+      "title": "How much should you charge for an item?",
+      "body": "Start with what a customer will actually take home. A candle sold singly, a boxed pair and a refill pack have different costs even when all three draw from the same supply. Give each one its own line. Write the cost of the complete unit in the first column and the fraction of each sale you want to keep in the second.",
       "items": [
         {
-          "title": "Selling price",
-          "body": "cost ÷ (1 − target margin): the price that holds your target margin."
+          "title": "What counts as one unit",
+          "body": "For a boxed pair, add both candles and the box. If six pairs cost 108 to prepare, cost per pair is 18. Keep the cost per pair next to the price per pair. A common spreadsheet mistake is to subtract the cost of one candle from the selling price of the whole box."
         },
         {
-          "title": "Gross profit per item",
-          "body": "selling price − cost: what each sale adds."
+          "title": "What the target describes",
+          "body": "A target gross margin of 30% reserves 30 of each 100 in sales after the product cost. The remaining 70 has to cover that cost. This is the starting point for a selling price calculator. Freight to the customer, transaction charges and advertising can consume more of the sale later."
         },
         {
-          "title": "Resulting margin",
-          "body": "the margin the price actually produces — it equals your target when you price this way."
+          "title": "What to put on the ticket",
+          "body": "Divide 18 by the 70% available for cost. The exact answer falls between two cents. A shop that simply displays the nearest cent gets 25.71. A shop that requires at least 30% before other expenses needs to check 25.72 as well."
         },
         {
-          "title": "Cost-shift check",
-          "body": "the price that keeps the same margin when the cost changes, so a price list survives a cost rise."
+          "title": "What you will keep",
+          "body": "At 25.72 the difference between price and cost is 7.72. Set that figure beside the expected sales volume. A hundred pairs at the quoted price yield 772 of gross profit. This number still needs to support every expense that was left out of product cost."
         }
       ]
     },
     {
       "id": "formula",
-      "title": "Selling price formulas",
-      "body": "Price from a target margin is the same arithmetic in reverse: divide the cost by the share of the price you want to keep.",
+      "title": "The selling price formula, with a check for rounding",
+      "body": "In a selling price calculator, let cost mean the amount spent on one item and let margin mean the share of its selling price left after that cost. For a price of 100 and a target of 35%, the cost can be 65. The same relationship holds at any scale. Divide the actual cost by the fraction available for it.",
       "steps": [
         {
-          "title": "Selling price",
-          "body": "cost ÷ (1 − target margin)."
+          "title": "Find the price",
+          "body": "Convert the target percentage to a decimal, subtract it from 1 and divide cost by the remainder. A product costing 30 with a 35% target gives 30 divided by 0.65, about 46.153846. Rounding up to the next cent gives 46.16. A zero target simply recovers cost before any other charges."
         },
         {
-          "title": "Resulting margin",
-          "body": "(selling price − cost) ÷ selling price, as a percentage."
+          "title": "Find the realised margin",
+          "body": "Subtract unit cost from the amount actually collected, then divide by that amount. For a 46.16 receipt and a 30 cost, the difference is 16.16. Dividing by 46.16 gives about 35.01%. Check the final receipt whenever a discount, bundle offer or price ending changes the original quote."
         },
         {
-          "title": "Markup equivalent",
-          "body": "markup = margin ÷ (1 − margin) — the [markup calculator](/markup-calculator/) works from cost the other way round."
+          "title": "Translate the result for a buyer",
+          "body": "For a 35% margin the corresponding markup is 0.35 divided by 0.65, about 53.85%. If a colleague works from a cost multiplier, compare the result with the [markup calculator](/markup-calculator/). The two methods should agree on the same unrounded selling price."
         },
         {
-          "title": "When the cost moves",
-          "body": "re-run the same formula with the new cost: cost ÷ (1 − target margin)."
+          "title": "Check whether the request is possible",
+          "body": "A positive cost cannot fit into a price with a 100% gross margin. Even a 90% target leaves just a tenth of the price for cost. Before acting on an unexpectedly high selling price calculator result, check whether someone entered a markup target in the margin column."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Example",
-      "body": "One worked run, rounded for display only: a 30.00 unit cost, 5.00 delivery and 2.00 fees at a 30% target margin need a selling price of 48.57, keeping 14.57 of contribution per order before refunds. A 50% target needs 74.00 from the same cost — a big jump for a small margin gain, the point of pricing from a target margin. The ad-side numbers live on [the break-even ROAS calculator](/break-even-roas-calculator/).",
+      "title": "Selling price calculator examples for the same product",
+      "body": "The table shows prices rounded to the nearest cent. It is useful for comparing methods. If a contract sets a minimum margin, keep the exact quotient until the last step and verify the chosen ticket separately. Once you settle on a price, [the break-even ROAS calculator](/break-even-roas-calculator/) helps check whether the room left for advertising is enough.",
       "items": [
         {
-          "title": "Markup",
-          "body": "61.90% — how far the 48.57 selling price sits above the 30.00 unit cost, shown by [the markup calculator](/markup-calculator/)."
+          "title": "Two ways to read 30%",
+          "body": "Adding 30% to 18 produces 23.40 and leaves 5.40 per sale. That is about 23.08% of the price. Working from a 30% margin instead gives an exact price just above 25.71. Use [the markup calculator](/markup-calculator/) to see why 30% of the original cost buys less room than 30% of the final sale."
         },
         {
-          "title": "Margin",
-          "body": "The share of the selling price the order keeps before refunds."
+          "title": "A supplier increase",
+          "body": "A 15% cost increase takes the same 18 unit to 20.70. Keeping the old ticket of 25.72 would leave 5.02, about 19.52% of the sale. Dividing 20.70 by 0.70 gives about 29.57143. The table displays 29.57. To meet a strict 30% minimum in cents, verify a price of 29.58."
         }
       ],
       "table": {
@@ -131,57 +131,65 @@
     },
     {
       "id": "why-additive-fails",
-      "title": "Why adding the margin to the cost misses target",
-      "body": "A margin is a share of the price, not of the cost, so a number added to cost lands somewhere else.",
+      "title": "How a small rounding choice changes the result",
+      "body": "Two price tickets can both produce a report showing 30.0%. The difference appears when you multiply the final price by the fraction available to cover cost. The selling price calculator worksheet can be checked without rounding a long percentage.",
       "items": [
         {
-          "title": "The same dollar profit",
-          "body": "$7.71 per item either way — the price only changes where it sits."
+          "title": "Try the lower price",
+          "body": "At 25.71, 70% of the price is 17.997. There is a small shortfall against the original cost of 18. Subtracting cost leaves 7.71, which is about 29.988% of sales. A report with only one decimal place hides that shortfall."
         },
         {
-          "title": "A fixed markup",
-          "body": "keeps a set percentage above cost; the margin drifts if the price stays put."
+          "title": "Try one cent more",
+          "body": "At 25.72, 70% of the price is 18.004. The item now covers its cost within the limit. The extra cent is worth one more unit of gross profit for every hundred units sold. Keep the unrounded check next to the displayed percentage."
         },
         {
-          "title": "A fixed margin",
-          "body": "keeps a set percentage of the price; reprice when the cost moves."
+          "title": "Try a familiar price ending",
+          "body": "A storefront might prefer 24.99 or 25.99. At 24.99, subtracting 18 leaves 6.99, about 27.97% of the receipt. At 25.99, the difference is 7.99, about 30.74%. Evaluate the prices your customer will actually see before committing the printed labels."
         },
         {
-          "title": "A quick conversion",
-          "body": "markup = margin ÷ (1 − margin), if a supplier quotes in markup — the [markup calculator](/markup-calculator/) works from cost the other way round."
+          "title": "Explain a different answer",
+          "body": "If the other person got 23.40, ask which number the percentage multiplies. A markup starts with cost. A margin starts with revenue. Run the same figures through the [markup calculator](/markup-calculator/) and keep both results in your notes until everyone agrees on the measure."
+        },
+        {
+          "title": "Allow for a price ceiling",
+          "body": "If a stockist limits the selling price to 25, turn the selling price calculator around. Multiply 25 by 0.70 and you have a maximum product cost of 17.50 for a 30% margin. The current 18 cost misses that ceiling by 0.50 per pair. Ask which cost can change before promising a hundred pairs at the lower price."
+        },
+        {
+          "title": "Check a mixed order",
+          "body": "A customer pays 25.72 for the box and 10 for a refill costing 4. The products cost 22 in total and the receipt is 35.72. Gross profit is 13.72, about 38.41% of the receipt. Adding the two individual percentages or averaging them would give the refill the wrong weight. Use the totals whenever the selling price calculator result has to describe the whole order."
         }
       ]
     },
     {
       "id": "free-use",
-      "title": "Free, offline, no sign-up",
-      "body": "The core runs in your browser, so your inputs stay on your device — there is nothing to create and no account to manage. The numbers are yours to edit for as long as you need."
+      "title": "Set a list price for a planned discount",
+      "body": "Suppose the shop wants to offer 10% off while keeping at least 30% gross margin on a cost of 18. First use the selling price calculator formula to find the minimum amount you need to collect. A price of 25.72 clears that test. A customer with the voucher pays 90% of the sticker, so divide 25.72 by 0.90. A sticker of 28.58 gives 25.722 before currency rounding. Check how the checkout rounds the discount, especially when an order contains more than one item.\n\nFor a fixed voucher the arithmetic changes. If the customer can take 3 off a single pair, adding 3 to 25.72 gives a starting price of 28.72. A voucher applied once to an entire order has a different effect. Allocate it across the products and inspect the smallest order that qualifies. A discount spread over four pairs costs much less per pair than the same discount used on one.\n\nFor a short sale, keep two lines on your worksheet, one at the everyday ticket and one at the promotional receipt. Beside each line, put the amount left per product. A difference of 2 on a hundred eligible sales costs 200 in gross profit if volume stays unchanged. This makes it easier to compare a coupon with a smaller change in packaging cost."
     },
     {
       "id": "contribution-margin",
-      "title": "The price sets your break-even ROAS",
-      "body": "The selling price you choose fixes what is left after costs — the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) — and that leftover is the amount every dollar of ad spend has to work from. [The break-even ROAS calculator](/break-even-roas-calculator/) divides your selling price by it to find the lowest ad return that breaks even, while [the CPA calculator](/cpa-calculator/) divides it by your target profit to give the maximum cost per acquisition you can pay per order. Price first, then the ad limits follow from it, and the [markup calculator](/markup-calculator/) shows how far above cost that price sits."
+      "title": "How much room is left for delivery and ads?",
+      "body": "A selling price calculator can give you a satisfactory gross margin on paper and still leave too little to ship the order. Work out the [contribution margin](https://www.inflowinventory.com/blog/markup-into-margin-formula) for the actual basket. On a 25.72 sale a cost of 18 leaves 7.72. With outgoing postage of 3 and a flat processing charge of 1, only 3.72 remains before ads. If a campaign spends 5 for each order, the order falls short by 1.28.\n\n[The break-even ROAS calculator](/break-even-roas-calculator/) expresses that limit as a revenue multiple. For a 25.72 price and 3.72 available per order, revenue divided by the advertising allowance is about 6.91. Use [the CPA calculator](/cpa-calculator/) to work with a cost per sale instead. If the supplier changes your cost again, the [markup calculator](/markup-calculator/) helps translate the new ticket back into a percentage above the revised cost.\n\nA percentage payment fee needs a separate adjustment when the target describes what remains after that fee. Say the product and flat charges total 22, the fee is 2% of the sale and you want to keep 20% before ads. That leaves 78% of the selling price to cover 22. Divide 22 by 0.78 and check a ticket of 28.21. Confirm the payment provider's rounding on the receipt before treating pennies as available profit."
     },
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Empty inputs, no sample is loaded; click [Try a sample](#example) beside the fields. Enter your unit cost and the margin you want to keep, then read the selling price it needs.",
+      "title": "Verify the selling price calculator example on ten orders",
+      "body": "Use [Try a sample](#example) to revisit the comparison table here. To test a price in live fields, open the home calculator from the link at the top of this guide. It takes a proposed price as an input. Work out that price here first, then check the order totals on the home page.",
       "items": [
         {
-          "title": "Give the cost",
-          "body": "Goods plus delivery and fees, and refunds you expect on a hundred orders, so nothing is counted twice."
+          "title": "Prepare two matching sets of numbers",
+          "body": "For the first pass, use price per order 25.72, goods cost 18, ten orders, ad spend 50 and attributed revenue 257.20. Open the extra options. Enter zero for delivery, discount, both provider charges and refunds. Set target ROAS to 4. Keep the transaction currency the same throughout."
         },
         {
-          "title": "Set the margin",
-          "body": "Enter the share of the selling price you want to keep — the tool prices from cost divided by one minus that share."
+          "title": "Read the results together",
+          "body": "Choose Calculate. The maximum ad cost per acquisition should be 7.72. The break-even return displays as 3.33x. Across ten orders the difference between revenue and goods cost is 77.20, leaving 27.20 after the 50 ad spend. Compare the window profit with that last number. The target-based profit per order answers a different question."
         },
         {
-          "title": "Read the price",
-          "body": "The selling price it needs, the profit kept per order, and any negative cost or impossible rate named before you use the result."
+          "title": "Repeat at the lower ticket",
+          "body": "Change the price to 25.71 and the matching revenue to 257.10. Calculate again. Max CPA moves to 7.71 and window profit to 27.10. The displayed break-even multiple still rounds to 3.33x. That is why a rounded multiple alone cannot verify whether your selling price calculator target was met."
         },
         {
-          "title": "Save the scenario",
-          "body": "Name and store this one locally, reopen it with [Try a sample](#example), and download the scenario as a CSV."
+          "title": "Keep a reproducible quote",
+          "body": "Write down the supplier cost, date, unit description, target margin, permitted discount and final receipt price. Add the order count and any fixed or percentage fees you used. Next time a supplier quote changes, start with the [Try a sample](#example) figures to check your method, then replace just the cost and compare the two tickets."
         }
       ]
     }
