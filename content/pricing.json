@@ -23,25 +23,25 @@
       "items": [
         {
           "title": "Free",
-          "body": "Every calculator, full results and CSV downloads of your own scenarios — the free plan runs the whole workflow on your own device, with no account and no usage cap on calculations."
+          "body": "Every calculator, full results and CSV downloads of your own scenarios — the free plan runs the whole workflow on your own device, with no account and no usage cap on calculations. It also saves up to 5 scenarios in your browser."
         },
         {
           "title": "Pro",
-          "body": "For a seller who has outgrown one row of numbers at a time: import spreadsheets, save scenarios and show how the result moves when an input changes.",
+          "body": "For a seller who has outgrown one row of numbers at a time: import up to 200 spreadsheet rows a month, save up to 500 scenarios and run 20 sensitivity reports a month showing how the result moves when an input changes.",
           "period": "monthly",
           "checkout": {
             "href": "/api/pay/checkout?plan=pro",
-            "label": "Start Pro — $5 first month",
+            "label": "Start Pro — $5 first month, then $12/mo",
             "product": "pro"
           }
         },
         {
           "title": "Pro Max",
-          "body": "For agencies and sellers running many products: everything in Pro at larger limits, with reports covering several products at once.",
+          "body": "For agencies and sellers running many products: everything in Pro at larger limits — 2000 spreadsheet rows and 2000 saved scenarios a month, 100 sensitivity reports a month — with multi-product reports covering up to 20 products at once.",
           "period": "monthly",
           "checkout": {
             "href": "/api/pay/checkout?plan=pro_max",
-            "label": "Start Pro Max — $12 first month",
+            "label": "Start Pro Max — $12 first month, then $29/mo",
             "product": "pro_max"
           }
         },
@@ -102,7 +102,7 @@
           {
             "cells": [
               "Saved scenarios",
-              "—",
+              "5",
               "500",
               "2000"
             ]
@@ -112,7 +112,7 @@
               "Multi-product reports",
               "—",
               "—",
-              "20"
+              "20 products per report"
             ]
           }
         ],
@@ -184,7 +184,7 @@
   "faq": [
     {
       "question": "How is the intro offer billed?",
-      "answer": "$5 for your first month, then $12/mo on Pro; $12 for your first month, then $29/mo on Pro Max. The card shows the first-month price you pay now and the regular price beside it."
+      "answer": "$5 for your first month, then $12/mo on Pro; $12 for your first month, then $29/mo on Pro Max. The intro price applies to a first subscription only: if you cancel and subscribe again, the regular price applies. The card shows the first-month price you pay now and the regular price beside it."
     },
     {
       "question": "How does annual billing work?",
@@ -239,7 +239,7 @@
             "name": "How is the intro offer billed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "$5 for your first month, then $12/mo on Pro; $12 for your first month, then $29/mo on Pro Max. The card shows the first-month price you pay now and the regular price beside it."
+              "text": "$5 for your first month, then $12/mo on Pro; $12 for your first month, then $29/mo on Pro Max. The intro price applies to a first subscription only: if you cancel and subscribe again, the regular price applies. The card shows the first-month price you pay now and the regular price beside it."
             }
           },
           {

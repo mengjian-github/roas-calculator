@@ -453,7 +453,15 @@ export default {
       if (url.pathname === "/api/pay/plan" && request.method === "GET") {
         const token = readCookie(request, "shipsite_session");
         const row = await findSession(env.DB, token);
-        if (!row) return json({ signedIn: false, tier: "free", rows_left: 5, scenarios_left: 5 });
+        if (!row)
+          return json({
+            signedIn: false,
+            tier: "free",
+            rows_left: 0,
+            scenarios_left: 5,
+            sensitivity_reports_left: 0,
+            products: 0,
+          });
         const planRow = env.DB
           ? await env.DB
               .prepare(
@@ -467,12 +475,15 @@ export default {
           : null;
         const tier =
           planRow && typeof planRow.tier === "string" && planRow.tier ? planRow.tier : "free";
-        const pro = tier === "pro" || tier === "pro_max" || tier === "pro_annual" || tier === "pro_max_annual";
+        const max = tier === "pro_max" || tier === "pro_max_annual";
+        const pro = max || tier === "pro" || tier === "pro_annual";
         return json({
           signedIn: true,
           tier,
-          rows_left: pro ? 9999 : 5,
-          scenarios_left: tier === "pro_max" || tier === "pro_max_annual" ? 9999 : pro ? 50 : 5,
+          rows_left: max ? 2000 : pro ? 200 : 0,
+          scenarios_left: max ? 2000 : pro ? 500 : 5,
+          sensitivity_reports_left: max ? 100 : pro ? 20 : 0,
+          products: max ? 20 : 0,
         });
       }
 

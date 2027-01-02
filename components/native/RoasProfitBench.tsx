@@ -20,6 +20,7 @@ import {
   type RawBenchInput,
 } from "@/lib/roas-profit-bench";
 import { track } from "@/lib/shipsite-events";
+import PaidFeatures from "./PaidFeatures";
 
 const PRIMARY: FieldId[] = ["ad-spend", "attributed-revenue", "orders", "price-per-order", "goods-cost"];
 const SECONDARY: FieldId[] = ["delivery-cost", "discount", "payment-pct", "flat-fee", "refund-rate", "target-roas"];
@@ -215,6 +216,21 @@ export default function RoasProfitBench({
     track("task_start", { capability: "roas-profit-bench", operation: "sample" });
   };
 
+  const isMain = variant !== "worked-example";
+
+  const applySaved = (saved: BenchInput) => {
+    const next = blankValues();
+    for (const id of Object.keys(INPUT_KEY) as FieldId[]) {
+      const v = saved[INPUT_KEY[id]];
+      next[id] = typeof v === "number" && Number.isFinite(v) ? String(v) : "";
+    }
+    setTouched(true);
+    setValues(next);
+    if (typeof document !== "undefined") {
+      document.querySelector("[data-bench-root]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const downloadCsv = () => {
     if (!bench) return;
     const csv = benchInput ? scenarioCsv(benchInput, currency) : "";
@@ -231,6 +247,7 @@ export default function RoasProfitBench({
     <section
       className="bench"
       data-variant={variant}
+      data-bench-root={isMain ? "" : undefined}
       data-capability="roas-profit-bench"
       data-operation="formula"
       data-mode="break-even-roas"
@@ -348,6 +365,9 @@ export default function RoasProfitBench({
             Download scenario (CSV)
           </button>
         </div>
+      )}
+      {isMain && (
+        <PaidFeatures input={benchInput} currency={currency} onLoad={applySaved} />
       )}
     </section>
   );
