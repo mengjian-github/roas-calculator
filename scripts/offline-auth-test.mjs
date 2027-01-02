@@ -222,6 +222,43 @@ async function main() {
   const me4 = await worker.fetch(new Request("https://roas-calculator.net/api/auth/me"), { ...env, DB: undefined });
   expect("me without DB -> 401 signedIn:false (fail closed)", me4.status === 401);
 
+  // 9. Same entitlement on another device: a second session token bound to a
+  //    different device sub but the same verified email still resolves the
+  //    paid plan server-side (matched by user_email, never by a return URL).
+  ENTITLEMENTS.push({
+    id: "ent_restore",
+    project_id: "prj_c30a80e9-25e",
+    user_sub: "sub_device_a",
+    user_email: "owner@example.com",
+    tier: "pro",
+    status: "active",
+    updated_at: 2,
+  });
+  IDENTITIES.push({
+    sub: "google-oauth2|222",
+    user_sub: "sub_device_b",
+    email: "owner@example.com",
+    name: "Site Owner",
+    picture: "https://example.com/b.png",
+  });
+  SESSIONS.push({
+    id: "ses_device_b",
+    token_hash: sha256hex("device-b-token"),
+    user_sub: "sub_device_b",
+    user_email: "owner@example.com",
+    expires_at: new Date(Date.now() + 3600_000).toISOString(),
+  });
+  const me5 = await worker.fetch(
+    new Request("https://roas-calculator.net/api/auth/me", { headers: { cookie: "shipsite_session=device-b-token" } }),
+    env
+  );
+  const body5 = await me5.json();
+  expect(
+    "second device session with same email -> same paid entitlement",
+    me5.status === 200 && body5.signedIn === true && body5.plan === "pro" && body5.subscription === true,
+    JSON.stringify(body5)
+  );
+
   if (failures > 0) {
     console.log(`\n${failures} failure(s)`);
     process.exit(1);
